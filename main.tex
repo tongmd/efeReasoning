@@ -1,12 +1,14 @@
 \documentclass{article}
-\usepackage[margin=1in]{geometry}
-\usepackage{times}
+% ICLR conference template (2026 files; drop-in swap when the 2027 sty releases).
+% Submission (anonymous) mode: \iclrfinalcopy is intentionally NOT set.
+\usepackage{iclr2026_conference,times}
+\input{math_commands.tex}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{amsmath,amssymb}
 \usepackage{multirow}
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{hyperref}
+\usepackage{url}
 \usepackage{subcaption}
 \usepackage{xcolor}
 
@@ -15,9 +17,8 @@
 
 \title{Knowing When to Stop Thinking: A Dissection of Expected Free Energy\\ as a Test-Time Compute Controller for Latent World-Model Planning}
 
-\author{Tong Zhang\\ \texttt{anonymous}}
-
-\date{}
+\author{Anonymous authors\\
+Paper under double-blind review}
 
 \begin{document}
 \maketitle
@@ -156,7 +157,7 @@ Our claims are deliberately scoped to \emph{test-time} planning on \emph{frozen}
 \section{Conclusion}
 Dissected at test time on a frozen latent world model, expected free energy is mis-sold as an exploration objective and under-sold as everything else. Its descent is a reliable, tuning-free controller of how long to think; its epistemic component, used with the opposite sign to the textbook, buys robustness precisely when the model is poor; and its aggregate drift exposes---if not yet per instance---the moment when further thinking starts to cheat. The controller view, not the exploration view, is the productive reading of active inference for deployed world-model planning.
 
-\bibliographystyle{unsrtnat}
+\bibliographystyle{iclr2026_conference}
 \bibliography{references}
 
 \appendix
