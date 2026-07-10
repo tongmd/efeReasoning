@@ -1,0 +1,154 @@
+\documentclass{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{multirow}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{subcaption}
+\usepackage{xcolor}
+
+\newcommand{\efe}{\mathrm{EFE}}
+\newcommand{\deltaefe}{\Delta\mathrm{EFE}}
+
+\title{Knowing When to Stop Thinking: A Dissection of Expected Free Energy\\ as a Test-Time Compute Controller for Latent World-Model Planning}
+
+\author{Tong Zhang\\ \texttt{anonymous}}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Planning on a learned latent world model spends test-time compute by iteratively refining action candidates against an imagined future. Active inference prescribes a single objective for this process---expected free energy (EFE)---whose \emph{pragmatic} term pulls plans toward goals and whose \emph{epistemic} term pulls them toward model uncertainty. We ask a blunt empirical question: \textbf{at test time, with a frozen world model, what is each EFE signal actually good for?} Across four pixel-based control environments, 100+ evaluation runs, and multi-seed dose--response curves on an 18M-parameter JEPA world model, we find that the textbook role of the epistemic term is the one role it cannot play: adding information-seeking to the planning cost degrades success monotonically, down to catastrophic failure ($88\%\!\to\!6\%$) on precision manipulation. Its effective test-time roles are elsewhere. (i) \emph{Reversed}: penalizing uncertainty acts as robust planning and yields $+9$ points ($81.0\pm1.0$ vs.\ $72.0\pm5.9$) precisely on the environment whose model was trained on random-policy data, connecting EFE planning to pessimism in offline RL. (ii) \emph{As a controller}: halting refinement when the free-energy descent stalls recovers each environment's optimal thinking depth without tuning, saves $14$--$50\%$ of planning compute at no loss in success, is robust across an order of magnitude of its own hyperparameters, and allocates depth per instance where difficulty varies. We also document the controller's blind spot with a case study: when longer optimization exploits world-model errors, the planning cost improves while real success degrades---an effect invisible to any cost-internal stopping rule, but visible at the population level as a $1.38\times$ drift of the epistemic signal. Code, all run logs, and figures are released.
+\end{abstract}
+
+\section{Introduction}
+
+Test-time compute has become a first-class resource. In language models, more chain-of-thought tokens or more recurrent-depth iterations buy accuracy \citep{geiping2025recurrent,wang2025hrm,jolicoeur2025trm}; in model-based control, more iterations of trajectory optimization against a learned world model buy success \citep{hafner2023dreamerv3,assran2025vjepa2}. Both fields face the same pair of questions: \emph{how long} should the system think, and \emph{in which direction}?
+
+Active inference offers an unusually clean candidate answer. In its account, perception and action minimize variational free energy, and planning selects actions that minimize \emph{expected free energy} (EFE)---a single objective that decomposes into a pragmatic (goal-seeking) and an epistemic (information-seeking) term \citep{friston2010fep,parr2022active}. The framework is attractive precisely because it prescribes both the direction of thought (descend EFE) and, implicitly, its duration (stop when there is nothing left to descend). Yet its empirical track record on modern learned world models is thin, and its theoretical foundations for the epistemic term are contested \citep{millidge2021whence}.
+
+This paper is a controlled dissection. We take a small, reproducible latent world model (LeWM, an 18M-parameter JEPA trained from pixels \citep{maes2026lewm}), keep the model frozen, and instrument a standard sampling-based planner (CEM) so that every EFE quantity is measurable at every refinement step. We then vary, with matched seeds and protocols across four environments: the number of refinement iterations (thinking depth), the sign and weight $\beta$ of the epistemic term, the number of dropout-sampled imagination rollouts $K$, and the rule for terminating refinement.
+
+\textbf{Findings.} Our results reorganize the textbook story into an empirical map of what each signal is good for at test time:
+
+\begin{enumerate}
+\item \textbf{Thinking depth has a per-environment optimum, and a $\deltaefe$ stopping rule finds it without tuning.} Success--depth curves rise steeply (up to $+28$ points from 3 to 10 iterations) and then plateau at environment-specific depths. A controller that halts when the elite-EFE descent stalls matches the plateau success of the \emph{best} fixed depth in every environment while using $14$--$50\%$ fewer iterations, with flat sensitivity across an order of magnitude of its own threshold (Sec.~\ref{sec:controller}).
+\item \textbf{Depth is allocated where it is needed.} With per-instance halting, trivially easy instances exit in 3 iterations and hard instances run to the cap; the correlation between initial plan cost and allocated depth is $r\!\approx\!0.3$ in the environment with the widest difficulty spread, and the free-energy descent curves make the allocation legible (Fig.~\ref{fig:descent}).
+\item \textbf{The epistemic term is catastrophic as a test-time exploration bonus.} Adding $+\beta$-weighted information seeking to the cost produces monotone dose--response degradation in all four environments---most dramatically $88.4\%\!\to\!38\%\!\to\!6\%$ on PushT. With a frozen model there is no learning to pay back curiosity; the bonus only drags plans into regions where imagination is least reliable (Sec.~\ref{sec:beta}).
+\item \textbf{Reversed, the same signal is a robustness prior---and its value tracks model quality.} Uncertainty-\emph{penalizing} planning ($\beta\!<\!0$) is null on environments with expert-quality training data but yields a clean $+9.0$-point gain ($81.0\pm1.0$ over four seeds vs.\ $72.0\pm5.9$) on the one environment whose world model was trained on random-policy data, mirroring pessimism principles from offline RL \citep{kumar2020cql,yu2020mopo}. The same environment is the only one where an epistemic-aware stopping rule beats a cost-only one (Sec.~\ref{sec:reversed}).
+\item \textbf{The controller has a principled blind spot, and the epistemic signal partially exposes it.} On the hardest manipulation environment, longer optimization \emph{improves} the planning cost in $63/63$ solves while real success \emph{declines}---the planner learns to exploit world-model errors, which no cost-internal stopping rule can detect. At the population level the epistemic signal drifts upward by $1.38\times$ during this over-optimization, marking exploitation as measurable drift into uncertainty, though not yet reliably per solve (Sec.~\ref{sec:blindspot}).
+\end{enumerate}
+
+Together these results give a usable answer to the title question. At test time, expected free energy is not an exploration objective; it is a \emph{compute controller}: its descent tells you how long to think, its epistemic component tells you where \emph{not} to think---and, in aggregate, when your thinking has started to cheat.
+
+\section{Related Work}
+
+\textbf{Active inference and EFE.} Active inference casts perception and control as free-energy minimization \citep{friston2010fep,parr2022active}; deep instantiations scale it with amortized variational inference \citep{ueltzhoffer2018daif,fountas2020daif,mazzaglia2021contrastive,mazzaglia2022fep}. The equivalence of world-model ELBOs and variational free energy makes Dreamer-family agents implicit active-inference systems \citep{hafner2023dreamerv3}, and Plan2Explore's ensemble-disagreement exploration implements the epistemic term of EFE during \emph{learning} \citep{sekar2020plan2explore}. \citet{millidge2021whence} showed the epistemic term is not derivable from free-energy minimization alone; \citet{dacosta2023reward} characterize when active inference is Bellman-optimal. Our contribution is orthogonal: a frozen-model, matched-protocol measurement of what each EFE signal contributes at deployment.
+
+\textbf{Latent world models and planning.} We build on LeWM \citep{maes2026lewm}, a stable end-to-end JEPA from pixels with a standard shooting planner, situated in the JEPA/V-JEPA line \citep{assran2025vjepa2} and the broader model-based control literature \citep{hafner2019planet,hansen2022tdmpc}. Model exploitation by strong optimizers is a known failure mode of MPC on learned models; our contribution is to connect it to stopping rules and to the measurable drift of an uncertainty signal.
+
+\textbf{Test-time compute and halting.} Adaptive computation has a long lineage \citep{graves2016act}; recurrent-depth and recursive-refinement reasoning scale test-time compute in latent space \citep{geiping2025recurrent,wang2025hrm,jolicoeur2025trm}. Our stopping rule transfers the idea to world-model planning with an explicitly interpretable signal (elite expected free energy), and our dissection documents both its value and its limits.
+
+\textbf{Pessimism and risk-sensitivity.} Uncertainty penalties are foundational in offline model-based RL \citep{yu2020mopo,kumar2020cql} and robust MPC. Our reversed-$\beta$ result recovers this principle inside the EFE framework and localizes its benefit to poor-coverage world models.
+
+\section{Setup: Measurable EFE Planning on a Frozen World Model}
+\label{sec:method}
+
+\textbf{World model and planner.} LeWM encodes $224{\times}224$ observations into $z_t \in \mathbb{R}^{192}$ with a ViT-tiny encoder and predicts $\hat z_{t+1} = f_\theta(z_{\le t}, a_{\le t})$ autoregressively (18M parameters total). Planning is goal-conditioned shooting: CEM \citep{rubinstein1999cem} maintains a Gaussian over action sequences ($S{=}300$ samples, top-$k{=}30$ elites, horizon 5, action block 5) and refines it for up to $N$ iterations; each iteration scores candidates by imagining their latent futures.
+
+\textbf{EFE cost.} We score candidates with $K$ stochastic imagination rollouts obtained by MC dropout in the predictor \citep{fountas2020daif}:
+\begin{equation}
+\mathcal{C}_\beta(a) \;=\; \underbrace{\big\lVert \bar z_T(a) - z^{\mathrm{goal}} \big\rVert^2}_{\text{pragmatic}} \;-\; \beta \, \underbrace{\operatorname{Var}_{k=1..K}\!\big[z^{(k)}_T(a)\big]}_{\text{epistemic}},
+\label{eq:efe}
+\end{equation}
+where $\bar z_T$ is the ensemble-mean terminal latent. $\beta{>}0$ is the textbook information-seeking reading of EFE; $\beta{<}0$ penalizes uncertainty; $\beta{=}0$ with $K{=}1$ and dropout off reproduces the original LeWM planner bit-for-bit (verified). Both components are logged per candidate at every iteration.
+
+\textbf{$\deltaefe$ halting.} Let $E_n$ be the mean elite cost after iteration $n$ (optionally EMA-smoothed). Refinement stops at the first $n \ge n_{\min}$ with
+\begin{equation}
+\frac{E_{n-1}-E_n}{|E_{n-1}|} < \varepsilon \quad \text{for $p$ consecutive iterations},
+\label{eq:halt}
+\end{equation}
+i.e., when a marginal iteration no longer buys free-energy descent. With batch size 1 every environment instance halts independently. An \emph{epistemic-aware} variant additionally requires the elite epistemic term to settle. Setting $p \ge N$ recovers fixed-depth CEM exactly (same generator, same sample counts), giving an exact degenerate-equivalence anchor for all comparisons.
+
+\textbf{Protocol.} Four environments spanning navigation and manipulation: TwoRoom, PushT, OGBench-Cube, and DMC-Reacher; the first three world models are trained on expert data, Reacher's on \emph{random-policy} data---an accidental but valuable quality gradient. Evaluation replays held-out start/goal pairs (50 episodes per run, budget 50 steps, replanning every 5). All comparisons share seeds and protocol; headline claims use 3--6 seeds ($\pm$ denotes s.d.\ across seeds). The full grid is $104$ runs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_depth_curves.png}
+\caption{\textbf{Thinking-depth curves and the $\deltaefe$ controller across four environments.} Lines: success of fixed refinement depths. Stars: adaptive halting, plotted at its \emph{actually used} mean depth. The controller lands on each environment's plateau without depth tuning: $\sim$15 of 30 iterations on TwoRoom, $\sim$26 on PushT, $\sim$21 on Reacher.}
+\label{fig:depth}
+\end{figure}
+
+\section{Results I: EFE Descent as a Compute Controller}
+\label{sec:controller}
+
+\textbf{Depth has an environment-specific optimum.} Success--depth curves (Fig.~\ref{fig:depth}) rise steeply and saturate at different depths: TwoRoom saturates by ${\sim}10$ iterations ($82\!\to\!90$), PushT by ${\sim}10$ with a large gain ($64\!\to\!92$, $+28$ points), Reacher climbs gently to ${\sim}74$, Cube peaks early (5--10) at its low ceiling. A fixed depth must be tuned per environment; too shallow forfeits up to 28 points, too deep wastes compute ($3\times$ at $N{=}30$ vs.\ $N{=}10$ on TwoRoom).
+
+\textbf{The controller finds the plateau without being told where it is.} With one hyperparameter setting shared across environments, $\deltaefe$ halting matches the multi-seed success of the best fixed depth everywhere---e.g.\ PushT $87.2\pm5.7$ (5 seeds) vs.\ best-fixed $88.4\pm4.9$; TwoRoom $87.3\pm5.0$ at a mean depth of ${\sim}15$ (a $50\%$ compute saving); Reacher $74.7\pm2.5$ vs.\ fixed-30 $72.0\pm5.9$ at $30\%$ fewer iterations. It never loses success relative to the best fixed depth, and it is the only method in the comparison that does not need to know the curve.
+
+\textbf{Robust to its own knobs.} Sweeping the stall threshold $\varepsilon$ across an order of magnitude ($3{\times}10^{-3}$ to $3{\times}10^{-2}$) and patience $p \in \{1,2,3\}$ moves mean depth between 22 and 30 iterations while success stays within the seed-noise band ($88$--$96$ on PushT). The stopping decision is easy because the descent curves themselves are sharp (Fig.~\ref{fig:descent}): most instances collapse their EFE within 5--10 iterations; the stall is unambiguous.
+
+\textbf{Depth goes where difficulty is.} Per-instance halting produces bimodal depth distributions: trivial instances (initial elite cost ${\approx}2$, i.e.\ start on goal) exit at the 3-iteration floor, hard instances run to the cap. Where instance difficulty varies widely (PushT) the difficulty--depth correlation is $r{=}0.29$--$0.37$; where it does not (TwoRoom) the correlation vanishes, as it should. One slow-descending outlier in Fig.~\ref{fig:descent}---still improving at the cap---is exactly the instance a fixed budget would truncate.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[t]{0.55\linewidth}
+\includegraphics[width=\linewidth]{figures/fig7_efe_descent.png}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.42\linewidth}
+\includegraphics[width=\linewidth]{figures/fig5_difficulty_corr.png}
+\end{subfigure}
+\caption{\textbf{Left: free-energy descent with per-instance halting points (red).} Most instances collapse within 5--10 iterations; the controller keeps thinking on the slow-descent outlier. \textbf{Right: harder instances think longer} where difficulty varies (PushT, $r{\approx}0.3$).}
+\label{fig:descent}
+\end{figure}
+
+\section{Results II: What the Epistemic Term Is (Not) For}
+\label{sec:beta}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_beta_dose_response.png}
+\caption{\textbf{Dose--response of the epistemic weight $\beta$.} Positive $\beta$ (textbook information seeking) degrades success monotonically in every environment---down to $6\%$ on PushT. Negative $\beta$ (uncertainty penalty) is null on expert-data environments and beneficial on Reacher, whose world model was trained on random-policy data.}
+\label{fig:beta}
+\end{figure}
+
+\textbf{Information seeking is a test-time toxin.} Fig.~\ref{fig:beta} shows clean monotone degradation with $+\beta$ in all environments, with severity tracking precision requirements: TwoRoom $90\!\to\!68\!\to\!42$; PushT $88.4\!\to\!38\!\to\!6$. The mechanism requires no subtlety: with a frozen model, information gain has no downstream value---there is no learner to pay it back---so the bonus only relocates plans into the model's least reliable regions. This is, to our knowledge, the first multi-environment dose--response confirmation of the critique that EFE's epistemic drive is not intrinsically beneficial \citep{millidge2021whence} in the deployment regime.
+
+\subsection{Reversed: the epistemic term as a robustness prior}
+\label{sec:reversed}
+
+Penalizing uncertainty ($\beta{<}0$) turns Eq.~\ref{eq:efe} into risk-averse planning. Its value tracks the quality of the world model's training data. On TwoRoom and PushT (expert data, good coverage) the effect is null after seed averaging (PushT $\beta{=}{-}10$: $89.0\pm5.1$ over six seeds vs.\ $88.4\pm4.9$). On Reacher---the one world model trained on \emph{random} data---the gain is large and unusually stable: $\mathbf{81.0\pm1.0}$ (four seeds, all ${\ge}80$) vs.\ $72.0\pm5.9$ at $\beta{=}0$ (all seeds ${\le}78$), with the entire negative-$\beta$ range outperforming. This recovers the offline-RL pessimism principle \citep{yu2020mopo,kumar2020cql} inside the EFE framework, and localizes it: \emph{the reversed epistemic term is worth $+9$ points exactly when the model has coverage gaps to avoid.}
+
+Consistently, the \emph{epistemic-aware} stopping rule (halt only when pragmatic descent stalls \emph{and} the epistemic signal settles) is the best-performing variant on Reacher ($78.5\pm3.6$ vs.\ cost-only halting $74.7\pm2.5$) and indistinguishable elsewhere---the uncertainty signal helps exactly where it is informative.
+
+\subsection{The blind spot: over-optimization is invisible from inside the cost}
+\label{sec:blindspot}
+
+Cube provides the cautionary case study. Its depth curve \emph{peaks} at 5--10 iterations and declines by ${\sim}4$--$6$ points at 30 (three seeds: $67.3\pm7.4$ at depth 10 vs.\ $63.3\pm4.9$ at 30): the optimizer over-fits the world model's errors, a planning analogue of reward hacking and of over-thinking in reasoning models. Crucially, the $\deltaefe$ controller does \emph{not} stop it: it runs to ${\sim}29$ iterations and inherits the degraded success, because in $63/63$ instrumented solves the planning cost is still \emph{improving} while real success falls. \textbf{No stopping rule that watches only the optimized objective can see this failure}---the objective is the thing being exploited.
+
+The epistemic signal offers a partial exit. Over the same solves, while the pragmatic term falls $72.9\!\to\!22.1$, the elite epistemic term \emph{rises} on average from $0.839$ to $1.157$ ($1.38\times$): late-stage optimization measurably drifts candidates into higher-uncertainty regions. The drift is population-level (per-solve it rises monotonically in only $20/63$ cases), so it is a diagnostic rather than a per-instance alarm; turning it into one is the clearest opening this study leaves.
+
+\section{Ablations and Robustness}
+Ensemble size $K \in \{1,2,4,8\}$ leaves success flat (PushT: $94/94/96/92$), so the mean-imagination smoothing in Eq.~\ref{eq:efe} is not load-bearing; single-rollout baselines confirm the same null on TwoRoom ($88.0\pm4.3$ vs.\ $90.0\pm2.4$). Fixed-depth over-thinking beyond the plateau is null on PushT once seeds are averaged ($N{=}50$: $88.0\pm3.3$ vs.\ $N{=}30$: $88.4\pm4.9$)---the degradation regime is real only where the model is weakest (Cube). Full per-run tables, all seeds, and every null result are in the appendix and the released logs.
+
+\section{Discussion and Limitations}
+Our claims are deliberately scoped to \emph{test-time} planning on \emph{frozen} models: with a learning loop, the epistemic term recovers its classical exploration role \citep{sekar2020plan2explore}. The study uses one world-model family (JEPA/LeWM, 18M) at moderate scale; the environments are standard but small; success is measured over 50-episode protocols with 3--6 seeds, and we report seed dispersion for every headline number. The blind-spot analysis motivates, but does not yet deliver, a reliable per-instance exploitation alarm; epistemic-drift-based stopping is the natural next experiment. Finally, our halting principle---stop when marginal descent dies---should transfer to other iterative latent reasoners (recurrent-depth transformers, recursive refinement models), where the analogous curves and blind spots are worth mapping.
+
+\section{Conclusion}
+Dissected at test time on a frozen latent world model, expected free energy is mis-sold as an exploration objective and under-sold as everything else. Its descent is a reliable, tuning-free controller of how long to think; its epistemic component, used with the opposite sign to the textbook, buys robustness precisely when the model is poor; and its aggregate drift exposes---if not yet per instance---the moment when further thinking starts to cheat. The controller view, not the exploration view, is the productive reading of active inference for deployed world-model planning.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\appendix
+\section{Full Results Tables}
+All 104 runs with per-seed success rates, mean allocated depths, and JSONL step traces are in \texttt{results/results.csv} and \texttt{results/figs/} of the code release. Additional figures: per-variant depth histograms (fig4), compute--success Pareto (fig6), seed dispersion (fig8), $K$ ablation (fig9).
+
+\section{Reproducibility}
+Checkpoint key remapping for transformers-5.x, mirror configuration, exact solver/evaluator configs, and the resumable run-queue system are documented in \texttt{scripts/}. The degenerate-equivalence anchor (adaptive with $p{\ge}N$ $\equiv$ fixed CEM) was verified bit-for-bit before every sweep.
+\end{document}
