@@ -146,7 +146,14 @@ Consistently, the \emph{epistemic-aware} stopping rule (halt only when pragmatic
 
 Cube provides the cautionary case study. Its depth curve \emph{peaks} at 5--10 iterations and declines by ${\sim}4$--$6$ points at 30 (three seeds: $67.3\pm7.4$ at depth 10 vs.\ $63.3\pm4.9$ at 30): the optimizer over-fits the world model's errors, a planning analogue of reward hacking and of over-thinking in reasoning models. Crucially, the $\deltaefe$ controller does \emph{not} stop it: it runs to ${\sim}29$ iterations and inherits the degraded success, because in $63/63$ instrumented solves the planning cost is still \emph{improving} while real success falls. \textbf{No stopping rule that watches only the optimized objective can see this failure}---the objective is the thing being exploited.
 
-The epistemic signal offers a partial exit. Over the same solves, while the pragmatic term falls $72.9\!\to\!22.1$, the elite epistemic term \emph{rises} on average from $0.839$ to $1.157$ ($1.38\times$): late-stage optimization measurably drifts candidates into higher-uncertainty regions. The drift is population-level (per-solve it rises monotonically in only $20/63$ cases), so it is a diagnostic rather than a per-instance alarm; turning it into one is the clearest opening this study leaves.
+The epistemic signal offers a partial exit. Over the same solves, while the pragmatic term falls $72.9\!\to\!22.1$, the elite epistemic term \emph{rises} on average from $0.839$ to $1.157$ ($1.38\times$): late-stage optimization measurably drifts candidates into higher-uncertainty regions. The drift is population-level (per-solve it rises monotonically in only $20/63$ cases), so it is a diagnostic rather than a per-instance alarm; turning it into one is the clearest opening this study leaves. Fig.~\ref{fig:blindspot} sketches the signature.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/fig0_blindspot.png}
+\caption{\textbf{The blind spot's signature.} Past the useful depth (dashed), the optimized cost keeps improving while true success degrades---invisible to any cost-internal stopping rule---and the epistemic signal drifts upward, marking the slide into model exploitation.}
+\label{fig:blindspot}
+\end{figure}
 
 \section{Ablations and Robustness}
 Ensemble size $K \in \{1,2,4,8\}$ leaves success flat (PushT: $94/94/96/92$), so the mean-imagination smoothing in Eq.~\ref{eq:efe} is not load-bearing; single-rollout baselines confirm the same null on TwoRoom ($88.0\pm4.3$ vs.\ $90.0\pm2.4$). Fixed-depth over-thinking beyond the plateau is null on PushT once seeds are averaged ($N{=}50$: $88.0\pm3.3$ vs.\ $N{=}30$: $88.4\pm4.9$)---the degradation regime is real only where the model is weakest (Cube). Full per-run tables, all seeds, and every null result are in the appendix and the released logs.
