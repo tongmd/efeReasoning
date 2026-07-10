@@ -28,6 +28,13 @@ Planning on a learned latent world model spends test-time compute by iteratively
 
 \section{Introduction}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/fig0_teaser.png}
+\caption{\textbf{EFE as a test-time compute controller.} A frozen latent world model imagines candidate futures; candidates are scored by a pragmatic goal term and a $\beta$-weighted epistemic (uncertainty) term (Eq.~\ref{eq:efe}); a halting controller watches the elite-EFE descent and decides between another refinement iteration (``think more'') and acting. This paper measures what each signal is actually good for.}
+\label{fig:teaser}
+\end{figure}
+
 Test-time compute has become a first-class resource. In language models, more chain-of-thought tokens or more recurrent-depth iterations buy accuracy \citep{geiping2025recurrent,wang2025hrm,jolicoeur2025trm}; in model-based control, more iterations of trajectory optimization against a learned world model buy success \citep{hafner2023dreamerv3,assran2025vjepa2}. Both fields face the same pair of questions: \emph{how long} should the system think, and \emph{in which direction}?
 
 Active inference offers an unusually clean candidate answer. In its account, perception and action minimize variational free energy, and planning selects actions that minimize \emph{expected free energy} (EFE)---a single objective that decomposes into a pragmatic (goal-seeking) and an epistemic (information-seeking) term \citep{friston2010fep,parr2022active}. The framework is attractive precisely because it prescribes both the direction of thought (descend EFE) and, implicitly, its duration (stop when there is nothing left to descend). Yet its empirical track record on modern learned world models is thin, and its theoretical foundations for the epistemic term are contested \citep{millidge2021whence}.
@@ -109,6 +116,13 @@ i.e., when a marginal iteration no longer buys free-energy descent. With batch s
 
 \section{Results II: What the Epistemic Term Is (Not) For}
 \label{sec:beta}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/fig0_roles.png}
+\caption{\textbf{Three test-time uses of the same uncertainty signal.} Seeking uncertainty (the textbook exploration reading) fails on a frozen model; avoiding it is robust planning and pays where the model is poor; feeding it to the halting controller governs how long to think.}
+\label{fig:roles}
+\end{figure}
 
 \begin{figure}[t]
 \centering

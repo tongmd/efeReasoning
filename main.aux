@@ -29,6 +29,9 @@
 \citation{sekar2020plan2explore}
 \citation{millidge2021whence}
 \citation{dacosta2023reward}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces \textbf  {EFE as a test-time compute controller.} A frozen latent world model imagines candidate futures; candidates are scored by a pragmatic goal term and a $\beta $-weighted epistemic (uncertainty) term (Eq.\nobreakspace  {}\ref  {eq:efe}); a halting controller watches the elite-EFE descent and decides between another refinement iteration (``think more'') and acting. This paper measures what each signal is actually good for.\relax }}{2}{figure.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:teaser}{{1}{2}{\textbf {EFE as a test-time compute controller.} A frozen latent world model imagines candidate futures; candidates are scored by a pragmatic goal term and a $\beta $-weighted epistemic (uncertainty) term (Eq.~\ref {eq:efe}); a halting controller watches the elite-EFE descent and decides between another refinement iteration (``think more'') and acting. This paper measures what each signal is actually good for.\relax }{figure.caption.1}{}}
 \citation{maes2026lewm}
 \citation{assran2025vjepa2}
 \citation{hafner2019planet,hansen2022tdmpc}
@@ -36,44 +39,45 @@
 \citation{geiping2025recurrent,wang2025hrm,jolicoeur2025trm}
 \citation{yu2020mopo,kumar2020cql}
 \citation{rubinstein1999cem}
-\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
 \citation{fountas2020daif}
-\citation{millidge2021whence}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{3}{section.2}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {3}Setup: Measurable EFE Planning on a Frozen World Model}{3}{section.3}\protected@file@percent }
 \newlabel{sec:method}{{3}{3}{Setup: Measurable EFE Planning on a Frozen World Model}{section.3}{}}
 \newlabel{eq:efe}{{1}{3}{Setup: Measurable EFE Planning on a Frozen World Model}{equation.3.1}{}}
 \newlabel{eq:halt}{{2}{3}{Setup: Measurable EFE Planning on a Frozen World Model}{equation.3.2}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {4}Results I: EFE Descent as a Compute Controller}{3}{section.4}\protected@file@percent }
 \newlabel{sec:controller}{{4}{3}{Results I: EFE Descent as a Compute Controller}{section.4}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5}Results II: What the Epistemic Term Is (Not) For}{3}{section.5}\protected@file@percent }
-\newlabel{sec:beta}{{5}{3}{Results II: What the Epistemic Term Is (Not) For}{section.5}{}}
+\citation{millidge2021whence}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textbf  {Thinking-depth curves and the $\Delta \mathrm  {EFE}$ controller across four environments.} Lines: success of fixed refinement depths. Stars: adaptive halting, plotted at its \emph  {actually used} mean depth. The controller lands on each environment's plateau without depth tuning: $\sim $15 of 30 iterations on TwoRoom, $\sim $26 on PushT, $\sim $21 on Reacher.\relax }}{4}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:depth}{{2}{4}{\textbf {Thinking-depth curves and the $\deltaefe $ controller across four environments.} Lines: success of fixed refinement depths. Stars: adaptive halting, plotted at its \emph {actually used} mean depth. The controller lands on each environment's plateau without depth tuning: $\sim $15 of 30 iterations on TwoRoom, $\sim $26 on PushT, $\sim $21 on Reacher.\relax }{figure.caption.2}{}}
 \citation{yu2020mopo,kumar2020cql}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces \textbf  {Thinking-depth curves and the $\Delta \mathrm  {EFE}$ controller across four environments.} Lines: success of fixed refinement depths. Stars: adaptive halting, plotted at its \emph  {actually used} mean depth. The controller lands on each environment's plateau without depth tuning: $\sim $15 of 30 iterations on TwoRoom, $\sim $26 on PushT, $\sim $21 on Reacher.\relax }}{4}{figure.caption.1}\protected@file@percent }
-\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{fig:depth}{{1}{4}{\textbf {Thinking-depth curves and the $\deltaefe $ controller across four environments.} Lines: success of fixed refinement depths. Stars: adaptive halting, plotted at its \emph {actually used} mean depth. The controller lands on each environment's plateau without depth tuning: $\sim $15 of 30 iterations on TwoRoom, $\sim $26 on PushT, $\sim $21 on Reacher.\relax }{figure.caption.1}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Reversed: the epistemic term as a robustness prior}{4}{subsection.5.1}\protected@file@percent }
-\newlabel{sec:reversed}{{5.1}{4}{Reversed: the epistemic term as a robustness prior}{subsection.5.1}{}}
-\citation{sekar2020plan2explore}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textbf  {Left: free-energy descent with per-instance halting points (red).} Most instances collapse within 5--10 iterations; the controller keeps thinking on the slow-descent outlier. \textbf  {Right: harder instances think longer} where difficulty varies (PushT, $r{\approx }0.3$).\relax }}{5}{figure.caption.2}\protected@file@percent }
-\newlabel{fig:descent}{{2}{5}{\textbf {Left: free-energy descent with per-instance halting points (red).} Most instances collapse within 5--10 iterations; the controller keeps thinking on the slow-descent outlier. \textbf {Right: harder instances think longer} where difficulty varies (PushT, $r{\approx }0.3$).\relax }{figure.caption.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces \textbf  {Left: free-energy descent with per-instance halting points (red).} Most instances collapse within 5--10 iterations; the controller keeps thinking on the slow-descent outlier. \textbf  {Right: harder instances think longer} where difficulty varies (PushT, $r{\approx }0.3$).\relax }}{5}{figure.caption.3}\protected@file@percent }
+\newlabel{fig:descent}{{3}{5}{\textbf {Left: free-energy descent with per-instance halting points (red).} Most instances collapse within 5--10 iterations; the controller keeps thinking on the slow-descent outlier. \textbf {Right: harder instances think longer} where difficulty varies (PushT, $r{\approx }0.3$).\relax }{figure.caption.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Results II: What the Epistemic Term Is (Not) For}{5}{section.5}\protected@file@percent }
+\newlabel{sec:beta}{{5}{5}{Results II: What the Epistemic Term Is (Not) For}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Reversed: the epistemic term as a robustness prior}{5}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:reversed}{{5.1}{5}{Reversed: the epistemic term as a robustness prior}{subsection.5.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {5.2}The blind spot: over-optimization is invisible from inside the cost}{5}{subsection.5.2}\protected@file@percent }
 \newlabel{sec:blindspot}{{5.2}{5}{The blind spot: over-optimization is invisible from inside the cost}{subsection.5.2}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Ablations and Robustness}{5}{section.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {7}Discussion and Limitations}{5}{section.7}\protected@file@percent }
+\citation{sekar2020plan2explore}
 \bibstyle{unsrtnat}
 \bibdata{references}
 \bibcite{geiping2025recurrent}{{1}{2025}{{Geiping et~al.}}{{}}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces \textbf  {Three test-time uses of the same uncertainty signal.} Seeking uncertainty (the textbook exploration reading) fails on a frozen model; avoiding it is robust planning and pays where the model is poor; feeding it to the halting controller governs how long to think.\relax }}{6}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:roles}{{4}{6}{\textbf {Three test-time uses of the same uncertainty signal.} Seeking uncertainty (the textbook exploration reading) fails on a frozen model; avoiding it is robust planning and pays where the model is poor; feeding it to the halting controller governs how long to think.\relax }{figure.caption.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Ablations and Robustness}{6}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Discussion and Limitations}{6}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{6}{section.8}\protected@file@percent }
 \bibcite{wang2025hrm}{{2}{2025}{{Wang et~al.}}{{}}}
 \bibcite{jolicoeur2025trm}{{3}{2025}{{Jolicoeur-Martineau}}{{}}}
 \bibcite{hafner2023dreamerv3}{{4}{2023}{{Hafner et~al.}}{{Hafner, Pasukonis, Ba, and Lillicrap}}}
 \bibcite{assran2025vjepa2}{{5}{2025}{{Assran et~al.}}{{}}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces \textbf  {Dose--response of the epistemic weight $\beta $.} Positive $\beta $ (textbook information seeking) degrades success monotonically in every environment---down to $6\%$ on PushT. Negative $\beta $ (uncertainty penalty) is null on expert-data environments and beneficial on Reacher, whose world model was trained on random-policy data.\relax }}{6}{figure.caption.3}\protected@file@percent }
-\newlabel{fig:beta}{{3}{6}{\textbf {Dose--response of the epistemic weight $\beta $.} Positive $\beta $ (textbook information seeking) degrades success monotonically in every environment---down to $6\%$ on PushT. Negative $\beta $ (uncertainty penalty) is null on expert-data environments and beneficial on Reacher, whose world model was trained on random-policy data.\relax }{figure.caption.3}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{6}{section.8}\protected@file@percent }
 \bibcite{friston2010fep}{{6}{2010}{{Friston}}{{}}}
 \bibcite{parr2022active}{{7}{2022}{{Parr et~al.}}{{Parr, Pezzulo, and Friston}}}
 \bibcite{millidge2021whence}{{8}{2021}{{Millidge et~al.}}{{Millidge, Tschantz, and Buckley}}}
 \bibcite{maes2026lewm}{{9}{2026}{{Maes et~al.}}{{Maes, Le~Lidec, Scieur, LeCun, and Balestriero}}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces \textbf  {Dose--response of the epistemic weight $\beta $.} Positive $\beta $ (textbook information seeking) degrades success monotonically in every environment---down to $6\%$ on PushT. Negative $\beta $ (uncertainty penalty) is null on expert-data environments and beneficial on Reacher, whose world model was trained on random-policy data.\relax }}{7}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:beta}{{5}{7}{\textbf {Dose--response of the epistemic weight $\beta $.} Positive $\beta $ (textbook information seeking) degrades success monotonically in every environment---down to $6\%$ on PushT. Negative $\beta $ (uncertainty penalty) is null on expert-data environments and beneficial on Reacher, whose world model was trained on random-policy data.\relax }{figure.caption.5}{}}
 \bibcite{kumar2020cql}{{10}{2020}{{Kumar et~al.}}{{Kumar, Zhou, Tucker, and Levine}}}
 \bibcite{yu2020mopo}{{11}{2020}{{Yu et~al.}}{{Yu, Thomas, Yu, Ermon, Zou, Levine, Finn, and Ma}}}
 \bibcite{ueltzhoffer2018daif}{{12}{2018}{{Ueltzh{\"o}ffer}}{{}}}
@@ -86,6 +90,6 @@
 \bibcite{hansen2022tdmpc}{{19}{2022}{{Hansen et~al.}}{{Hansen, Wang, and Su}}}
 \bibcite{graves2016act}{{20}{2016}{{Graves}}{{}}}
 \bibcite{rubinstein1999cem}{{21}{1999}{{Rubinstein}}{{}}}
-\@writefile{toc}{\contentsline {section}{\numberline {A}Full Results Tables}{7}{appendix.A}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {B}Reproducibility}{7}{appendix.B}\protected@file@percent }
-\gdef \@abspage@last{7}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Full Results Tables}{8}{appendix.A}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {B}Reproducibility}{8}{appendix.B}\protected@file@percent }
+\gdef \@abspage@last{8}
