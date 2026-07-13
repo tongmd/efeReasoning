@@ -1,0 +1,74 @@
+\documentclass[tikz,border=2.5pt]{standalone}
+\usepackage{times}
+\usepackage{amssymb}
+\usepackage{textcomp}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+
+\definecolor{cblue}{HTML}{1F77B4}
+\definecolor{cgreen}{HTML}{2CA02C}
+\definecolor{corange}{HTML}{FF7F0E}
+\definecolor{cred}{HTML}{D62728}
+\definecolor{cgray}{HTML}{999999}
+\definecolor{clgray}{HTML}{BBBBBB}
+
+\begin{document}
+\begin{tikzpicture}[x=1in,y=1in,line cap=round,line join=round,
+  >={Stealth[length=3.5pt,width=3pt]},
+  box/.style={draw=black!70,line width=0.5pt,rounded corners=2.5pt,inner sep=0pt},
+  flow/.style={draw=black!70,line width=0.55pt,->},
+  ttl/.style={font=\fontsize{8.5}{10.2}\selectfont,inner sep=1pt},
+  lbl/.style={font=\fontsize{8}{9.6}\selectfont,inner sep=1pt},
+  caplbl/.style={font=\fontsize{8}{9.6}\itshape\selectfont,inner sep=0.5pt,text=black!75},
+  curve/.style={line width=0.9pt}]
+
+% ---------------------------------------------------------------- geometry --
+% rule box on top center; three family cards in a row below
+% rule box: (1.85,1.50)-(3.75,2.22)
+% cards:    (0.00,0.15)-(1.60,1.05), (2.00,0.15)-(3.60,1.05), (4.00,0.15)-(5.60,1.05)
+
+% ============================ rule box (frozen) =============================
+\draw[box] (1.85,1.50) rectangle (3.75,2.22);
+\node[ttl] at (2.80,2.11) {\textsc{$\Delta$efe stall rule --- frozen once}};
+% mini descent plot with stall star (echoes the halting controller)
+\draw[draw=black,line width=0.45pt,->] (2.00,1.60) -- (2.62,1.60);
+\draw[draw=black,line width=0.45pt,->] (2.00,1.60) -- (2.00,1.98);
+\draw[curve,line width=0.8pt,cblue] plot[smooth,tension=0.7] coordinates
+  {(2.03,1.95) (2.14,1.80) (2.25,1.71) (2.36,1.665) (2.47,1.645) (2.58,1.64)};
+\draw[cred,line width=0.55pt,dash pattern=on 2pt off 1.6pt] (2.47,1.60) -- (2.47,1.82);
+\node[star,star points=5,star point ratio=2.2,fill=cred,draw=cred,inner sep=1.0pt] at (2.47,1.645) {};
+\node[lbl] at (3.22,1.86) {halt when the descent};
+\node[lbl] at (3.22,1.74) {of elite EFE stalls};
+\node[caplbl] at (3.22,1.60) {one $\varepsilon$, no per-task tuning};
+
+% ================================ fan-out ===================================
+\draw[flow] (2.62,1.50) -- (0.80,1.05);
+\draw[flow] (2.80,1.50) -- (2.80,1.05);
+\draw[flow] (2.98,1.50) -- (4.80,1.05);
+\node[lbl,text=black!75,fill=white,inner sep=1.5pt] at (2.80,1.26) {same statistic, same stall test};
+
+% ============================ card 1: LeWM ==================================
+\draw[box] (0.00,0.15) rectangle (1.60,1.05);
+\node[ttl] at (0.80,0.93) {\textsc{lewm}};
+\node[lbl] at (0.80,0.75) {JEPA latent world model};
+\node[lbl] at (0.80,0.61) {CEM planner};
+\node[lbl] at (0.80,0.47) {4 environments};
+\node[caplbl,text=cred] at (0.80,0.27) {rule developed \& frozen here};
+
+% ============================ card 2: DINO-WM ===============================
+\draw[box] (2.00,0.15) rectangle (3.60,1.05);
+\node[ttl] at (2.80,0.93) {\textsc{dino-wm}};
+\node[lbl] at (2.80,0.75) {DINOv2 latent world model};
+\node[lbl] at (2.80,0.61) {CEM planner};
+\node[lbl] at (2.80,0.47) {released checkpoints};
+\node[caplbl] at (2.80,0.27) {transferred unchanged};
+
+% ============================ card 3: TD-MPC2 ===============================
+\draw[box] (4.00,0.15) rectangle (5.60,1.05);
+\node[ttl] at (4.80,0.93) {\textsc{td-mpc2}};
+\node[lbl] at (4.80,0.75) {TOLD latent world model};
+\node[lbl] at (4.80,0.61) {MPPI planner};
+\node[lbl] at (4.80,0.47) {19 DMControl tasks};
+\node[caplbl] at (4.80,0.27) {transferred unchanged};
+
+\end{tikzpicture}
+\end{document}
