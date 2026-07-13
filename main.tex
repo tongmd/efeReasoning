@@ -150,11 +150,11 @@ The coverage account of Sec.~\ref{sec:reversed} rests on a cross-environment con
 
 \textbf{Coverage, not quality, switches the penalty on.} The ladder falsifies the simplest reading of Sec.~\ref{sec:reversed}---that the uncertainty penalty pays wherever the model is weak. On TwoRoom, whose training data is expert demonstrations with full coverage of the task distribution, checkpoints spanning nearly three orders of magnitude in probe error show \emph{no} negative-$\beta$ gain at any rung after seed averaging: even at the weakest checkpoint, where success roughly halves, the contrast is null, and the stronger rungs lean slightly against the penalty (Table~\ref{tab:ladder}; Fig.~\ref{fig:ladder}, left). On Reacher, whose data is random-policy, the penalty pays across the weak-to-mid ladder: the relative gain is largest at the highest probe errors---roughly a sixth of baseline success at the weakest rung---and compresses as the model strengthens while staying positive in sign through the mid-ladder. At the strongest rungs, where baseline success approaches its ceiling and headroom compresses, the mean gain becomes intermittent---positive at one of the three top rungs, null at the other two---but never reverses; the released-model anchor of Sec.~\ref{sec:reversed}, an independently trained checkpoint on the same data whose probe error lands between the two strongest rungs yet whose baseline sits well below their ceiling, retains a clear seed-replicated gain---consistent with the headroom account (Fig.~\ref{fig:ladder}, right, stars). A detail sharpens the causal reading: Reacher's ladder is not monotone in training epoch---one mid-ladder checkpoint regresses in probe error---and the largest gain sits on exactly that regression, tracking probe error rather than epoch index, which a coverage account predicts and a training-schedule confound does not. The revised statement of principle: \emph{the penalty pays where the training data leaves gaps to avoid; model quality modulates how much, but a weak model with complete coverage has nothing to avoid.}
 
-\textbf{Halting across the ladder.} The cost-stall controller is quality-agnostic in practice: it never falls below the fixed-depth baseline beyond seed noise at any rung of either ladder (Table~\ref{tab:ladder})---the stall statistic makes no assumptions about how good the model is, consistent with its cross-family transfer (Sec.~\ref{sec:crossfamily}). The epistemic-aware variant is mixed: statistically indistinguishable from cost-only halting on TwoRoom once seeds are averaged, below it at the weakest rungs of \emph{both} ladders, and seed-replicated in \emph{opposite} directions at two adjacent strong Reacher rungs---the epistemic estimate of a badly-trained model is itself untrustworthy, and even between neighboring stronger models its sign flips. We therefore treat epistemic-aware halting as an option rather than a default; its seed-replicated wins sit in a narrow quality band on Reacher---the ladder rung and the released model whose probe errors nearly coincide (Table~\ref{tab:stopping})---and, through its harder-to-exploit ensemble objective rather than its stopping rule, in the Wall collapse (Sec.~\ref{sec:wall}).
+\textbf{Halting across the ladder.} The cost-stall controller is quality-agnostic in practice: it matches or exceeds the fixed-depth baseline within seed noise at every rung of either ladder but one---a strong Reacher rung where it gives up roughly a tenth of baseline success (Table~\ref{tab:ladder})---the stall statistic makes no assumptions about how good the model is, consistent with its cross-family transfer (Sec.~\ref{sec:crossfamily}). The epistemic-aware variant is mixed: statistically indistinguishable from cost-only halting on TwoRoom once seeds are averaged (a small positive lean at most rungs, none beyond noise), below it at the weakest rungs of \emph{both} ladders, and seed-replicated in \emph{opposite} directions at two adjacent strong Reacher rungs---recovering precisely the rung that cost-only halting drops, then falling below at the next---the epistemic estimate of a badly-trained model is itself untrustworthy, and even between neighboring stronger models its sign flips. We therefore treat epistemic-aware halting as an option rather than a default; its seed-replicated wins sit in a narrow quality band on Reacher---the ladder rung and the released model whose probe errors nearly coincide (Table~\ref{tab:stopping})---and, through its harder-to-exploit ensemble objective rather than its stopping rule, in the Wall collapse (Sec.~\ref{sec:wall}).
 
 \begin{table}[t]
 \centering
-\caption{\textbf{Within-environment model-quality ladder.} Per-epoch LeWM checkpoints (e$n$ = epoch $n$), 50 episodes per cell. Probe: held-out one-step MSE. Success at $\beta{=}0$, $\beta{=}{-}10$, and under cost-only (adaCost) vs.\ epistemic-aware (adaEFE) halting. $\beta$ cells: Reacher: 5 seeds at every rung; TwoRoom e1: 5 seeds, all other rungs: 3 seeds ($\pm$ s.d.). Halting cells: TwoRoom e1/e3/e5/e8 and Reacher e1/e8/e12/e18: 3 seeds; all others: seed 42. Released-model anchors for reference (Sec.~\ref{sec:reversed}): Reacher $81.0{\pm}1.0$ ($\beta{=}{-}10$) vs.\ $72.0{\pm}5.9$ ($\beta{=}0$) at probe MSE $0.027$; TwoRoom $88$ vs.\ $90$ (no gain) at probe MSE $0.066$.}
+\caption{\textbf{Within-environment model-quality ladder.} Per-epoch LeWM checkpoints (e$n$ = epoch $n$), 50 episodes per cell. Probe: held-out one-step MSE. Success at $\beta{=}0$, $\beta{=}{-}10$, and under cost-only (adaCost) vs.\ epistemic-aware (adaEFE) halting. $\beta$ cells: Reacher: 5 seeds at every rung; TwoRoom e1: 5 seeds, all other rungs: 3 seeds. Halting cells: 3 seeds at every rung ($\pm$ s.d.). Released-model anchors for reference (Sec.~\ref{sec:reversed}): Reacher $81.0{\pm}1.0$ ($\beta{=}{-}10$) vs.\ $72.0{\pm}5.9$ ($\beta{=}0$) at probe MSE $0.027$; TwoRoom $88$ vs.\ $90$ (no gain) at probe MSE $0.066$.}
 \label{tab:ladder}
 \footnotesize
 \setlength{\tabcolsep}{5pt}
@@ -163,19 +163,19 @@ The coverage account of Sec.~\ref{sec:reversed} rests on a cross-environment con
 Env & Ckpt & Probe MSE & $\beta{=}0$ & $\beta{=}{-}10$ & adaCost & adaEFE \\
 \midrule
 TwoRoom & e1  & $2.161$ & $48.0{\pm}3.3$ & $48.8{\pm}2.7$ & $45.3{\pm}1.9$ & $42.7{\pm}0.9$ \\
-        & e2  & $0.232$ & $88.0{\pm}3.3$ & $88.0{\pm}4.3$ & $88$ & $94$ \\
+        & e2  & $0.232$ & $88.0{\pm}3.3$ & $88.0{\pm}4.3$ & $87.3{\pm}0.9$ & $89.3{\pm}3.4$ \\
         & e3  & $0.157$ & $90.0{\pm}1.6$ & $88.7{\pm}0.9$ & $90.7{\pm}0.9$ & $92.0{\pm}1.6$ \\
         & e5  & $0.158$ & $88.0{\pm}4.3$ & $90.0{\pm}2.8$ & $90.0{\pm}1.6$ & $90.7{\pm}5.0$ \\
         & e8  & $0.079$ & $89.3{\pm}0.9$ & $88.7{\pm}0.9$ & $89.3{\pm}0.9$ & $89.3{\pm}1.9$ \\
-        & e12 & $0.037$ & $87.3{\pm}0.9$ & $84.7{\pm}1.9$ & $86$ & $84$ \\
-        & e18 & $0.014$ & $84.7{\pm}2.5$ & $84.0{\pm}2.8$ & $88$ & $86$ \\
-        & e25 & $0.006$ & $82.0{\pm}4.9$ & $84.0{\pm}1.6$ & $90$ & $92$ \\
-        & e30 & $0.004$ & $86.0{\pm}1.6$ & $84.0{\pm}2.8$ & $92$ & $92$ \\
+        & e12 & $0.037$ & $87.3{\pm}0.9$ & $84.7{\pm}1.9$ & $85.3{\pm}0.9$ & $87.3{\pm}2.5$ \\
+        & e18 & $0.014$ & $84.7{\pm}2.5$ & $84.0{\pm}2.8$ & $84.7{\pm}2.5$ & $86.0{\pm}3.3$ \\
+        & e25 & $0.006$ & $82.0{\pm}4.9$ & $84.0{\pm}1.6$ & $86.0{\pm}2.8$ & $86.7{\pm}5.0$ \\
+        & e30 & $0.004$ & $86.0{\pm}1.6$ & $84.0{\pm}2.8$ & $86.0{\pm}4.3$ & $87.3{\pm}4.1$ \\
 \midrule
 Reacher & e1  & $0.137$ & $35.2{\pm}6.5$ & $39.6{\pm}4.1$ & $44.0{\pm}7.1$ & $38.0{\pm}8.5$ \\
-        & e2  & $0.055$ & $50.8{\pm}10.7$ & $52.8{\pm}8.2$ & $52$ & $36$ \\
-        & e3  & $0.194$ & $42.8{\pm}5.7$ & $49.6{\pm}6.2$ & $42$ & $42$ \\
-        & e5  & $0.052$ & $62.8{\pm}5.3$ & $64.4{\pm}2.9$ & $62$ & $62$ \\
+        & e2  & $0.055$ & $50.8{\pm}10.7$ & $52.8{\pm}8.2$ & $46.7{\pm}10.5$ & $44.0{\pm}6.5$ \\
+        & e3  & $0.194$ & $42.8{\pm}5.7$ & $49.6{\pm}6.2$ & $42.0{\pm}1.6$ & $44.0{\pm}5.9$ \\
+        & e5  & $0.052$ & $62.8{\pm}5.3$ & $64.4{\pm}2.9$ & $62.0{\pm}4.9$ & $60.7{\pm}5.0$ \\
         & e8  & $0.028$ & $78.4{\pm}4.3$ & $75.6{\pm}6.5$ & $70.7{\pm}4.1$ & $76.0{\pm}3.3$ \\
         & e12 & $0.023$ & $80.8{\pm}4.3$ & $85.6{\pm}3.2$ & $85.3{\pm}0.9$ & $78.7{\pm}2.5$ \\
         & e18 & $0.020$ & $84.4{\pm}5.1$ & $85.6{\pm}2.9$ & $80.7{\pm}3.4$ & $79.3{\pm}3.4$ \\
