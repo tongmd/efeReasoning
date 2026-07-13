@@ -1,0 +1,82 @@
+\documentclass[tikz,border=2.5pt]{standalone}
+\usepackage{times}
+\usepackage{amssymb}
+\usepackage{textcomp}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+
+\definecolor{cblue}{HTML}{1F77B4}
+\definecolor{cgreen}{HTML}{2CA02C}
+\definecolor{corange}{HTML}{FF7F0E}
+\definecolor{cred}{HTML}{D62728}
+\definecolor{cgray}{HTML}{999999}
+\definecolor{clgray}{HTML}{BBBBBB}
+
+\begin{document}
+\begin{tikzpicture}[x=1in,y=1in,line cap=round,line join=round,
+  >={Stealth[length=3.5pt,width=3pt]},
+  box/.style={draw=black!70,line width=0.5pt,rounded corners=2.5pt,inner sep=0pt},
+  flow/.style={draw=black!70,line width=0.55pt,->},
+  ttl/.style={font=\fontsize{8.5}{10.2}\selectfont,inner sep=1pt},
+  lbl/.style={font=\fontsize{8}{9.6}\selectfont,inner sep=1pt},
+  caplbl/.style={font=\fontsize{8}{9.6}\itshape\selectfont,inner sep=0.5pt,text=black!75},
+  curve/.style={line width=0.9pt}]
+
+% ---------------------------------------------------------------- geometry --
+% three boxes on a row, y-center 0.62; feedback loop above at y=1.32
+% Box A: (0.00,0.22)-(1.40,1.02)   world model + imagined futures
+% Box B: (1.78,0.22)-(3.10,1.02)   EFE score
+% Box C: (3.48,0.22)-(4.88,1.02)   halting controller
+
+% ============================= BOX A: world model ===========================
+\draw[box] (-0.11,0.22) rectangle (1.51,1.02);
+\node[ttl] at (0.70,0.91) {\textsc{frozen latent world model}};
+% fan of imagined candidate futures from a start state
+\fill[black!70] (0.17,0.55) circle (0.014);
+\draw[curve,line width=0.55pt,clgray] plot[smooth,tension=0.8] coordinates
+  {(0.17,0.55) (0.48,0.70) (0.83,0.76) (1.18,0.78)};
+\draw[curve,line width=0.55pt,clgray] plot[smooth,tension=0.8] coordinates
+  {(0.17,0.55) (0.50,0.62) (0.86,0.62) (1.20,0.66)};
+\draw[curve,line width=0.55pt,clgray] plot[smooth,tension=0.8] coordinates
+  {(0.17,0.55) (0.48,0.50) (0.84,0.44) (1.18,0.44)};
+\draw[curve,line width=0.55pt,clgray] plot[smooth,tension=0.8] coordinates
+  {(0.17,0.55) (0.46,0.40) (0.80,0.33) (1.16,0.32)};
+\draw[curve,line width=0.8pt,cblue] plot[smooth,tension=0.8] coordinates
+  {(0.17,0.55) (0.50,0.55) (0.85,0.52) (1.20,0.55)};
+\node[caplbl] at (0.72,0.13) {imagines candidate futures};
+
+% ============================= BOX B: EFE score =============================
+\draw[flow] (1.40,0.62) -- (1.78,0.62);
+\draw[box] (1.78,0.22) rectangle (3.10,1.02);
+\node[ttl] at (2.44,0.91) {\textsc{efe score}};
+\node[lbl] at (2.44,0.68) {{\color{cblue}pragmatic} $+\ \beta\times{}$\color{corange}epistemic};
+\node[caplbl] at (2.13,0.53) {\color{cblue}goal};
+\node[caplbl] at (2.76,0.53) {\color{corange}uncertainty};
+\node[lbl] at (2.44,0.33) {rank candidates, keep elites};
+
+% ========================= BOX C: halting controller ========================
+\draw[flow] (3.10,0.62) -- (3.48,0.62) node[midway,above,lbl,text=black!75,inner sep=2pt]{};
+\draw[box] (3.48,0.22) rectangle (4.88,1.02);
+\node[ttl] at (4.18,0.91) {\textsc{halting controller}};
+% mini plot: elite-EFE descent with red stall marker
+\draw[draw=black,line width=0.45pt,->] (3.64,0.32) -- (4.42,0.32);
+\draw[draw=black,line width=0.45pt,->] (3.64,0.32) -- (3.64,0.78);
+\draw[curve,line width=0.8pt,cblue] plot[smooth,tension=0.7] coordinates
+  {(3.68,0.74) (3.82,0.56) (3.96,0.44) (4.10,0.385) (4.24,0.365) (4.38,0.36)};
+\draw[cred,line width=0.6pt,dash pattern=on 2pt off 1.6pt] (4.24,0.32) -- (4.24,0.60);
+\node[star,star points=5,star point ratio=2.2,fill=cred,draw=cred,inner sep=1.1pt] at (4.24,0.365) {};
+\node[lbl,text=cred] at (4.28,0.68) {stall};
+\node[lbl,rotate=90,anchor=south,inner sep=1pt] at (4.60,0.60) {elite EFE};
+\node[caplbl] at (4.18,0.13) {$\Delta$EFE stall test};
+
+% ================================ act arrow =================================
+\draw[flow,draw=cred,line width=0.7pt] (4.88,0.62) -- (5.24,0.62);
+\node[ttl,text=cred,anchor=west] at (5.27,0.62) {\textbf{act}};
+
+% ============================= think-more loop ==============================
+\draw[flow,draw=cgray]
+  (4.18,1.02) -- (4.18,1.30) -- (0.70,1.30) -- (0.70,1.06);
+\node[lbl,text=black!75,fill=white,inner sep=2pt] at (2.44,1.30)
+  {think more\, (one more refinement iteration)};
+
+\end{tikzpicture}
+\end{document}

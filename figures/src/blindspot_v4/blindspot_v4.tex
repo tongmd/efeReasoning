@@ -1,0 +1,50 @@
+\documentclass[tikz,border=2.5pt]{standalone}
+\usepackage{times}
+\usepackage{amssymb}
+\usepackage{textcomp}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{cblue}{HTML}{1F77B4}
+\definecolor{cgreen}{HTML}{2CA02C}
+\definecolor{corange}{HTML}{FF7F0E}
+\definecolor{cred}{HTML}{D62728}
+\definecolor{cgray}{HTML}{999999}
+\definecolor{clgray}{HTML}{BBBBBB}
+
+\begin{document}
+\begin{tikzpicture}[x=1in,y=1in,line cap=round,line join=round,
+  >={Stealth[length=3.5pt,width=3pt]},
+  axisline/.style={draw=black,line width=0.5pt,->},
+  curve/.style={line width=0.9pt},
+  lbl/.style={font=\fontsize{8}{9.6}\selectfont,inner sep=1pt},
+  caplbl/.style={font=\fontsize{8}{9.6}\itshape\selectfont,inner sep=0.5pt,text=black!75}]
+
+% ------------------------------------------------------------------- axes ---
+\draw[axisline] (0.20,0.50) -- (3.05,0.50);
+\draw[axisline] (0.20,0.50) -- (0.20,1.95);
+\node[lbl] at (1.62,0.385) {refinement iterations};
+
+% ------------------------------ useful depth (red dashed divergence line) ---
+\draw[cred,line width=0.6pt,dash pattern=on 2pt off 1.6pt] (1.42,0.50) -- (1.42,1.88);
+\node[lbl,text=cred,anchor=south] at (1.42,1.90) {useful depth};
+
+% ------------------------- optimized cost (blue): keeps improving -----------
+\draw[curve,cblue] plot[smooth,tension=0.7] coordinates
+  {(0.32,1.82) (0.62,1.42) (0.92,1.16) (1.22,1.00) (1.52,0.90) (1.92,0.80) (2.42,0.72) (2.88,0.67)};
+\node[lbl,text=cblue,anchor=north] at (2.42,0.68) {optimized cost};
+
+% ------------------------- true success (gray): peaks, then declines --------
+\draw[curve,cgray] plot[smooth,tension=0.7] coordinates
+  {(0.32,0.62) (0.62,0.92) (0.92,1.22) (1.22,1.42) (1.42,1.46) (1.72,1.40) (2.12,1.24) (2.52,1.08) (2.88,0.96)};
+\node[lbl,text=cgray,anchor=south] at (0.72,1.04) {true success};
+
+% ------------------- epistemic signal (orange): drifts upward past line -----
+\draw[curve,corange] plot[smooth,tension=0.7] coordinates
+  {(0.32,0.80) (0.72,0.77) (1.12,0.76) (1.42,0.78) (1.82,0.90) (2.32,1.14) (2.88,1.38)};
+\node[lbl,text=corange,anchor=south west] at (2.30,1.28) {epistemic signal};
+
+% --------------------------- exploitation annotation ------------------------
+\node[caplbl,text=cred] at (2.24,1.76) {model exploitation};
+
+\end{tikzpicture}
+\end{document}

@@ -31,7 +31,7 @@ Planning on a learned latent world model spends test-time compute by iteratively
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.72\linewidth]{figures/teaser_v3.png}
+\includegraphics[width=\linewidth]{figures/teaser_v4.pdf}
 \caption{\textbf{EFE as a test-time compute controller.} A frozen latent world model imagines candidate futures; candidates are scored by a pragmatic goal term and a $\beta$-weighted epistemic (uncertainty) term (Eq.~\ref{eq:efe}); a halting controller watches the elite-EFE descent and decides between another refinement iteration (``think more'') and acting. This paper measures what each signal is actually good for.}
 \label{fig:teaser}
 \end{figure}
@@ -122,7 +122,7 @@ i.e., when a marginal iteration no longer buys free-energy descent. With batch s
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.8\linewidth]{figures/roles_v3.png}
+\includegraphics[width=0.966\linewidth]{figures/roles_v4.pdf}
 \caption{\textbf{Three test-time uses of the same uncertainty signal.} Seeking uncertainty (the textbook exploration reading) fails on a frozen model; avoiding it is robust planning and pays where the model's training data has gaps; feeding it to the halting controller governs how long to think.}
 \label{fig:roles}
 \end{figure}
@@ -185,7 +185,7 @@ Reacher & e1  & $0.137$ & $35.2{\pm}6.5$ & $39.6{\pm}4.1$ & $48$ & $32$ \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.9\linewidth]{figures/fig13_ladder.png}
+\includegraphics[width=\linewidth]{figures/fig13_ladder.png}
 \caption{\textbf{Coverage gates the uncertainty penalty; quality modulates it.} Success at $\beta{=}0$ vs.\ $\beta{=}{-}10$ per ladder checkpoint, plotted against held-out one-step probe MSE (log scale, worse $\to$ better; error bars: s.d.\ over seeds where $n{>}1$; Table~\ref{tab:ladder}). TwoRoom (expert data, full coverage): the curves coincide at every rung, including the weakest. Reacher (random-policy data): $\beta{=}{-}10$ sits above $\beta{=}0$ across the weak-to-mid rungs; at the strongest rungs the contrast is intermittent (two nulls, one gain) and never reverses. Released-model anchors (stars), plotted at their measured probe error, land in the strong-quality band: Reacher $81.0{\pm}1.0$ vs.\ $72.0{\pm}5.9$; TwoRoom $88$ vs.\ $90$ (no gain).}
 \label{fig:ladder}
 \end{figure}
@@ -199,7 +199,7 @@ The epistemic signal offers a partial exit. Over the same solves, while the prag
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.55\linewidth]{figures/blindspot_v3.png}
+\includegraphics[width=0.55\linewidth]{figures/blindspot_v4.pdf}
 \caption{\textbf{The blind spot's signature.} Past the useful depth (dashed), the optimized cost keeps improving while true success degrades---invisible to any cost-internal stopping rule---and the epistemic signal drifts upward, marking the slide into model exploitation.}
 \label{fig:blindspot}
 \end{figure}
@@ -213,7 +213,7 @@ The cost-internal rules behave exactly as the class-property claim predicts. The
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.62\linewidth]{figures/fig12_wall_collapse.png}
+\includegraphics[width=\linewidth]{figures/fig12_wall_collapse.png}
 \caption{\textbf{DINO-WM: PushT plateaus, Wall collapses (released checkpoints, 3 seeds; gray: per-seed, red: mean).} Wall's fixed-depth success peaks at $0.56{\pm}0.02$ (depth 15) and declines in every seed to $0.31{\pm}0.07$ at the 50-iteration cap---a ${\sim}44\%$ peak-to-cap drop (per-seed drops $0.20$--$0.32$ absolute). Stars omitted for clarity; cost-internal halting finds no stall during the collapse: under a 30-iteration halting budget the $\deltaefe$ rule runs to the cap on $48$--$49$ of $50$ episodes per seed, landing at $0.39{\pm}0.05$ ($\varepsilon{=}3{\times}10^{-3}$, mean depth $29.8$) and $0.41{\pm}0.05$ ($\varepsilon{=}10^{-2}$, depth $29.2$)---matching fixed depth $30$ ($0.39{\pm}0.04$), not the peak (3 seeds each); the epistemic-aware variant ($K{=}4$, $\varepsilon{=}10^{-2}$) likewise rides to the cap ($44$--$47/50$) yet lands at $0.52{\pm}0.08$ @ $29.1$---above the cost-only rule in every seed ($+6/{+}12/{+}16$)---its $K$-rollout ensemble-mean cost blunting, not eliminating, the exploitation that drives the collapse.}
 \label{fig:wall}
 \end{figure}
@@ -298,6 +298,7 @@ All 229 runs with per-seed success rates, mean allocated depths, and JSONL step 
 \label{tab:stopping}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
 Halting signal & TwoRoom & PushT & Cube & Reacher \\
@@ -313,12 +314,13 @@ elite-stability (self-cal.\ $t{=}1.0$) & $86.0$ @ $14.8$ & $90.0$ @ $23.7$ & $70
 \midrule
 best fixed depth & $90.0{\pm}2.8$ ($N{=}30$) & $88.4{\pm}5.0$ ($N{=}30$) & $67.3{\pm}7.4$ ($N{=}10$) & $72.0{\pm}5.9$ ($N{=}30$) \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.92\linewidth]{figures/fig10_halting_pareto.png}
+\includegraphics[width=\linewidth]{figures/fig10_halting_pareto.png}
 \caption{\textbf{Stopping-rule Pareto per environment.} Each halting signal at its threshold grid, plotted at mean used depth; gray line: fixed-depth curve; black star: the primary $\deltaefe$ controller. Cost-internal signals track the fixed-depth plateau reliably across seeds; geometric signals are seed-fragile where late refinement still matters (PushT), and none of the rules---whatever the signal---escapes the Cube blind spot.}
 \label{fig:pareto-stop}
 \end{figure}
@@ -357,7 +359,7 @@ guard $\gamma{=}1.5$        & $66.7{\pm}6.4$ @ $22.3$ & --- & --- & --- \\
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.72\linewidth]{figures/fig11_nbeta.png}
+\includegraphics[width=0.65\linewidth]{figures/fig11_nbeta.png}
 \caption{\textbf{Scale-matched dose--response.} Success under a dimensionless epistemic weight $\hat\beta$ (epistemic term rescaled to the pragmatic term's running magnitude). The asymmetry of Fig.~\ref{fig:beta} survives scale-matching: the positive direction collapses by $\hat\beta{=}{+}0.3$ while the negative direction is benign, and $\hat\beta{=}{-}0.3$ reproduces the Reacher gain.}
 \label{fig:nbeta}
 \end{figure}
