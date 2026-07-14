@@ -1,0 +1,79 @@
+% DRAFT — Track F / online-EFE subsection. NOT yet \input into main.tex.
+% Numbers: e3 three-arm cells final (3 seeds; b0 cells to be updated to 5 seeds
+% when qtwtight lands). TODO slots: twpart e5 quality-matched rung (7/12 runs
+% pending), 5-seed tightened b0 cells.
+% Style: main story only; relative numbers in text, absolutes in table/caption.
+
+\subsection{Can test-time learning substitute for avoidance?}
+\label{sec:online}
+
+The coverage account suggests a competing use of the same uncertainty signal:
+instead of \emph{avoiding} the training data's gaps ($\beta<0$), collect
+transitions at test time and \emph{learn} them away. We instrument the LeWM
+planner with an online adapter that fine-tunes the latent predictor---and only
+the predictor---during evaluation, using the exact training objective on a
+replay of transitions gathered by the executing policy, mixed with an anchor
+replay of original training clips and a parameter anchor
+$\lambda\lVert\theta-\theta_0\rVert^2$; the encoder and projection stay
+frozen, so updates are supervised regression on a fixed representation.
+Evaluation proceeds in sequential rounds of parallel episodes with the model
+persisting across rounds; frozen controls run the identical protocol, and with
+zero updates the pipeline reproduces the standard evaluation bit for bit.
+
+\textbf{Where the data has no hole, learning buys nothing.} On the Reacher
+ladder---random-policy data, broad coverage---online adaptation leaves success
+unchanged at a mid rung and \emph{costs} roughly a seventh of baseline success
+at the weakest rung, and the pre-registered interaction with the epistemic
+bonus is null at both rungs: seeking ($\beta>0$) is not rescued by the ability
+to learn from what it finds. The failure is not mechanical: in every online
+run the predictor's held-in error on collected transitions drops by roughly
+half while the anchor error stays flat---the model learns exactly what it is
+shown, and planning does not improve. Prediction gains and planning gains are
+dissociable.
+
+\textbf{Where the data has a hole, learning pays---and avoidance still
+matches it.} We then intervene on coverage directly: a TwoRoom variant trained
+with all episodes entering a far corner of one room removed
+(\emph{hole}), against a control trained with the same number of episodes
+dropped at random (\emph{volume}), and the full-data model, all evaluated on
+goals inside the held-out region. Online adaptation at $\beta{=}0$ lifts
+hole-model success by roughly a quarter, replicated in every seed; the volume
+control shows a fraction of that, within noise, and the full-coverage model
+none---the gain tracks the hole, not the data budget
+(Table~\ref{tab:online}). Yet the frozen hole-model recovers more still by
+simply avoiding what it does not know: the $\beta{<}0$ gain exceeds a third of
+baseline, no gradient steps required, and combining avoidance with learning
+adds only marginally on top. Seeking is never rescued: $\beta{>}0$ hurts the
+frozen hole-model and still trails the neutral arm after adaptation.
+% TODO: quality-matched rung sentence (twpart e5, probe-matched to tw100 e3)
+% once the remaining runs land.
+
+The upshot sharpens the paper's reading of expected free energy: the epistemic
+term earns its keep as a \emph{map of where not to go}, and at these scales
+that map is worth more than the test-time gradient steps it could purchase.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{llccc}
+\toprule
+Model (data) & Arm & $\beta{=}0$ & $\beta{=}{+}10$ & $\beta{=}{-}10$ \\
+\midrule
+hole (corner removed) & frozen & $54.7{\pm}4.9$ & $46.0{\pm}4.9$ & $74.7{\pm}4.1$ \\
+                      & online & $69.3{\pm}1.9$ & $54.7{\pm}6.6$ & $77.3{\pm}4.1$ \\
+volume (random drop)  & frozen & $66.0{\pm}5.9$ & $54.7{\pm}2.5$ & $74.0{\pm}2.8$ \\
+                      & online & $70.7{\pm}0.9$ & $62.7{\pm}7.5$ & $75.3{\pm}2.5$ \\
+full                  & frozen & $74.0{\pm}5.9$ & $70.7{\pm}3.8$ & $76.7{\pm}5.7$ \\
+                      & online & $75.3{\pm}4.7$ & $70.7{\pm}4.1$ & $75.3{\pm}4.1$ \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Coverage gates test-time learning.} Success (\%) on goals
+inside the held-out region, TwoRoom, checkpoint epoch~3, mean$\pm$s.d.\ over
+3 seeds (paired episodes across arms).
+% TODO: b0 cells -> 5 seeds (qtwtight); add twpart-e5 quality-matched row or
+% footnote; per-seed paired deltas in appendix.
+Reacher (broad coverage, no hole): online$-$frozen at $\beta{=}0$ is
+$-6.8{\pm}3.7$ (weak rung) and $+2.4{\pm}3.3$ (mid rung), 5 seeds; the
+seek-rescue interaction is null at both rungs.}
+\label{tab:online}
+\end{table}
