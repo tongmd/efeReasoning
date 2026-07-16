@@ -152,38 +152,6 @@ The coverage account of Sec.~\ref{sec:reversed} rests on a cross-environment con
 
 \textbf{Halting across the ladder.} The cost-stall controller is quality-agnostic in practice: it matches or exceeds the fixed-depth baseline within seed noise at every rung of either ladder but one---a strong Reacher rung where it gives up roughly a tenth of baseline success (Table~\ref{tab:ladder})---the stall statistic makes no assumptions about how good the model is, consistent with its cross-family transfer (Sec.~\ref{sec:crossfamily}). The epistemic-aware variant is mixed: statistically indistinguishable from cost-only halting on TwoRoom once seeds are averaged (a small positive lean at most rungs, none beyond noise), below it at the weakest rungs of \emph{both} ladders, and seed-replicated in \emph{opposite} directions at two adjacent strong Reacher rungs---recovering precisely the rung that cost-only halting drops, then falling below at the next---the epistemic estimate of a badly-trained model is itself untrustworthy, and even between neighboring stronger models its sign flips. We therefore treat epistemic-aware halting as an option rather than a default; its seed-replicated wins sit in a narrow quality band on Reacher---the ladder rung and the released model whose probe errors nearly coincide (Table~\ref{tab:stopping})---and, through its harder-to-exploit ensemble objective rather than its stopping rule, in the Wall collapse (Sec.~\ref{sec:wall}).
 
-\begin{table}[t]
-\centering
-\caption{\textbf{Within-environment model-quality ladder.} Per-epoch LeWM checkpoints (e$n$ = epoch $n$), 50 episodes per cell. Probe: held-out one-step MSE. Success at $\beta{=}0$, $\beta{=}{-}10$, and under cost-only (adaCost) vs.\ epistemic-aware (adaEFE) halting. $\beta$ cells: Reacher: 5 seeds at every rung; TwoRoom e1: 5 seeds, all other rungs: 3 seeds. Halting cells: 3 seeds at every rung ($\pm$ s.d.). Released-model anchors for reference (Sec.~\ref{sec:reversed}): Reacher $81.0{\pm}1.0$ ($\beta{=}{-}10$) vs.\ $72.0{\pm}5.9$ ($\beta{=}0$) at probe MSE $0.027$; TwoRoom $88$ vs.\ $90$ (no gain) at probe MSE $0.066$.}
-\label{tab:ladder}
-\footnotesize
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{llccccc}
-\toprule
-Env & Ckpt & Probe MSE & $\beta{=}0$ & $\beta{=}{-}10$ & adaCost & adaEFE \\
-\midrule
-TwoRoom & e1  & $2.161$ & $48.0{\pm}3.3$ & $48.8{\pm}2.7$ & $45.3{\pm}1.9$ & $42.7{\pm}0.9$ \\
-        & e2  & $0.232$ & $88.0{\pm}3.3$ & $88.0{\pm}4.3$ & $87.3{\pm}0.9$ & $89.3{\pm}3.4$ \\
-        & e3  & $0.157$ & $90.0{\pm}1.6$ & $88.7{\pm}0.9$ & $90.7{\pm}0.9$ & $92.0{\pm}1.6$ \\
-        & e5  & $0.158$ & $88.0{\pm}4.3$ & $90.0{\pm}2.8$ & $90.0{\pm}1.6$ & $90.7{\pm}5.0$ \\
-        & e8  & $0.079$ & $89.3{\pm}0.9$ & $88.7{\pm}0.9$ & $89.3{\pm}0.9$ & $89.3{\pm}1.9$ \\
-        & e12 & $0.037$ & $87.3{\pm}0.9$ & $84.7{\pm}1.9$ & $85.3{\pm}0.9$ & $87.3{\pm}2.5$ \\
-        & e18 & $0.014$ & $84.7{\pm}2.5$ & $84.0{\pm}2.8$ & $84.7{\pm}2.5$ & $86.0{\pm}3.3$ \\
-        & e25 & $0.006$ & $82.0{\pm}4.9$ & $84.0{\pm}1.6$ & $86.0{\pm}2.8$ & $86.7{\pm}5.0$ \\
-        & e30 & $0.004$ & $86.0{\pm}1.6$ & $84.0{\pm}2.8$ & $86.0{\pm}4.3$ & $87.3{\pm}4.1$ \\
-\midrule
-Reacher & e1  & $0.137$ & $35.2{\pm}6.5$ & $39.6{\pm}4.1$ & $44.0{\pm}7.1$ & $38.0{\pm}8.5$ \\
-        & e2  & $0.055$ & $50.8{\pm}10.7$ & $52.8{\pm}8.2$ & $46.7{\pm}10.5$ & $44.0{\pm}6.5$ \\
-        & e3  & $0.194$ & $42.8{\pm}5.7$ & $49.6{\pm}6.2$ & $42.0{\pm}1.6$ & $44.0{\pm}5.9$ \\
-        & e5  & $0.052$ & $62.8{\pm}5.3$ & $64.4{\pm}2.9$ & $62.0{\pm}4.9$ & $60.7{\pm}5.0$ \\
-        & e8  & $0.028$ & $78.4{\pm}4.3$ & $75.6{\pm}6.5$ & $70.7{\pm}4.1$ & $76.0{\pm}3.3$ \\
-        & e12 & $0.023$ & $80.8{\pm}4.3$ & $85.6{\pm}3.2$ & $85.3{\pm}0.9$ & $78.7{\pm}2.5$ \\
-        & e18 & $0.020$ & $84.4{\pm}5.1$ & $85.6{\pm}2.9$ & $80.7{\pm}3.4$ & $79.3{\pm}3.4$ \\
-        & e25 & $0.019$ & $82.0{\pm}5.5$ & $87.6{\pm}2.3$ & $82.7{\pm}3.4$ & $80.0{\pm}5.9$ \\
-        & e30 & $0.018$ & $81.2{\pm}5.5$ & $85.2{\pm}4.8$ & $82.7{\pm}4.1$ & $81.3{\pm}2.5$ \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \begin{figure}[t]
 \centering
@@ -229,7 +197,64 @@ The controller of Sec.~\ref{sec:controller} was developed and frozen on a single
 
 \textbf{TD-MPC2: nineteen tasks, one threshold.} TD-MPC2 \citep{hansen2024tdmpc2} refines action distributions by iterated MPPI against a learned latent value; we treat MPPI iterations as thinking depth, apply Eq.~\ref{eq:halt} to the elite planning cost, and evaluate the released single-task checkpoints on 19 DMControl tasks (10 episodes per task, iteration budget 12). The depth landscape alone justifies the exercise: the best fixed depth varies task by task and its histogram spans the entire tested grid (Table~\ref{tab:tdmpc2}), while a single greedy iteration forfeits about a quarter of achievable return on average---and essentially all of it on the worst task. Against this moving target, the transferred rule at its tightest threshold matches the best \emph{tuned} fixed depth to within a few percent on average, at roughly a third of the iteration budget, and stays within a few percent of best even on its worst task. Loosening the threshold trades worst-case fidelity for compute in the expected direction: mean performance degrades only gradually, but the worst task falls further from its optimum (Table~\ref{tab:tdmpc2}, caption). The rule was not retuned per task; the full threshold grid is disclosed.
 
-\begin{table}[t]
+
+\textbf{DINO-WM: a third family, pre-trained features.} DINO-WM \citep{zhou2024dinowm} plans by CEM over a dynamics model on frozen DINOv2 features; we again use the released checkpoints and treat CEM iterations as depth (budget 50, 3 seeds). On PushT the fixed-depth curve behaves like LeWM's healthy environments---steep early gains, an order-of-magnitude improvement from the first iterations to the plateau, no late decline---and the transferred rule halts on the plateau at just over half the budget, matching each seed's full-budget success within seed noise (Table~\ref{tab:dino}). The second DINO-WM environment does something none of our LeWM environments did, and it is the subject of Sec.~\ref{sec:wall}. The full cross of stopping signals, thresholds, environments, and seeds is still filling; every completed cell is reported.
+
+
+Taken together: the same stall rule, carried across three world-model families with one threshold per family and no per-task adjustment, lands within a few percent of each family's best tuned fixed depth wherever the depth curve is healthy---and where it is not, it fails in the same instructive way everywhere (Sec.~\ref{sec:wall}).
+
+\section{Ablations and Robustness}
+Ensemble size $K \in \{1,2,4,8\}$ leaves success flat on PushT---within the seed-noise band across an $8\times$ range of $K$ (App.~\ref{app:tables})---so the mean-imagination smoothing in Eq.~\ref{eq:efe} is not load-bearing; single-rollout baselines confirm the same null on TwoRoom (within seed noise; App.~\ref{app:tables}). Fixed-depth over-thinking beyond the plateau is null on PushT once seeds are averaged---extending depth $1.7\times$ past the plateau moves success within noise (Fig.~\ref{fig:depth}, App.~\ref{app:tables})---the degradation regime is real only where the model is weakest (Cube). Full per-run tables, all seeds, and every null result are in the appendix and the released logs.
+
+\section{Discussion and Limitations}
+\label{sec:limits}
+Our claims are deliberately scoped to \emph{test-time} planning on \emph{frozen} models in near-fully-observed, short receding-horizon control, with the epistemic term instantiated as an uncalibrated MC-dropout disagreement proxy rather than an explicit expected-information-gain over beliefs. This setting has no belief-update$\to$payoff loop over hidden state, which partly predetermines the failure of positive information seeking; Sec.~\ref{sec:online} closes part of this gap---adding an online model-learning loop---and finds that learning pays where coverage is missing but still does not rescue seeking; partially observed settings with explicit belief updates remain the right target for follow-up, where the epistemic term should recover its classical exploration role \citep{sekar2020plan2explore}. The core dissection uses one world-model family (JEPA/LeWM, 18M) at moderate scale---the transfer battery of Sec.~\ref{sec:crossfamily} carries the controller, though not the full dissection, to two further families; the environments are standard but small; success is measured over 50-episode protocols with 3--6 seeds, and we report seed dispersion for every headline number. The blind-spot analysis motivates, but does not deliver, a reliable per-instance exploitation alarm; the epistemic-drift-based stopping it suggests is tested in App.~\ref{app:guard} and reported as a negative. Finally, our halting principle---stop when marginal descent dies---should transfer to other iterative latent reasoners (recurrent-depth transformers, recursive refinement models), where the analogous curves and blind spots are worth mapping.
+
+\section{Conclusion}
+Dissected at test time on a frozen latent world model, expected free energy is mis-sold as an exploration objective and under-sold as everything else. Its descent is a reliable, tuning-free controller of how long to think---on our own models and on two planner families it was never tuned for; its epistemic component, used with the opposite sign to the textbook, buys robustness precisely where the model's training data leaves gaps to avoid; and its aggregate drift exposes---if not yet per instance---the moment when further thinking starts to cheat. The controller view, not the exploration view, is the productive reading of active inference for deployed world-model planning.
+
+\bibliographystyle{iclr2026_conference}
+\bibliography{references}
+
+\appendix
+\section{Full Results Tables}
+\label{app:tables}
+All 229 runs with per-seed success rates, mean allocated depths, and JSONL step traces are in \texttt{results/results.csv} and \texttt{results/figs/} of the code release. Additional figures: per-variant depth histograms (fig4), compute--success Pareto (fig6), seed dispersion (fig8), $K$ ablation (fig9).
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Within-environment model-quality ladder.} Per-epoch LeWM checkpoints (e$n$ = epoch $n$), 50 episodes per cell. Probe: held-out one-step MSE. Success at $\beta{=}0$, $\beta{=}{-}10$, and under cost-only (adaCost) vs.\ epistemic-aware (adaEFE) halting. $\beta$ cells: Reacher: 5 seeds at every rung; TwoRoom e1: 5 seeds, all other rungs: 3 seeds. Halting cells: 3 seeds at every rung ($\pm$ s.d.). Released-model anchors for reference (Sec.~\ref{sec:reversed}): Reacher $81.0{\pm}1.0$ ($\beta{=}{-}10$) vs.\ $72.0{\pm}5.9$ ($\beta{=}0$) at probe MSE $0.027$; TwoRoom $88$ vs.\ $90$ (no gain) at probe MSE $0.066$.}
+\label{tab:ladder}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llccccc}
+\toprule
+Env & Ckpt & Probe MSE & $\beta{=}0$ & $\beta{=}{-}10$ & adaCost & adaEFE \\
+\midrule
+TwoRoom & e1  & $2.161$ & $48.0{\pm}3.3$ & $48.8{\pm}2.7$ & $45.3{\pm}1.9$ & $42.7{\pm}0.9$ \\
+        & e2  & $0.232$ & $88.0{\pm}3.3$ & $88.0{\pm}4.3$ & $87.3{\pm}0.9$ & $89.3{\pm}3.4$ \\
+        & e3  & $0.157$ & $90.0{\pm}1.6$ & $88.7{\pm}0.9$ & $90.7{\pm}0.9$ & $92.0{\pm}1.6$ \\
+        & e5  & $0.158$ & $88.0{\pm}4.3$ & $90.0{\pm}2.8$ & $90.0{\pm}1.6$ & $90.7{\pm}5.0$ \\
+        & e8  & $0.079$ & $89.3{\pm}0.9$ & $88.7{\pm}0.9$ & $89.3{\pm}0.9$ & $89.3{\pm}1.9$ \\
+        & e12 & $0.037$ & $87.3{\pm}0.9$ & $84.7{\pm}1.9$ & $85.3{\pm}0.9$ & $87.3{\pm}2.5$ \\
+        & e18 & $0.014$ & $84.7{\pm}2.5$ & $84.0{\pm}2.8$ & $84.7{\pm}2.5$ & $86.0{\pm}3.3$ \\
+        & e25 & $0.006$ & $82.0{\pm}4.9$ & $84.0{\pm}1.6$ & $86.0{\pm}2.8$ & $86.7{\pm}5.0$ \\
+        & e30 & $0.004$ & $86.0{\pm}1.6$ & $84.0{\pm}2.8$ & $86.0{\pm}4.3$ & $87.3{\pm}4.1$ \\
+\midrule
+Reacher & e1  & $0.137$ & $35.2{\pm}6.5$ & $39.6{\pm}4.1$ & $44.0{\pm}7.1$ & $38.0{\pm}8.5$ \\
+        & e2  & $0.055$ & $50.8{\pm}10.7$ & $52.8{\pm}8.2$ & $46.7{\pm}10.5$ & $44.0{\pm}6.5$ \\
+        & e3  & $0.194$ & $42.8{\pm}5.7$ & $49.6{\pm}6.2$ & $42.0{\pm}1.6$ & $44.0{\pm}5.9$ \\
+        & e5  & $0.052$ & $62.8{\pm}5.3$ & $64.4{\pm}2.9$ & $62.0{\pm}4.9$ & $60.7{\pm}5.0$ \\
+        & e8  & $0.028$ & $78.4{\pm}4.3$ & $75.6{\pm}6.5$ & $70.7{\pm}4.1$ & $76.0{\pm}3.3$ \\
+        & e12 & $0.023$ & $80.8{\pm}4.3$ & $85.6{\pm}3.2$ & $85.3{\pm}0.9$ & $78.7{\pm}2.5$ \\
+        & e18 & $0.020$ & $84.4{\pm}5.1$ & $85.6{\pm}2.9$ & $80.7{\pm}3.4$ & $79.3{\pm}3.4$ \\
+        & e25 & $0.019$ & $82.0{\pm}5.5$ & $87.6{\pm}2.3$ & $82.7{\pm}3.4$ & $80.0{\pm}5.9$ \\
+        & e30 & $0.018$ & $81.2{\pm}5.5$ & $85.2{\pm}4.8$ & $82.7{\pm}4.1$ & $81.3{\pm}2.5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
 \centering
 \caption{\textbf{TD-MPC2 transfer: per-task best fixed depth vs.\ transferred $\deltaefe$ halting.} Released single-task checkpoints, 19 DMControl tasks, 10 episodes per task, budget 12 MPPI iterations. ``Best fixed'' is the return of the best fixed depth per task (best-of-$\{3,6,9,12\}$; histogram of best depths: $3{:}4$, $6{:}2$, $9{:}6$, $12{:}7$). ``Halt'' is the transferred rule at $\varepsilon{=}3{\times}10^{-3}$, reported as \%-of-best-fixed @ mean used depth. Aggregate over 19 tasks: $\varepsilon{=}3{\times}10^{-3}$: $98.7\%$ of best @ depth $3.9$ (worst task $95\%$); $\varepsilon{=}10^{-2}$: $96.5\%$ @ $3.3$ (worst $71\%$); $\varepsilon{=}3{\times}10^{-2}$: $94.5\%$ @ $3.1$ (worst $60\%$). Depth-1 baseline: $75\%$ of best on average (per-task range $1$--$100\%$).}
 \label{tab:tdmpc2}
@@ -256,9 +281,7 @@ humanoid-run     & $682$ @ $12$ & $97\%$ @ $7.5$  & & & \\
 \end{tabular}
 \end{table}
 
-\textbf{DINO-WM: a third family, pre-trained features.} DINO-WM \citep{zhou2024dinowm} plans by CEM over a dynamics model on frozen DINOv2 features; we again use the released checkpoints and treat CEM iterations as depth (budget 50, 3 seeds). On PushT the fixed-depth curve behaves like LeWM's healthy environments---steep early gains, an order-of-magnitude improvement from the first iterations to the plateau, no late decline---and the transferred rule halts on the plateau at just over half the budget, matching each seed's full-budget success within seed noise (Table~\ref{tab:dino}). The second DINO-WM environment does something none of our LeWM environments did, and it is the subject of Sec.~\ref{sec:wall}. The full cross of stopping signals, thresholds, environments, and seeds is still filling; every completed cell is reported.
-
-\begin{table}[t]
+\begin{table}[h]
 \centering
 \caption{\textbf{DINO-WM PushT: transferred halting vs.\ full budget.} Released checkpoint, 3 seeds, budget 50 CEM iterations. Fixed-depth curves rise from $0.02$--$0.12$ at iteration 1 through $0.62$--$0.84$ at iteration 10 to a plateau of $0.76$--$0.92$ by iterations 15--30, with no collapse. Remaining signal$\times$threshold cells of the $2{\times}2{\times}2{\times}3$ matrix: \textit{running}.}
 \label{tab:dino}
@@ -272,26 +295,6 @@ halt $\varepsilon{=}10^{-2}$: success @ depth & $0.82$ @ $27.5$ & $0.86$ @ $25.8
 \bottomrule
 \end{tabular}
 \end{table}
-
-Taken together: the same stall rule, carried across three world-model families with one threshold per family and no per-task adjustment, lands within a few percent of each family's best tuned fixed depth wherever the depth curve is healthy---and where it is not, it fails in the same instructive way everywhere (Sec.~\ref{sec:wall}).
-
-\section{Ablations and Robustness}
-Ensemble size $K \in \{1,2,4,8\}$ leaves success flat on PushT---within the seed-noise band across an $8\times$ range of $K$ (App.~\ref{app:tables})---so the mean-imagination smoothing in Eq.~\ref{eq:efe} is not load-bearing; single-rollout baselines confirm the same null on TwoRoom (within seed noise; App.~\ref{app:tables}). Fixed-depth over-thinking beyond the plateau is null on PushT once seeds are averaged---extending depth $1.7\times$ past the plateau moves success within noise (Fig.~\ref{fig:depth}, App.~\ref{app:tables})---the degradation regime is real only where the model is weakest (Cube). Full per-run tables, all seeds, and every null result are in the appendix and the released logs.
-
-\section{Discussion and Limitations}
-\label{sec:limits}
-Our claims are deliberately scoped to \emph{test-time} planning on \emph{frozen} models in near-fully-observed, short receding-horizon control, with the epistemic term instantiated as an uncalibrated MC-dropout disagreement proxy rather than an explicit expected-information-gain over beliefs. This setting has no belief-update$\to$payoff loop over hidden state, which partly predetermines the failure of positive information seeking; Sec.~\ref{sec:online} closes part of this gap---adding an online model-learning loop---and finds that learning pays where coverage is missing but still does not rescue seeking; partially observed settings with explicit belief updates remain the right target for follow-up, where the epistemic term should recover its classical exploration role \citep{sekar2020plan2explore}. The core dissection uses one world-model family (JEPA/LeWM, 18M) at moderate scale---the transfer battery of Sec.~\ref{sec:crossfamily} carries the controller, though not the full dissection, to two further families; the environments are standard but small; success is measured over 50-episode protocols with 3--6 seeds, and we report seed dispersion for every headline number. The blind-spot analysis motivates, but does not deliver, a reliable per-instance exploitation alarm; the epistemic-drift-based stopping it suggests is tested in App.~\ref{app:guard} and reported as a negative. Finally, our halting principle---stop when marginal descent dies---should transfer to other iterative latent reasoners (recurrent-depth transformers, recursive refinement models), where the analogous curves and blind spots are worth mapping.
-
-\section{Conclusion}
-Dissected at test time on a frozen latent world model, expected free energy is mis-sold as an exploration objective and under-sold as everything else. Its descent is a reliable, tuning-free controller of how long to think---on our own models and on two planner families it was never tuned for; its epistemic component, used with the opposite sign to the textbook, buys robustness precisely where the model's training data leaves gaps to avoid; and its aggregate drift exposes---if not yet per instance---the moment when further thinking starts to cheat. The controller view, not the exploration view, is the productive reading of active inference for deployed world-model planning.
-
-\bibliographystyle{iclr2026_conference}
-\bibliography{references}
-
-\appendix
-\section{Full Results Tables}
-\label{app:tables}
-All 229 runs with per-seed success rates, mean allocated depths, and JSONL step traces are in \texttt{results/results.csv} and \texttt{results/figs/} of the code release. Additional figures: per-variant depth histograms (fig4), compute--success Pareto (fig6), seed dispersion (fig8), $K$ ablation (fig9).
 
 \section{Test-Time Learning: Replication and Reacher Grids}
 \label{app:online}
