@@ -220,6 +220,8 @@ The cost-internal rules behave exactly as the class-property claim predicts. The
 \label{fig:wall}
 \end{figure}
 
+\input{sections/trackf_draft}
+
 \section{Results III: One Rule, Three Families}
 \label{sec:crossfamily}
 
@@ -278,7 +280,7 @@ Ensemble size $K \in \{1,2,4,8\}$ leaves success flat on PushT---within the seed
 
 \section{Discussion and Limitations}
 \label{sec:limits}
-Our claims are deliberately scoped to \emph{test-time} planning on \emph{frozen} models in near-fully-observed, short receding-horizon control, with the epistemic term instantiated as an uncalibrated MC-dropout disagreement proxy rather than an explicit expected-information-gain over beliefs. This setting has no information-gathering$\to$belief-update$\to$payoff loop, which partly predetermines the failure of positive information seeking; settings with partial observability or online belief updates may behave differently and are the right target for follow-up. Likewise, with a learning loop, the epistemic term recovers its classical exploration role \citep{sekar2020plan2explore}. The core dissection uses one world-model family (JEPA/LeWM, 18M) at moderate scale---the transfer battery of Sec.~\ref{sec:crossfamily} carries the controller, though not the full dissection, to two further families; the environments are standard but small; success is measured over 50-episode protocols with 3--6 seeds, and we report seed dispersion for every headline number. The blind-spot analysis motivates, but does not deliver, a reliable per-instance exploitation alarm; the epistemic-drift-based stopping it suggests is tested in App.~\ref{app:guard} and reported as a negative. Finally, our halting principle---stop when marginal descent dies---should transfer to other iterative latent reasoners (recurrent-depth transformers, recursive refinement models), where the analogous curves and blind spots are worth mapping.
+Our claims are deliberately scoped to \emph{test-time} planning on \emph{frozen} models in near-fully-observed, short receding-horizon control, with the epistemic term instantiated as an uncalibrated MC-dropout disagreement proxy rather than an explicit expected-information-gain over beliefs. This setting has no belief-update$\to$payoff loop over hidden state, which partly predetermines the failure of positive information seeking; Sec.~\ref{sec:online} closes part of this gap---adding an online model-learning loop---and finds that learning pays where coverage is missing but still does not rescue seeking; partially observed settings with explicit belief updates remain the right target for follow-up, where the epistemic term should recover its classical exploration role \citep{sekar2020plan2explore}. The core dissection uses one world-model family (JEPA/LeWM, 18M) at moderate scale---the transfer battery of Sec.~\ref{sec:crossfamily} carries the controller, though not the full dissection, to two further families; the environments are standard but small; success is measured over 50-episode protocols with 3--6 seeds, and we report seed dispersion for every headline number. The blind-spot analysis motivates, but does not deliver, a reliable per-instance exploitation alarm; the epistemic-drift-based stopping it suggests is tested in App.~\ref{app:guard} and reported as a negative. Finally, our halting principle---stop when marginal descent dies---should transfer to other iterative latent reasoners (recurrent-depth transformers, recursive refinement models), where the analogous curves and blind spots are worth mapping.
 
 \section{Conclusion}
 Dissected at test time on a frozen latent world model, expected free energy is mis-sold as an exploration objective and under-sold as everything else. Its descent is a reliable, tuning-free controller of how long to think---on our own models and on two planner families it was never tuned for; its epistemic component, used with the opposite sign to the textbook, buys robustness precisely where the model's training data leaves gaps to avoid; and its aggregate drift exposes---if not yet per instance---the moment when further thinking starts to cheat. The controller view, not the exploration view, is the productive reading of active inference for deployed world-model planning.
@@ -290,6 +292,17 @@ Dissected at test time on a frozen latent world model, expected free energy is m
 \section{Full Results Tables}
 \label{app:tables}
 All 229 runs with per-seed success rates, mean allocated depths, and JSONL step traces are in \texttt{results/results.csv} and \texttt{results/figs/} of the code release. Additional figures: per-variant depth histograms (fig4), compute--success Pareto (fig6), seed dispersion (fig8), $K$ ablation (fig9).
+
+\section{Test-Time Learning: Replication and Reacher Grids}
+\label{app:online}
+\textbf{Replication sample.} The coverage intervention of Sec.~\ref{sec:online} was run end-to-end twice: dataset filtering, model training, and evaluation grids on two machines with independently trained models. Sample \#1 (3 seeds per cell): hole $54.7{\pm}4.9 \to 69.3{\pm}1.9$ online ($+14.7{\pm}2.7$, 3/3 seeds); volume control $66.0{\pm}5.9 \to 70.7{\pm}0.9$ ($+4.7$); full data $74.0{\pm}5.9 \to 75.3{\pm}4.7$ ($+1.3$). Sample \#2 is Table~\ref{tab:online}. Plan-time avoidance on the hole model did \emph{not} replicate across samples ($\beta{<}0$ frozen: $+20.0{\pm}3.1$ in \#1, $-4.0{\pm}3.5$ in \#2), while the learning gain did.
+
+\textbf{Reacher (broad coverage), both samples, paired seeds.} Sample \#1: e3 (probe regression rung) online$-$frozen at $\beta{=}0$: $-6.8{\pm}3.7$ (4/5 seeds negative); e5: $+2.4{\pm}3.3$; seek-rescue interaction $+3.2{\pm}6.6$ and $-3.2{\pm}3.4$ (null). Sample \#2: e3 $-4.0$; e5 $+0.3$; interaction null. The manipulation check (pre-update prediction error on collected transitions) passes in every online run of both samples ($\approx\!1.1\to0.63$; anchor error flat).
+
+\textbf{Weak-model update floor.} At low-baseline \emph{no-hole} cells (early checkpoints of the full-data and random-drop models, frozen success $25$--$37$), online updates yield $+5.6$ to $+9.6$---about half of it also present under sham updates---setting the nonspecific floor against which the hole cells' $+18.8$ and content increments of $+7.2$/$+9.6$ (Table~\ref{tab:online}) should be read.
+
+\textbf{Probe-tracking of avoidance gains (suggestive).} Within Reacher, each sample's frozen $\beta{<}0$ gain sits at its own probe-error regression rung (\#1: e3, probe $0.194$, $+6.8$; \#2: e5, probe $0.122$, $+8.0{\pm}6.1$), with strong rungs null ($+2.0{\pm}2.7$ at e8, probe $0.035$). A forward test at e2 (probe $0.131$) gave $+3.2{\pm}4.2$ (2/5 seeds positive)---directionally consistent but short of its pre-registered criterion, so we report the pattern as suggestive only.
+
 
 \section{Stopping-Rule Battery}
 \label{app:stopping}
