@@ -9,58 +9,50 @@
 
 The coverage account invites a converse question: instead of \emph{avoiding}
 the training data's gaps at plan time, why not collect transitions during
-evaluation and \emph{learn} them away? We instrument the planner with an
-online adapter that fine-tunes the latent predictor---and only the
-predictor---during evaluation, using the exact training objective on a replay
-of transitions gathered by the executing policy, mixed with an anchor replay
-of training clips and a parameter anchor; the encoder and projection stay
-frozen. Evaluation proceeds in sequential rounds with the model persisting
-across rounds; frozen controls run the identical protocol, and with zero
+evaluation and \emph{learn} them away? An online adapter fine-tunes the
+latent predictor---and only the predictor---during evaluation, using the
+exact training objective on collected transitions mixed with an anchor
+replay and a parameter anchor. The model persists across sequential
+evaluation rounds; frozen controls run the identical protocol, and with zero
 updates the pipeline reproduces the standard evaluation bit for bit.
 
 \textbf{A coverage hole switches test-time learning on.} We intervene on
 coverage directly: a TwoRoom variant trained with every episode entering a
 far corner of one room removed (\emph{hole}; a fifth of the data), a control
-trained with the same number of episodes dropped at random (\emph{matched}),
-and the full-data model---all evaluated on goals inside the held-out region.
-The hole is real but nearly invisible in aggregate: the hole model's held-out
-prediction error is elevated twofold on clips entering the region and
-indistinguishable from controls elsewhere, so the global probe barely moves.
-Behaviorally it is decisive (Table~\ref{tab:online}): online adaptation
-recovers roughly a third of the hole model's deficit at both checkpoints we
-tested, every seed positive, while at a \emph{matched-baseline} control
-cell---a random-drop checkpoint whose frozen success equals the hole model's
-exactly---the same recipe moves nothing. Stronger controls sit flat as well:
-the full-data model, and the released checkpoint. On broad-coverage Reacher
-the recipe is never beneficial at any rung of either model sample.
+with the same number of episodes dropped at random (\emph{matched}), and the
+full-data model---all evaluated on goals inside the held-out region. The
+hole is nearly invisible in aggregate---prediction error elevated twofold on
+clips entering the region, indistinguishable elsewhere---but behaviorally
+decisive (Table~\ref{tab:online}): online adaptation recovers roughly a
+third of the hole model's deficit at both checkpoints tested, every seed
+positive, while at a \emph{matched-baseline} control cell---a random-drop
+checkpoint whose frozen success equals the hole model's exactly---the same
+recipe moves nothing; the full-data and released models sit flat as well. On
+broad-coverage Reacher the recipe is never beneficial at any rung.
 
 \textbf{Half the gain is content; none of the content survives without a
 hole.} A sham arm repeats the updates with shuffled online targets---same
 magnitude, no usable information. At the hole cells the sham recovers roughly
 half the online gain and the true-target increment over sham is positive in
 nine of ten paired seeds; at the no-hole cells the increment is zero or
-negative, and at the matched-baseline control cell \emph{neither} true nor
-sham updates move success at all. Learning content pays exactly where
-training coverage is missing, and nowhere else; the remainder of the hole
-gain is a nonspecific update effect that also concentrates on the hole model,
-consistent with weight perturbation diversifying rollouts where the model is
-confidently wrong.
+negative, and at the matched-baseline cell \emph{neither} arm moves success.
+Learning content pays exactly where coverage is missing, and nowhere else;
+the remainder is a nonspecific update effect that also concentrates on the
+hole model, consistent with weight perturbation diversifying rollouts where
+the model is confidently wrong.
 
 \textbf{Improving the model's own loss is not the currency.} In every online
-run of both environments the adapted predictor's error on collected
-transitions drops by roughly half while anchor error stays flat---yet
-planning improves only at coverage holes, and the sham arm improves planning
-at holes without learning anything true. Prediction-loss improvement at test
-time is neither sufficient (Reacher) nor necessary (sham) for planning
-improvement: what matters is whether the missing, task-relevant dynamics get
-filled in.
+run the adapted predictor's error on collected transitions drops by roughly
+half while anchor error stays flat---yet planning improves only at coverage
+holes, and the sham arm improves planning at holes without learning anything
+true. Test-time prediction-loss improvement is neither sufficient (Reacher)
+nor necessary (sham) for planning improvement: what matters is whether the
+missing, task-relevant dynamics get filled in.
 
 \textbf{Avoiding and learning are not substitutes.} Plan-time avoidance
 ($\beta{<}0$, frozen) helps on Reacher's weak rungs where test-time learning
-is useless, and its hole-model benefit did not replicate across two
-independently trained samples ($+20$ points in one, $-4$ in the other),
-whereas the learning gain reproduced in both, at both checkpoints. Each
-mechanism owns a regime: gaps the planner can route around reward caution;
-gaps the task forces the agent through reward learning---and seeking
-($\beta{>}0$) reliably helps in neither, with the $\beta$ arms converging
-once online updates are active.
+is useless, and its hole-model benefit did not replicate across two trained
+samples, whereas the learning gain reproduced in both. Each mechanism owns a
+regime: gaps the planner can route around reward caution; gaps the task
+forces the agent through reward learning---and seeking ($\beta{>}0$) reliably
+helps in neither.
