@@ -1,12 +1,12 @@
 # Fdb version 3
-["bibtex main"] 1784198003 "main.aux" "main.bbl" "main" 1784198023
+["bibtex main"] 1784198003 "main.aux" "main.bbl" "main" 1784210767
   "./iclr2026_conference.bst" 1784055356 26973 af983813ca1a1414954dbceae7baa2a1 ""
-  "main.aux" 1784198023 29368 862f6859abca6e5b3f2483048e7c4a20 "pdflatex"
+  "main.aux" 1784210767 29368 862f6859abca6e5b3f2483048e7c4a20 "pdflatex"
   "references.bib" 1784055356 5647 a5b5ebb638dd8599595710cb7d7f4f47 ""
   (generated)
   "main.bbl"
   "main.blg"
-["pdflatex"] 1784198022 "main.tex" "main.pdf" "main" 1784198023
+["pdflatex"] 1784210765 "main.tex" "main.pdf" "main" 1784210767
   "/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2022/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2022/texmf-dist/fonts/tfm/adobe/courier/pcrr7t.tfm" 1136768653 960 379cc0019370a9e0208a0a3f949f847a ""
@@ -174,10 +174,10 @@
   "figures/roles_v4.pdf" 1784055356 66893 9cb7db0c146ee0bc08ebfa7123d5196a ""
   "figures/teaser_v4.pdf" 1784055356 57621 755cbaf2cb77d57f1a1b55502e1d839b ""
   "iclr2026_conference.sty" 1784055356 9025 a040392a6cfee8dc54aae17eb2635282 ""
-  "main.aux" 1784198023 29368 862f6859abca6e5b3f2483048e7c4a20 "pdflatex"
+  "main.aux" 1784210767 29368 862f6859abca6e5b3f2483048e7c4a20 "pdflatex"
   "main.bbl" 1784198003 6588 938df7ae8359a904fecc460a28965a0c "bibtex main"
-  "main.out" 1784198023 4361 47fd907ac8e01a2a29bc9da02365d5c8 "pdflatex"
-  "main.tex" 1784198021 56152 62bba8d24b4048cb7e12ea2fb438de69 ""
+  "main.out" 1784210767 4361 47fd907ac8e01a2a29bc9da02365d5c8 "pdflatex"
+  "main.tex" 1784210765 56151 252052fca05fa60827d714a6c1c8386c ""
   "math_commands.tex" 1784055356 12284 a71653715108dc62b66e3a0bde0307d8 ""
   "sections/trackf_draft.tex" 1784197930 3591 a58e690276057a154e948cea0854243a ""
   (generated)
