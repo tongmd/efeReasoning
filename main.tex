@@ -299,6 +299,33 @@ halt $\varepsilon{=}10^{-2}$: success @ depth & $0.82$ @ $27.5$ & $0.86$ @ $25.8
 
 \section{Test-Time Learning: Replication and Reacher Grids}
 \label{app:online}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{2}{c}{hole (corner removed)} & matched & full & released \\
+ & e3 & e5 & (fz-matched) & (e2) & anchor \\
+\midrule
+frozen          & $37.2{\pm}5.5$ & $44.0{\pm}3.9$ & $37.2{\pm}6.1$ & $70.8{\pm}3.4$ & $75.3{\pm}6.6$ \\
+online          & $56.0{\pm}2.8$ & $62.8{\pm}7.8$ & $34.8{\pm}6.6$ & $76.4{\pm}4.3$ & $74.0{\pm}5.9$ \\
+sham updates    & $46.4{\pm}3.2$ & $55.6{\pm}6.4$ & $38.0{\pm}5.7$ & $80.8{\pm}5.2$ & --- \\
+\midrule
+online $-$ frozen & $+18.8$ & $+18.8$ & $-2.4$ & $+5.6$ & $-1.3$ \\
+online $-$ sham   & $+9.6$  & $+7.2$  & $-3.2$ & $-4.4$ & --- \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Test-time learning pays only at coverage holes.} Success
+(\%) on goals inside the held-out region (mean$\pm$s.d., 5 seeds; paired
+episodes across arms). ``Matched'' is the random-drop checkpoint whose frozen
+success equals the hole model's e3 cell. Region-restricted held-out
+prediction error: hole model $1.9\times$ its own global error; matched and
+full $1.0\times$. Reacher (broad coverage, both model samples): online $-$
+frozen at $\beta{=}0$ between $-6.8$ and $+2.4$ at every rung tested; the
+seek-rescue interaction is null. Replication sample \#1 (independently
+trained models): hole $+14.7{\pm}2.7$ (3 seeds), controls null (App.~\ref{app:online}).}
+\label{tab:online}
+\end{table}
 \textbf{Replication sample.} The coverage intervention of Sec.~\ref{sec:online} was run end-to-end twice: dataset filtering, model training, and evaluation grids on two machines with independently trained models. Sample \#1 (3 seeds per cell): hole $54.7{\pm}4.9 \to 69.3{\pm}1.9$ online ($+14.7{\pm}2.7$, 3/3 seeds); volume control $66.0{\pm}5.9 \to 70.7{\pm}0.9$ ($+4.7$); full data $74.0{\pm}5.9 \to 75.3{\pm}4.7$ ($+1.3$). Sample \#2 is Table~\ref{tab:online}. Plan-time avoidance on the hole model did \emph{not} replicate across samples ($\beta{<}0$ frozen: $+20.0{\pm}3.1$ in \#1, $-4.0{\pm}3.5$ in \#2), while the learning gain did.
 
 \textbf{Reacher (broad coverage), both samples, paired seeds.} Sample \#1: e3 (probe regression rung) online$-$frozen at $\beta{=}0$: $-6.8{\pm}3.7$ (4/5 seeds negative); e5: $+2.4{\pm}3.3$; seek-rescue interaction $+3.2{\pm}6.6$ and $-3.2{\pm}3.4$ (null). Sample \#2: e3 $-4.0$; e5 $+0.3$; interaction null. The manipulation check (pre-update prediction error on collected transitions) passes in every online run of both samples ($\approx\!1.1\to0.63$; anchor error flat).
