@@ -25,10 +25,10 @@ hole is nearly invisible in aggregate---prediction error elevated twofold on
 clips entering the region, indistinguishable elsewhere---but behaviorally
 decisive (Table~\ref{tab:online}): online adaptation recovers roughly a
 third of the hole model's deficit at both checkpoints tested, every seed
-positive, while at a \emph{matched-baseline} control cell---a random-drop
-checkpoint whose frozen success equals the hole model's exactly---the same
-recipe moves nothing; the full-data and released models sit flat as well. On
-broad-coverage Reacher the recipe is never beneficial at any rung.
+positive, while a \emph{matched-baseline} control cell---a random-drop
+checkpoint whose frozen success equals the hole model's exactly---and the
+full-data and released models all move nothing. On broad-coverage Reacher
+the recipe is never beneficial at any rung.
 
 \textbf{Half the gain is content; none of the content survives without a
 hole.} A sham arm repeats the updates with shuffled online targets---same
@@ -45,8 +45,8 @@ the model is confidently wrong.
 run the adapted predictor's error on collected transitions drops by roughly
 half while anchor error stays flat---yet planning improves only at coverage
 holes, and the sham arm improves planning at holes without learning anything
-true. Test-time prediction-loss improvement is neither sufficient (Reacher)
-nor necessary (sham) for planning improvement: what matters is whether the
+true. Prediction-loss improvement is neither sufficient (Reacher) nor
+necessary (sham) for planning improvement: what matters is whether the
 missing, task-relevant dynamics get filled in.
 
 \textbf{Avoiding and learning are not substitutes.} Plan-time avoidance
@@ -54,5 +54,5 @@ missing, task-relevant dynamics get filled in.
 is useless, and its hole-model benefit did not replicate across two trained
 samples, whereas the learning gain reproduced in both. Each mechanism owns a
 regime: gaps the planner can route around reward caution; gaps the task
-forces the agent through reward learning---and seeking ($\beta{>}0$) reliably
-helps in neither.
+forces the agent through reward learning---and seeking ($\beta{>}0$) helps in
+neither.
