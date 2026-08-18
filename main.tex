@@ -24,7 +24,7 @@ Paper under double-blind review}
 \maketitle
 
 \begin{abstract}
-Planning on a learned latent world model spends test-time compute by iteratively refining action candidates against an imagined future. Active inference prescribes a single objective for this process---expected free energy (EFE)---whose \emph{pragmatic} term pulls plans toward goals and whose \emph{epistemic} term pulls them toward model uncertainty. We ask: \textbf{at test time, with a frozen world model, what is each EFE signal actually good for?} On a JEPA world model instrumented across four pixel-based control environments, the textbook role is the one role the epistemic signal cannot play in this regime: rewarding disagreement degrades success dose-dependently, down to a ${\sim}15\times$ collapse. \emph{Reversed}, it is a robustness prior: penalizing uncertainty pays precisely on the environment trained from random-policy data, and a model-quality ladder shows the gain is switched on by training-data \emph{coverage}, not weakness---connecting EFE planning to pessimism in offline RL. \emph{As a controller}: halting refinement when the free-energy descent stalls matches each environment's best fixed thinking depth without tuning, saves $6$--$27\%$ of planning compute, allocates depth per instance---and transfers, one threshold per family, to two further planner families (TD-MPC2 on 19 DMControl tasks; DINO-WM). A coverage-hole intervention shows the same structure gates test-time \emph{learning}: online updates recover a third of a hole-induced deficit yet never help under broad coverage. We also chart the controller's limit: when longer optimization exploits model errors, the cost keeps improving while success degrades by nearly half, and no cost-internal stopping rule detects it; the epistemic signal exposes the slide only in aggregate. Code and all run logs are released.
+Planning on a learned latent world model spends test-time compute by iteratively refining action candidates against an imagined future. Active inference prescribes a single objective for this process---expected free energy (EFE)---whose \emph{pragmatic} term pulls plans toward goals and whose \emph{epistemic} term pulls them toward model uncertainty. We ask: \textbf{at test time, with a frozen world model, what is each EFE signal actually good for?} On a JEPA world model instrumented across four pixel-based control environments, the textbook role is the one role the epistemic signal cannot play in this regime: rewarding disagreement degrades success dose-dependently, down to a ${\sim}15\times$ collapse. \emph{Reversed}, it is a robustness prior: penalizing uncertainty pays precisely on the environment trained from random-policy data, and a model-quality ladder shows the gain is switched on by training-data \emph{coverage}, not weakness---connecting EFE planning to pessimism in offline RL. \emph{As a controller}: halting refinement when the free-energy descent stalls matches each environment's best fixed thinking depth without tuning, saves $6$--$27\%$ of planning compute, allocates depth per instance---and transfers, one threshold per family, to two further planner families (TD-MPC2 on 19 DMControl tasks; DINO-WM). A coverage-hole intervention shows the same structure gates test-time \emph{learning}: online updates recover $38$--$48\%$ of a hole-induced deficit yet never help under broad coverage. We also chart the controller's limit: when longer optimization exploits model errors, the cost keeps improving while success degrades by nearly half, and no cost-internal stopping rule detects it; the epistemic signal exposes the slide only in aggregate. Code and all run logs are released.
 \end{abstract}
 
 \section{Introduction}
@@ -50,7 +50,7 @@ This paper is a controlled dissection. We take a small, reproducible latent worl
 \item \textbf{The epistemic term is catastrophic as a test-time exploration bonus.} $+\beta$-weighted information seeking produces monotone dose--response degradation in all four environments, down to a ${\sim}15\times$ collapse on PushT (Fig.~\ref{fig:beta}). With a frozen model there is no learning to pay back curiosity; the bonus only drags plans where imagination is least reliable (Sec.~\ref{sec:beta}).
 \item \textbf{Reversed, the same signal is a robustness prior---switched on by data coverage, not model quality.} Uncertainty-\emph{penalizing} planning ($\beta\!<\!0$) is null under expert-quality data but pays reliably on the one environment trained from random-policy data, mirroring pessimism in offline RL \citep{kumar2020cql,yu2020mopo}; a model-quality ladder isolates the cause---degrading quality alone never turns the gain on under full coverage (Sec.~\ref{sec:ladder}).
 \item \textbf{The controller has a principled blind spot, and the epistemic signal partially exposes it.} On the hardest manipulation environment, longer optimization \emph{improves} the planning cost on every solve while real success \emph{declines}---the planner exploits world-model errors, which no cost-internal rule can detect. The epistemic signal marks the exploitation as measurable population-level drift into uncertainty, though not yet reliably per solve (Sec.~\ref{sec:blindspot}).
-\item \textbf{Test-time \emph{learning} is gated by the same coverage structure.} Fine-tuning the predictor on transitions collected during evaluation recovers roughly a third of the deficit caused by an engineered coverage hole---replicated across two independently trained models, with success-matched, sham-update, and data-volume controls flat---yet never helps under broad coverage (Sec.~\ref{sec:online}).
+\item \textbf{Test-time \emph{learning} is gated by the same coverage structure.} Fine-tuning the predictor on transitions collected during evaluation recovers $38$--$48\%$ of the deficit caused by an engineered coverage hole---replicated across two independently trained models, with success-matched, sham-update, and data-volume controls flat---yet never helps under broad coverage (Sec.~\ref{sec:online}).
 \end{enumerate}
 
 Together these give a usable answer to the title question. At test time, expected free energy is not an exploration objective; it is a \emph{compute controller}: its descent tells you how long to think, its epistemic component where \emph{not} to think---and, in aggregate, when thinking has started to cheat. Where the data leaves a gap the task forces you through, what fills it is not caution but learning.
@@ -204,15 +204,149 @@ If free-energy-descent stalling is a \emph{principle} rather than an artifact of
 
 Taken together: one stall rule, three families, one threshold each, no per-task adjustment---within a few percent of each family's best tuned fixed depth wherever the depth curve is healthy, and failing in the same instructive way where it is not (Sec.~\ref{sec:wall}).
 
+\section{A Regret Decomposition}
+\label{sec:regret}
+
+The five preceding results organize under one framework. A deployed planner
+loses success for two separately measurable reasons: it spends the wrong amount
+of compute, and its model is missing dynamics the task needs. We measure each
+against its own reference. We do not claim the two exhaust the gap to a planner
+that knows the true dynamics---neither reference is such an oracle---only that
+they are the two levers a practitioner controls.
+
+\textbf{Stopping regret} is the success lost to compute allocation:
+$\mathcal{R}_{\mathrm{stop}} = s(d^*) - s_{\mathrm{ada}}$, where $s(d)$ is
+success at fixed depth $d$, $d^{*} = \arg\max_d s(d)$ the best depth on our
+grid, and $s_{\mathrm{ada}}$ the adaptive controller's success. It is reducible
+by better \emph{inference}---sharper stall detection, not better models. Note
+this can be \emph{negative}: the adaptive rule allocates per instance and so is
+not itself in the fixed-depth class it is compared against, and on Reacher it
+beats every fixed depth we ran.
+
+\textbf{Model regret} is the success a frozen model forfeits to gaps in its own
+training coverage: $\mathcal{R}_{\mathrm{model}} = s_{\mathrm{matched}} -
+s_{\mathrm{hole}}$, the frozen success of a \emph{volume-matched} control minus
+that of the hole model. The control removes the same amount of training data at
+random rather than from one region, isolating dataset geometry from dataset
+size. It is a reference, not an oracle---on region goals it exceeds even the
+full-data checkpoint---so this is a gap to a matched control rather than to an
+optimal planner. It is irreducible by inference; shrinking it requires
+\emph{test-time training}.
+
+\textbf{Empirical decomposition.} Both follow from the full battery
+(Table~\ref{tab:regret}). Stopping regret is small everywhere except Cube (the
+blind-spot regime), confirming $\deltaefe$ halting locates the plateau wherever
+the depth curve is healthy. An elementary bound (App.~\ref{app:regret}, Prop.~1) isolates what this turns
+on: regret is at most an early-halt term plus a late-halt term carrying the
+post-plateau decline $D$, so a conservative rule---ours runs well past
+saturation---is safe exactly where $D \approx 0$, which is every healthy
+environment and not Cube. Model regret dominates on the hole test bed, where
+TTT recovers $38$--$48\%$ of it depending on checkpoint.
+
+\textbf{Why the blind spot is structural.} Cube and Wall are not artifacts of
+our particular rule. Any rule whose halt depth is a function of the pragmatic
+cost trajectory alone---ours and its threshold and patience variants---commits
+to one depth across instances that trajectory cannot tell apart, and a minimax
+construction shows some such pair always costs it real success
+(App.~\ref{app:regret}, Prop.~2). Where the model misprices its own latent
+space, the cost is the quantity being exploited, so it cannot report the
+exploitation. This is consistent with the negative guard battery of
+Sec.~\ref{sec:wall}---though those guards read epistemic signals and so fail
+for their own reasons---and it identifies the escape route: the epistemic term
+is not a function of the pragmatic cost, which is why it is the one signal that
+moves
+when thinking starts to cheat.
+
+\textbf{Orthogonality.} A $2 \times 2$ factorial---frozen vs.\ TTT, fixed-depth
+vs.\ adaptive halting---on the hole model (5 seeds per cell) tests whether the
+two components interact. The interaction contrast is small relative to
+within-cell dispersion (Table~\ref{tab:regret}, right): a failure to reject
+additivity rather than a proof of exact orthogonality, since 5 seeds resolve
+only interactions at the dispersion scale. Adaptive halting costs a few points
+on this coverage-poor cell, consistent with Sec.~\ref{sec:wall}---the rule
+rides a false cost descent---but the main effects sum to the observed combined
+cell within noise.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{\textbf{Regret decomposition and the inference $\times$ training
+interaction.} \emph{Left:} stopping regret is best well-seeded ($n{\ge}3$)
+fixed depth $-$ adaptive, both at the primary controller setting; $\Delta<0$
+(Reacher) means the adaptive rule beat every fixed depth we ran, which is
+possible because it allocates per instance and is not in the fixed-depth class.
+Model regret rows read as gap $\to$ irreducible remainder after test-time
+training (volume-matched frozen $-$ hole frozen). \emph{Right:}
+$2\times2$ factorial on the TwoRoom hole model, region-goal evaluation, seeds
+$\{42,7,123,5,99\}$; the interaction is small relative to within-cell
+dispersion. All cells 5 seeds.}
+\label{tab:regret}
+\begin{minipage}[t]{0.60\linewidth}
+\centering
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{3}{c}{Stopping regret (pts)} & Model \\
+Env. & Best $d$ & $\deltaefe$ & $\Delta$ & $\mathcal{R}^{\mathrm{post}}_{\mathrm{model}}$ \\
+\midrule
+TwoRoom  & $90.0$@$30$ & $88.0{\pm}4.6$ & $+2.0$ & --- \\
+PushT    & $88.4$@$30$ & $87.2{\pm}5.7$ & $+1.2$ & --- \\
+Reacher  & $72.0$@$30$ & $74.7{\pm}2.5$ & $-2.7$ & --- \\
+Cube     & $67.3$@$10$ & $63.3{\pm}5.0$ & $+4.0$ & --- \\
+\midrule
+hole (e3) & \multicolumn{3}{r}{$50.0 \to 31.2$ (TTT $+18.8$, $38\%$)} & $31.2$ \\
+hole (e5) & \multicolumn{3}{r}{$39.2 \to 20.4$ (TTT $+18.8$, $48\%$)} & $20.4$ \\
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+ & Fixed & Adaptive \\
+\midrule
+Frozen       & $37.2{\pm}5.5$ & $33.2{\pm}3.7$ \\
+Online (TTT) & $55.2{\pm}3.7$ & $51.6{\pm}5.9$ \\
+\midrule
+TTT effect      & \multicolumn{2}{c}{$+18.2$} \\
+Adaptive effect & \multicolumn{2}{c}{$-3.8$} \\
+Interaction     & \multicolumn{2}{c}{$+0.4$} \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}
+
+\textbf{Implications for test-time compute allocation.} The decomposition
+prescribes a priority ordering. \emph{First} invest in inference
+quality---$\deltaefe$ halting removes the compute waste of fixed-depth
+planning at an accuracy cost within seed noise wherever the depth curve is
+healthy (Sec.~\ref{sec:controller}). \emph{Then}, only
+where the model has systematic coverage holes, invest in test-time
+training---which recovers under half the model-regret deficit but is a no-op
+under broad coverage (Sec.~\ref{sec:online}). The two are not substitutes and
+should be stacked in this order.
+
 \section{Ablations and Robustness}
-Ensemble size $K \in \{1,2,4,8\}$ leaves success flat on PushT, so the mean-imagination smoothing in Eq.~\ref{eq:efe} is not load-bearing; single-rollout baselines confirm the same null on TwoRoom. Extending fixed depth $1.7\times$ past the plateau moves PushT within noise---the degradation regime is real only where the model is weakest (Cube). Full per-run tables and every null result are in App.~\ref{app:tables} and the released logs.
+Ensemble size $K \in \{1,2,4,8\}$ leaves success flat on PushT, so the mean-imagination smoothing in Eq.~\ref{eq:efe} is not load-bearing; single-rollout baselines confirm the same null on TwoRoom. Extending fixed depth $1.7\times$ past the plateau moves PushT within noise---the degradation regime is real only where the model is weakest (Cube). Full per-run tables and every null are in App.~\ref{app:tables} and the released logs.
 
 \section{Discussion and Limitations}
 \label{sec:limits}
-Our claims are scoped to \emph{test-time} planning on \emph{frozen} models in near-fully-observed, short receding-horizon control, with the epistemic term an uncalibrated MC-dropout proxy rather than explicit expected information gain. This setting has no belief-update$\to$payoff loop over hidden state, which partly predetermines the failure of positive seeking; Sec.~\ref{sec:online} closes part of this gap and finds that learning pays where coverage is missing but does not rescue seeking; partially observed settings with explicit belief updates remain the target where the epistemic term should recover its classical exploration role \citep{sekar2020plan2explore}. The core dissection uses one world-model family at moderate scale; Sec.~\ref{sec:crossfamily} carries the controller, though not the full dissection, to two further families. The blind-spot analysis motivates, but does not deliver, a per-instance exploitation alarm (App.~\ref{app:guard}, a negative). Finally, our halting principle---stop when marginal descent dies---should transfer to other iterative latent reasoners (recurrent-depth transformers, recursive refinement models), whose analogous curves and blind spots are worth mapping.
+Our claims are scoped to test-time planning on frozen models in near-fully-observed, short receding-horizon control, with the epistemic term an uncalibrated MC-dropout proxy. The regret decomposition (Sec.~\ref{sec:regret}) fails to detect an interaction between inference quality and model coverage, at a design resolving only interactions at the seed-dispersion scale; partially observed settings where belief updates matter remain the target where the epistemic term should recover its classical role \citep{sekar2020plan2explore}. The core dissection uses one world-model family at moderate scale; Sec.~\ref{sec:crossfamily} carries the controller to two further families. The blind spot we can now state structurally (App.~\ref{app:regret}): over-optimization is a cross-family failure mode invisible to any cost-internal detector, ours included. Our halting principle should transfer to other iterative latent reasoners; their blind spots are worth mapping.
 
 \section{Conclusion}
-Dissected at test time on a frozen latent world model, expected free energy is mis-sold as an exploration objective and under-sold as everything else: its descent is a tuning-free controller of how long to think, transferring across planner families; its epistemic component, reversed, buys robustness where the training data leaves gaps; and its aggregate drift exposes when thinking starts to cheat. The controller view, not the exploration view, is the productive reading of active inference for deployed world-model planning.
+Test-time planning with expected free energy separates into two regret axes
+in which we detect no interaction. \emph{Stopping regret}---misallocated
+compute---is reduced to within seed noise by the $\deltaefe$ controller
+wherever the depth curve is healthy, across three planner families, and a
+plateau-shape bound says when to expect that and when not to.
+\emph{Model regret}---coverage gaps---is partly recoverable by test-time
+learning, but only where coverage is genuinely missing. Where the curve is not
+healthy the blind spot is structural: no rule reading only the cost it
+optimizes can detect that cost being exploited, which is why the epistemic
+signal, reversed, both buys robustness and exposes the slide. The controller
+view, not the exploration view, is the productive reading of active inference
+for deployed world-model planning.
 
 \bibliographystyle{iclr2026_conference}
 \bibliography{references}
@@ -296,6 +430,301 @@ halt $\varepsilon{=}10^{-2}$: success @ depth & $0.82$ @ $27.5$ & $0.86$ @ $25.8
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section{Regret Analysis: Bounds and Per-Solve Decomposition}
+\label{app:regret}
+
+\subsection{Formal setup}
+
+Fix a budget $N$ on planning iterations (CEM refinement steps). A
+\emph{fixed-depth policy} spends $d$ iterations on every instance; an
+\emph{adaptive policy} spends $\hat{d}(x)$ on instance $x$, with
+$n_{\min} \le \hat{d}(x) \le N$. Write $s(d,x) \in [0,1]$ for the
+probability of solving instance $x$ with $d$ iterations, and $c_t(x)$ for the
+elite planning cost at iteration $t$. The controller observes only
+$\{c_t(x)\}$; $s$ is never visible at test time. This asymmetry is the source
+of both results below.
+
+Per-instance stopping regret and its average over a test distribution
+$\mathcal{D}$ are
+\[
+  r_{\mathrm{stop}}(x) = s(d^*(x), x) - s(\hat{d}(x), x),
+  \qquad
+  \mathcal{R}_{\mathrm{stop}} = \mathbb{E}_{x \sim \mathcal{D}}\!\left[ r_{\mathrm{stop}}(x) \right],
+\]
+where $d^*(x) = \arg\max_{d \in [n_{\min}, N]} s(d,x)$ is the per-instance
+oracle depth, restricted to the same range the controller may use, with ties
+broken by taking the smallest maximizer.
+
+\paragraph{Two caveats on this object.} First, $\hat{d}(x)$ is a stopping time
+adapted to the filtration $\mathcal{F}_t = \sigma(c_1,\dots,c_t)$ generated by
+the solver's own randomness, so adaptive success is
+$\Pr[\text{solve} \mid \text{policy}]$ and equals
+$\mathbb{E}_x[s(\hat{d}(x),x)]$ only when $\hat d$ is conditionally independent
+of the run given $x$. The propositions below are stated under that
+independence; the selection effect it ignores is precisely what lets an
+adaptive rule beat every fixed depth, as Reacher does. Second, this per-instance
+$r_{\mathrm{stop}} \ge 0$ by construction, whereas the $\Delta$ column of
+Table~\ref{tab:regret} compares against the best \emph{fixed} depth and can be
+negative. They are different quantities; we keep the notation distinct and do
+not use the bound below to predict the table's sign.
+
+\paragraph{Unimodal depth structure.} Say $s(\cdot,x)$ is \emph{plateau-shaped}
+with onset
+$d_p(x) = \min\{d \in [n_{\min},N] : s(d,x) = \max_{d'} s(d',x)\}$
+if it is non-decreasing on $[n_{\min}, d_p(x)]$ and non-increasing on
+$[d_p(x), N]$. Taking the smallest maximizer makes $d_p$ well defined when the
+plateau is flat, where the shape condition alone would admit any point in it;
+this matters for $q_e, q_\ell$ below, which are not invariant to the choice.
+Then $d^*(x) = d_p(x)$. Define the
+\emph{pre-plateau shortfall} and \emph{post-plateau decline}
+\[
+  G(x) = s(d_p(x),x) - s(n_{\min},x) \ge 0,
+  \qquad
+  D(x) = s(d_p(x),x) - s(N,x) \ge 0 .
+\]
+$D(x)$ is the quantity that separates our environments: $D \approx 0$ where the
+plateau is flat, $D > 0$ where longer refinement actively hurts.
+
+\textbf{Proposition 1 (Stopping regret under plateau structure).} Let
+$q_e = \Pr_{x}[\hat{d}(x) < d_p(x)]$ and $q_\ell = \Pr_{x}[\hat{d}(x) > d_p(x)]$
+be the early- and late-halt probabilities of an adaptive rule. If $s(\cdot,x)$
+is plateau-shaped for every $x$, then
+\begin{equation}
+  \mathcal{R}_{\mathrm{stop}}
+  \;\le\; q_e \cdot \mathbb{E}\!\left[ G(x) \,\middle|\, \hat{d} < d_p \right]
+  \;+\; q_\ell \cdot \mathbb{E}\!\left[ D(x) \,\middle|\, \hat{d} > d_p \right].
+  \label{eq:prop1}
+\end{equation}
+
+\emph{Proof.} Condition on the halt event. If $\hat{d}(x) = d_p(x)$ the regret
+is zero. If $\hat{d}(x) < d_p(x)$, monotonicity on $[n_{\min}, d_p]$ gives
+$s(\hat{d},x) \ge s(n_{\min},x)$, so
+$r_{\mathrm{stop}}(x) \le s(d_p,x) - s(n_{\min},x) = G(x)$. If
+$\hat{d}(x) > d_p(x)$, monotonicity on $[d_p, N]$ gives
+$s(\hat{d},x) \ge s(N,x)$, so $r_{\mathrm{stop}}(x) \le D(x)$.
+Taking expectations and applying the law of total expectation yields
+Eq.~\ref{eq:prop1}. $\square$
+
+The bound is elementary---two applications of monotonicity plus the law of
+total expectation---and we do not claim otherwise. It is an upper bound, not a
+decomposition, and it is not distribution-free: it depends on $\mathcal{D}$
+through $q_e$, $q_\ell$, and both conditional expectations. Its value is
+bookkeeping. It isolates $D$, the post-plateau decline, as the single quantity
+deciding whether a \emph{conservative} rule is safe, because a rule that rarely
+halts early pays only the second term, and that term is proportional to $D$.
+
+We do not report $q_e, q_\ell$---recovering them needs per-instance oracle
+depths we did not measure---so the bound is a structural statement, not a
+numerical prediction. What it buys is the correct diagnosis of which
+environments are at risk. Our rule is deliberately conservative (it runs
+roughly twice past cost saturation, Sec.~\ref{sec:controller}), so on the
+healthy environments, where $D \approx 0$ to within seed noise, the term it
+pays is near-zero regardless of $q_\ell$. On Cube $D = 4.0$\,pts and that
+protection disappears. Conservatism is the right design only where $D \approx
+0$; Sec.~\ref{sec:wall} is what happens when it is not.
+
+\emph{Scope of the premise.} Plateau shape is an assumption about $s(\cdot,x)$,
+not something we prove. We can only check it at the resolution of our depth
+grids, which are coarse ($4$--$7$ points per environment, several at a single
+seed), and we check it in aggregate rather than per instance---the bound is
+stated per instance but our measurements average over $\mathcal{D}$. What the
+grids do support is the sign of $D$, which is what the bound's second term
+turns on: flat to within seed noise on TwoRoom, Reacher, and PushT, and
+clearly positive on Cube. A finer grid could reveal non-unimodal structure that
+would break the premise; we report the grids in full (App.~\ref{app:tables}) so
+the assumption can be audited rather than taken on faith.
+
+\subsection{Why no cost-internal rule closes the gap}
+
+Proposition 1 bounds regret in terms of $q_e, q_\ell$, which depend on the
+rule's ability to locate $d_p(x)$. But the rule sees only the cost trajectory.
+Call a halting rule \emph{cost-internal} if $\hat{d}(x)$ is a measurable
+function of $\{c_t(x)\}_{t \le N}$ alone, where $c_t$ is the \emph{pragmatic}
+elite cost---the quantity the planner minimizes ($\beta{=}0$ for the primary
+controller, Sec.~\ref{sec:controller}). Our $\deltaefe$ rule and its patience
+and threshold variants are cost-internal in this sense; the epistemic guards of
+App.~\ref{app:guard} are not, and are treated separately below.
+
+The obstruction is an identifiability one, so we state it as a minimax bound
+over an equivalence class rather than as a claim about any particular pair.
+Write $x \sim x'$ when $c_t(x) = c_t(x')$ for all $t \le N$: the two instances
+are indistinguishable to any cost-internal rule.
+
+\textbf{Proposition 2 (Cost-internal halting is minimax-bounded away from
+zero).} Fix $\delta, \delta' > 0$ and depths $n_{\min} \le a < b \le N$. There
+exists a pair $x \sim x'$ of plateau-shaped instances with
+\[
+  s(d,x) = \begin{cases} v & d < a \\ v{+}\delta & a \le d < b \\ v{+}\delta{-}\delta_0 & d \ge b \end{cases}
+  \qquad
+  s(d,x') = \begin{cases} v & d < b \\ v{+}\delta' & d \ge b \end{cases}
+\]
+(any $0 < \delta_0 \le \delta$) such that \emph{every} cost-internal rule
+satisfies
+\begin{equation}
+  \max\{\, r_{\mathrm{stop}}(x),\; r_{\mathrm{stop}}(x') \,\} \;\ge\; \min\{\delta_0,\, \delta'\} \;>\; 0 .
+  \label{eq:prop2}
+\end{equation}
+
+\emph{Proof.} A cost-internal rule reads only $\{c_t\}$, which is identical on
+$x$ and $x'$; hence it commits to a single depth $\hat{d}$ on both. The oracle
+depths differ: $d^*(x) \in [a,b)$ and $d^*(x') = b$. If $\hat{d} < b$ then on
+$x'$ the rule attains $v$ against an oracle value $v + \delta'$, so
+$r_{\mathrm{stop}}(x') \ge \delta'$. If $\hat{d} \ge b$ then on $x$ it attains
+$v + \delta - \delta_0$ against oracle $v + \delta$, so
+$r_{\mathrm{stop}}(x) \ge \delta_0$. No $\hat{d}$ avoids both. $\square$
+
+We state the bound on the $\max$ rather than the sum, and construct the two
+curves explicitly, because the quantities $G$ and $D$ of Prop.~1 are
+\emph{upper} bounds on regret and cannot be reused as lower bounds---and
+because instances that are trivial in the sense of Sec.~\ref{sec:controller}
+(start on goal, flat depth response) have $G = D = 0$ and would make any
+unconditional strict claim false.
+
+The content is negative but structural: the blind spot of Sec.~\ref{sec:wall}
+is not a deficiency of the particular rules we tried but a property of the
+information they are allowed to see. Where the model misprices a region of its
+own latent space, the cost trajectory is by construction uninformative about
+that mispricing---the cost is exactly the thing being exploited. Two caveats
+keep this from proving more than it does. The hypothesis is exact trajectory
+equality, a measure-zero event under a stochastic solver; the honest reading is
+that near-indistinguishable trajectories force near-identical halts, and we do
+not exhibit such a pair in the Cube or Wall logs. And the proposition covers
+cost-internal rules only. It is therefore \emph{consistent with}, not a
+prediction of, our empirical negative---the guard battery of
+App.~\ref{app:guard} tests epistemic signals that lie outside its scope and
+fails for its own reasons.
+
+That scope boundary is itself informative. The epistemic term is not a function
+of the pragmatic cost---it is computed from ensemble disagreement---so
+Eq.~\ref{eq:prop2} does not apply to it, and a detector that escapes the
+obstruction must read something other than the cost it optimizes. Empirically
+the epistemic-aware variant does not fix stopping (it rides to the cap like the
+rest) but lands above the cost-only rule in every seed on Wall, and its
+aggregate drift is the one signal that moves when refinement starts to cheat
+(Sec.~\ref{sec:wall}). Turning that into a per-instance detector is the open
+problem this analysis sharpens rather than solves; App.~\ref{app:guard} reports
+our failed attempt.
+
+\subsection{Model regret and the coverage decomposition}
+
+Model regret is the complementary axis: the success unavailable to \emph{any}
+depth allocation because the frozen model lacks the relevant dynamics. Let
+$\theta_{\mathcal{H}}$ be a model trained with a spatial coverage hole.
+
+\paragraph{Two distinct controls.} The coverage intervention admits two
+different matched baselines, and they answer different questions. The
+\emph{volume-matched} control $\theta_{\mathcal{V}}$ (\texttt{rand80} at the
+same epoch) removes the same number of transitions at random rather than from
+one region: it holds dataset \emph{size} fixed and varies dataset
+\emph{geometry}, which is the contrast that defines coverage. The
+\emph{success-matched} control (Table~\ref{tab:online}, ``matched'' column) is a
+random-drop checkpoint selected at an earlier epoch so that its frozen region
+success \emph{equals} the hole model's: it holds the starting point fixed and
+asks whether test-time training helps a model that is equally bad for reasons
+unrelated to coverage. It does not ($-2.4$\,pts), which is the control that
+rules out ``TTT just helps weak models.'' Model regret below uses the
+volume-matched reference; the success-matched checkpoint is not an upper bound
+and is never used as one.
+
+Writing $s^{\mathrm{fz}}(\theta)$ for frozen success on region goals,
+\begin{equation}
+  \mathcal{R}_{\mathrm{model}} = s^{\mathrm{fz}}(\theta_{\mathcal{V}}) - s^{\mathrm{fz}}(\theta_{\mathcal{H}}),
+  \qquad
+  \mathcal{R}^{\mathrm{post}}_{\mathrm{model}} = \mathcal{R}_{\mathrm{model}} - \Delta_{\mathrm{TTT}},
+  \label{eq:modelregret}
+\end{equation}
+where $\Delta_{\mathrm{TTT}}$ is the frozen-to-online improvement on the hole
+model. At the e3 checkpoint $\mathcal{R}_{\mathrm{model}} = 50.0$\,pts and
+$\Delta_{\mathrm{TTT}} = 18.8$\,pts, leaving
+$\mathcal{R}^{\mathrm{post}}_{\mathrm{model}} = 31.2$\,pts that test-time
+training does not recover; at e5, $39.2$ and $18.8$, leaving $20.4$
+(Table~\ref{tab:regret}).
+
+\emph{A caution on the upper bound.} $s^{\mathrm{fz}}(\theta_{\mathcal{V}})$ is
+a control, not an oracle: it is the success of one volume-matched model, not
+the supremum over all models. On region goals it exceeds even the full-data
+checkpoint ($87.2$ vs.\ $78.4$), so Eq.~\ref{eq:modelregret} should be read as
+the gap to a matched-volume reference rather than to the Bayes-optimal planner.
+We report it this way because it is measurable; the true oracle gap is not.
+
+\subsection{Additivity is measured, not assumed}
+
+It is tempting to state additivity as a corollary, but the conditional
+``if inference and training do not interact, then regret decomposes
+additively'' is a tautology---it assumes what it concludes. The substantive
+question is empirical: \emph{does} the interaction vanish? Write the cell means
+of the $2\times2$ factorial as $\mu_{a\theta}$ for allocation
+$a \in \{\text{fixed}, \text{adaptive}\}$ and training
+$\theta \in \{\text{frozen}, \text{TTT}\}$. The interaction contrast is
+\[
+  \iota = (\mu_{\mathrm{ada},\mathrm{TTT}} - \mu_{\mathrm{fix},\mathrm{TTT}})
+        - (\mu_{\mathrm{ada},\mathrm{fz}} - \mu_{\mathrm{fix},\mathrm{fz}}),
+\]
+and additivity of the two regret axes is the hypothesis $\iota = 0$. We measure
+$\iota = +0.4$\,pts against within-cell dispersion of $3.7$--$5.9$\,pts
+(Table~\ref{tab:regret}, right), i.e.\ well inside seed noise. This is a failure to
+reject, not a proof of exact orthogonality: with 5 seeds per cell the design
+has power only against interactions of roughly the dispersion scale, so
+interactions smaller than a few points would be invisible. What we can say is
+that on this test bed the two investments neither substitute for nor amplify
+each other at any magnitude our seeds could resolve.
+
+\subsection{Per-solve cost regret}
+
+The propositions above concern success regret, which is unobservable online.
+The solver's own trajectory gives a measurable proxy. Instrumenting the
+adaptive solver to log $\{c_t\}_{t=1}^{\hat{d}}$, define the \emph{per-solve
+cost regret}
+\[
+  r_{\mathrm{ps}}(x) = c_{\hat{d}}(x) - \min_{t \le \hat{d}} c_t(x) \;\ge\; 0,
+\]
+the amount by which the halt iterate is worse, \emph{in the solver's own
+currency}, than the best iterate the solver visited. Proposition 2 is precisely
+the statement that $r_{\mathrm{ps}}$ does not bound $r_{\mathrm{stop}}$: a rule
+can achieve $r_{\mathrm{ps}} = 0$---halting exactly at the solver's best cost
+iterate---while incurring large success regret, if the cost is mispriced.
+Table~\ref{tab:per_solve} shows both quantities are small on the healthy
+environments and that Cube has near-zero \emph{cost} regret ($0.09$) alongside
+the battery's largest \emph{success} regret ($+4.0$\,pts, Table~\ref{tab:regret}).
+That dissociation is the blind spot measured on a single scale.
+
+\begin{table}[h]
+\centering
+\caption{\textbf{Per-solve cost regret} (elite cost at halt $-$ best elite cost
+over the trajectory, over all solved instances in the full halting battery).
+Measured in the solver's cost units, not in success; $0$ means the rule always
+halts at the solver's own best iterate. Raw values are not comparable across
+environments---goal-distance scales differ by up to two orders of magnitude
+(Sec.~\ref{sec:method})---so we also report
+$\tilde{r}_{\mathrm{ps}} = r_{\mathrm{ps}} / (c_{n_{\min}} - \min_t c_t)$, the
+regret as a fraction of that solve's own descent. The dissociation holds under
+both: Cube's cost regret is near-zero on either scale while its success regret
+is the battery's largest (Table~\ref{tab:regret}).}
+\label{tab:per_solve}
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+ & TwoRoom & Reacher & PushT & Cube \\
+\midrule
+$n$ solves & $1{,}765$ & $2{,}162$ & $1{,}918$ & $1{,}701$ \\
+Mean $r_{\mathrm{ps}}$ (raw) & $3.78$ & $1.29$ & $0.12$ & $0.09$ \\
+Mean $\tilde{r}_{\mathrm{ps}}$ (normalized) & $0.060$ & $0.064$ & $0.002$ & $0.002$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+TwoRoom's larger cost regret reflects the rule's deliberate conservatism---it
+runs roughly twice past saturation (Sec.~\ref{sec:controller})---and costs
+essentially nothing in success because the plateau there is flat ($D \approx
+0$, so the term it pays in Eq.~\ref{eq:prop1} is near-zero). Cube inverts the
+pattern, and that inversion is the point: the rule halts almost exactly at the
+solver's best cost iterate, on both the raw and normalized scale, and still
+gives up the most success in the battery---on Cube the cost being minimized is
+not the quantity that determines success. One caveat: averaging over
+\emph{solved} instances conditions on the outcome and selects the easier
+instances, where $r_{\mathrm{ps}}$ is smallest; the comparison across
+environments is like-for-like but the absolute level is optimistic.
 
 \section{Test-Time Learning: Replication and Reacher Grids}
 \label{app:online}
