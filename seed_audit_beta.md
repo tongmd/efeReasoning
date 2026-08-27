@@ -33,3 +33,30 @@ ACTION
   qz2 has no external network), and the whole +beta side.
 - Until then sec:reversed must not say "after seed averaging" for TwoRoom, and the
   +beta dose-response should disclose n=1 at the extreme doses.
+
+## Addendum: the "~15x collapse on PushT" headline (verified 2026-08-27)
+
+Abstract + F1 assert "down to a ~15x collapse" for +beta on PushT.
+Exact provenance from v2 results.csv:
+
+  numerator   pusht fixed30 (beta=0)  n=5  mean 88.40  seeds [96,86,86,92,82]
+  denominator pusht beta50            n=1  mean  6.00  seed  [42]
+  ratio 88.40 / 6.00 = 14.733x   (absolute drop 82.4 pts)
+
+  also pusht beta10 = 38.0, n=1.
+
+So the PushT dose-response curve is n=5 -> n=1 -> n=1, and the headline ratio's
+DENOMINATOR is a single run of a single seed, with no dispersion estimate.
+
+Seed noise in this env, measured from the cells that DO have seeds:
+  pusht beta-10  n=6: 82-96  (span 14 pts)
+  pusht beta-20  n=2: 84-94  (span 10 pts)
+  pusht fixed30  n=5: 82-96  (span 14 pts)
+=> ~+/-7 pts of seed noise is normal here. A single 6.0 could plausibly sit
+   anywhere in roughly 0-13, which maps the ratio to a wide band (order 7x-30x).
+   That band is an extrapolation from sibling cells, NOT a measurement.
+
+ACTION: either (i) run pusht/tworoom/reacher x beta in {+10,+50} x seeds 1-4
+(24 runs; cube blocked - needs ogbench/cube_single_expert, qz2 has no external
+network), or (ii) stop quoting a bare "~15x" and disclose n=1 at the extreme dose.
+Do NOT keep the ratio in the abstract as an unqualified number.
