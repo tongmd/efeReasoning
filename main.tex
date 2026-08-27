@@ -177,12 +177,12 @@ The epistemic signal offers a partial exit. Over the same solves, while the prag
 
 Cube's decline could be dismissed as a quirk of our own pipeline: a modest drop, one environment, one family. DINO-WM's Wall removes both outs. On a released, third-party checkpoint the fixed-depth curve rises to an early peak and then \emph{collapses}: success falls by nearly half between peak and full budget, in every seed---several times Cube's and still declining at the cap (Fig.~\ref{fig:wall}). This is the signature of Sec.~\ref{sec:blindspot}---the optimizer keeps descending a cost the model is happy to misprice---at a severity that turns a compute-allocation question into a correctness question.
 
-The cost-internal rules behave as the class-property claim predicts. The transferred $\deltaefe$ rule finds no stall to act on: the internal cost keeps improving to the end of the halting budget, so it lands at the success of its budget---recovering only ${\sim}70\%$ of the peak, indistinguishable from fixed depth. The epistemic-aware variant rides to the cap like the rest---as a \emph{stopping rule} it is no better---but lands above the cost-only rule in every seed, recovering over nine-tenths of peak success: its ensemble-mean objective is harder to exploit, so the same depth does less damage. The mitigation comes from averaging, not stopping (Fig.~\ref{fig:wall}). Wall thus upgrades the blind spot to a cross-family failure mode: wherever refinement starts exploiting model error, every rule that watches only cost-internal signals---ours included---follows the cost over the cliff, and we found no cheap per-instance detector (App.~\ref{app:guard}).
+The cost-internal rules behave as the class-property claim predicts. The transferred $\deltaefe$ rule finds no stall to act on: the internal cost keeps improving to the end of the halting budget, so it lands at the success of its budget---recovering only ${\sim}70\%$ of the peak, indistinguishable from fixed depth. The epistemic-aware variant rides to the cap like the rest---as a \emph{stopping rule} it is no better---but lands above the cost-only rule in 4 of 5 seeds, recovering over nine-tenths of peak success: its ensemble-mean objective is harder to exploit, so the same depth does less damage. The mitigation comes from averaging, not stopping (Fig.~\ref{fig:wall}). Wall thus upgrades the blind spot to a cross-family failure mode: wherever refinement starts exploiting model error, every rule that watches only cost-internal signals---ours included---follows the cost over the cliff, and we found no cheap per-instance detector (App.~\ref{app:guard}).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.8\linewidth]{figures/fig12_wall_collapse.png}
-\caption{\textbf{DINO-WM: PushT plateaus, Wall collapses (released checkpoints, 3 seeds; gray: per-seed, red: mean).} Wall's fixed-depth success peaks at $0.56{\pm}0.02$ (depth 15) and declines in every seed to $0.31{\pm}0.07$ at the 50-iteration cap---a ${\sim}44\%$ peak-to-cap drop. Cost-internal halting finds no stall during the collapse: the $\deltaefe$ rule runs to its 30-iteration cap on nearly every episode, landing at $0.39$--$0.41{\pm}0.05$---matching fixed depth 30 ($0.39{\pm}0.04$), not the peak; the epistemic-aware variant likewise rides to the cap yet lands at $0.52{\pm}0.08$, above the cost-only rule in every seed---its ensemble-mean cost blunting, not eliminating, the exploitation. Full grids: App.~\ref{app:tables}.}
+\caption{\textbf{DINO-WM: PushT plateaus, Wall collapses (released checkpoints, 3 seeds; gray: per-seed, red: mean).} Wall's fixed-depth success peaks at $0.56{\pm}0.02$ (depth 15) and declines in every seed to $0.31{\pm}0.07$ at the 50-iteration cap---a ${\sim}44\%$ peak-to-cap drop. Cost-internal halting finds no stall during the collapse: the $\deltaefe$ rule runs to its 30-iteration cap on nearly every episode, landing at $0.39$--$0.41{\pm}0.05$---matching fixed depth 30 ($0.39{\pm}0.04$), not the peak; the epistemic-aware variant likewise rides to the cap yet lands at $0.52{\pm}0.08$, above the cost-only rule in 4 of 5 seeds---its ensemble-mean cost blunting, not eliminating, the exploitation. Full grids: App.~\ref{app:tables}.}
 \label{fig:wall}
 \end{figure}
 
@@ -285,7 +285,7 @@ Reacher & e1  & $0.137$ & $35.2{\pm}6.5$ & $39.6{\pm}4.1$ & $44.0{\pm}7.1$ & $38
 
 \begin{table}[h]
 \centering
-\caption{\textbf{TD-MPC2 transfer (Sec.~\ref{sec:crossfamily}).} Per-task best fixed depth vs.\ transferred $\deltaefe$ halting, 19 DMControl tasks, 10 episodes per task.}
+\caption{\textbf{TD-MPC2 transfer (Sec.~\ref{sec:crossfamily}).} Per-task best fixed depth vs.\ transferred $\deltaefe$ halting, 19 DMControl tasks, 30 episodes per task.}
 \label{app:tdmpc2}
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
@@ -494,7 +494,7 @@ of the pragmatic cost---it is computed from ensemble disagreement---so
 Eq.~\ref{eq:prop2} does not apply to it, and a detector that escapes the
 obstruction must read something other than the cost it optimizes. Empirically
 the epistemic-aware variant does not fix stopping (it rides to the cap like the
-rest) but lands above the cost-only rule in every seed on Wall, and its
+rest) but lands above the cost-only rule in 4 of 5 seeds on Wall, and its
 aggregate drift is the one signal that moves when refinement starts to cheat
 (Sec.~\ref{sec:wall}). Turning that into a per-instance detector is the open
 problem this analysis sharpens rather than solves; App.~\ref{app:guard} reports
