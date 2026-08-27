@@ -137,7 +137,7 @@ i.e., when a marginal iteration no longer buys free-energy descent. Every instan
 \subsection{Reversed: the epistemic term as a robustness prior}
 \label{sec:reversed}
 
-Penalizing uncertainty ($\beta{<}0$) turns Eq.~\ref{eq:efe} into risk-averse planning, and its value tracks the world model's training data. On TwoRoom and PushT (expert data, good coverage) the effect is null after seed averaging (Fig.~\ref{fig:beta}). On Reacher---the one model trained on \emph{random} data---the gain is large and unusually stable: $12.5\%$ relative with ${\sim}6\times$ smaller seed dispersion and non-overlapping per-seed ranges, the entire negative-$\beta$ range outperforming. This is the offline-RL pessimism principle \citep{yu2020mopo,kumar2020cql} operating inside the EFE framework: \emph{the reversed epistemic signal pays where the model has coverage gaps to avoid.} Reacher differs in more than data quality, so coverage is a hypothesis here; Sec.~\ref{sec:ladder}'s controlled sweep establishes it---degrading quality alone never reproduces the gain. The gain is robust to the proxy's knobs---stable across ensemble size and moderate dropout rates (App.~\ref{app:scale}).
+Penalizing uncertainty ($\beta{<}0$) turns Eq.~\ref{eq:efe} into risk-averse planning, and its value tracks the world model's training data. On TwoRoom and PushT (expert data, good coverage) the effect is null after seed averaging: on PushT across six seeds, and on TwoRoom in a four-seed paired contrast that splits $2$--$2$ in sign ($-3.0{\pm}8.3$ points; App.~\ref{app:scale}). On Reacher---the one model trained on \emph{random} data---the gain is large and unusually stable: $12.5\%$ relative with ${\sim}6\times$ smaller seed dispersion and non-overlapping per-seed ranges, the entire negative-$\beta$ range outperforming. This is the offline-RL pessimism principle \citep{yu2020mopo,kumar2020cql} operating inside the EFE framework: \emph{the reversed epistemic signal pays where the model has coverage gaps to avoid.} Reacher differs in more than data quality, so coverage is a hypothesis here; Sec.~\ref{sec:ladder}'s controlled sweep establishes it---degrading quality alone never reproduces the gain. The gain is robust to the proxy's knobs---stable across ensemble size and moderate dropout rates (App.~\ref{app:scale}).
 
 Consistently, the \emph{epistemic-aware} stopping rule (halt only when pragmatic descent stalls \emph{and} the epistemic signal settles) is the best-performing variant on Reacher (a ${\sim}5\%$ relative gain over cost-only halting; Table~\ref{tab:stopping}) and indistinguishable elsewhere---the uncertainty signal helps exactly where it is informative.
 
@@ -772,6 +772,24 @@ guard $\gamma{=}1.5$        & $66.7{\pm}6.4$ @ $22.3$ & --- & --- & --- \\
 
 \section{Dimensionless-$\beta$ and Sensitivity Sweeps}
 \label{app:scale}
+
+\textbf{TwoRoom seed supplement for the expert-coverage null.} The expert-data side of
+Sec.~\ref{sec:reversed} originally rested on a single seed on TwoRoom, so we ran the
+contrast paired: $\beta{=}{-}10$ and $\beta{=}0$ at seeds $\{1,2,3,4\}$, 50 episodes each,
+under the identical protocol (CEM, $n_{\text{steps}}{=}30$, MC-dropout $K{=}4$). The
+$\beta{=}0$ cells are protocol-identical to the fixed-depth-30 arm and reproduce it to
+$1.3$ points mean absolute deviation (92.0 vs.\ 92.0, 84.0 vs.\ 86.0, 94.0 vs.\ 92.0),
+which validates the pipeline independently of the contrast. Results:
+$\beta{=}{-}10$ gives $87.5{\pm}6.2$ and $\beta{=}0$ gives $90.5{\pm}4.4$; the paired
+differences are $+4, +4, -12, -8$, i.e.\ $-3.0{\pm}8.3$ points with a $2$--$2$ sign split
+(paired $t{=}{-}0.73$, $\mathrm{df}{=}3$). Pooling the pre-existing seed with the new ones
+gives $\beta{=}{-}10 = 87.6{\pm}5.4$ ($n{=}5$). We therefore report no detectable
+uncertainty-penalty effect under expert coverage, now at four paired seeds rather than one.
+The first two seeds both returned $+4.0$ and in isolation would have suggested a positive
+effect; seeds 3 and 4 reversed it. Cube's $\beta$ cells and the $+\beta$ arms on
+PushT/Reacher remain single-seed---their datasets were unavailable on the machine that
+still had GPU capacity---so the extreme-dose ratios quoted in Sec.~\ref{sec:beta} carry no
+seed dispersion.
 
 \begin{figure}[h]
 \centering
