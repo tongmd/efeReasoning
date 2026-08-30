@@ -24,7 +24,7 @@ Paper under double-blind review}
 \maketitle
 
 \begin{abstract}
-Planning on a learned latent world model spends test-time compute by iteratively refining action candidates against an imagined future. Active inference prescribes a single objective for this process---expected free energy (EFE)---whose \emph{pragmatic} term pulls plans toward goals and whose \emph{epistemic} term pulls them toward model uncertainty. We ask: \textbf{at test time, with a frozen world model, what is each EFE signal actually good for?} On a JEPA world model instrumented across four pixel-based control environments, the textbook role is the one role the epistemic signal cannot play in this regime: rewarding disagreement degrades success dose-dependently, down to a ${\sim}9\times$ collapse. \emph{Reversed}, it is a robustness prior: penalizing uncertainty pays precisely on the environment trained from random-policy data, and a model-quality ladder shows the gain is switched on by training-data \emph{coverage}, not weakness---connecting EFE planning to pessimism in offline RL. \emph{As a controller}: halting refinement when the free-energy descent stalls matches each environment's best fixed thinking depth without tuning, saves $6$--$27\%$ of planning compute, allocates depth per instance---and transfers, one threshold per family, to two further planner families (TD-MPC2 on 19 DMControl tasks; DINO-WM). A coverage-hole intervention shows the same structure gates test-time \emph{learning}: online updates recover $37.6$--$48.0\%$ of a hole-induced deficit---about half of it content-specific---yet never help under broad coverage. We also chart the controller's limit: when longer optimization exploits model errors, the cost keeps improving while success degrades by nearly half, and no cost-internal stopping rule detects it; the epistemic signal exposes the slide only in aggregate. Code and all run logs are released.
+Planning on a learned latent world model spends test-time compute by iteratively refining action candidates against an imagined future. Active inference prescribes a single objective for this process---expected free energy (EFE)---whose \emph{pragmatic} term pulls plans toward goals and whose \emph{epistemic} term pulls them toward model uncertainty. We ask: \textbf{at test time, with a frozen world model, what is each EFE signal actually good for?} On a JEPA world model instrumented across four pixel-based control environments, the textbook role is the one role the epistemic signal cannot play in this regime: rewarding disagreement degrades success dose-dependently, down to a ${\sim}9.5\times$ collapse. \emph{Reversed}, it is a robustness prior: penalizing uncertainty pays precisely on the environment trained from random-policy data, and a model-quality ladder shows the gain is switched on by training-data \emph{coverage}, not weakness---connecting EFE planning to pessimism in offline RL. \emph{As a controller}: halting refinement when the free-energy descent stalls matches each environment's best fixed thinking depth without tuning, saves $6$--$27\%$ of planning compute, allocates depth per instance---and transfers, one threshold per family, to two further planner families (TD-MPC2 on 19 DMControl tasks; DINO-WM). A coverage-hole intervention shows the same structure gates test-time \emph{learning}: online updates recover $37.6$--$48.0\%$ of a hole-induced deficit---about half of it content-specific---yet never help under broad coverage. We also chart the controller's limit: when longer optimization exploits model errors, the cost keeps improving while success degrades by nearly half, and no cost-internal stopping rule detects it; the epistemic signal exposes the slide only in aggregate. Code and all run logs are released.
 \end{abstract}
 
 \section{Introduction}
@@ -45,8 +45,8 @@ This paper is a controlled dissection. We take a small, reproducible latent worl
 \textbf{Findings.} Our results reorganize the textbook story into three findings:
 
 \begin{enumerate}
-\item \textbf{EFE descent is a robust compute controller; its epistemic signal is not an exploration bonus.} Success--depth curves rise steeply and plateau at environment-specific depths (Fig.~\ref{fig:depth}). A single $\deltaefe$ halting rule---halt when elite-EFE descent stalls---matches the best fixed depth everywhere at $6$--$27\%$ fewer iterations, with flat sensitivity across an order of magnitude of its own threshold, and allocates per instance so that trivial cases exit early while hard ones think to the cap (Fig.~\ref{fig:descent}). Meanwhile $+\beta$-weighted information seeking produces monotone dose--response degradation in all four environments, down to a $9.3{\pm}1.4\times$ collapse on PushT (Fig.~\ref{fig:beta}): with a frozen model there is no learner to pay back curiosity; the bonus only drags plans into regions of least model reliability (Secs.~\ref{sec:controller},~\ref{sec:beta}). The controller transfers, one threshold per family, to two further planner families---TD-MPC2 on 19 DMControl tasks and DINO-WM---within a few percent of each family's best fixed depth on every healthy environment (Sec.~\ref{sec:crossfamily}).
-\item \textbf{Reversed, the epistemic signal is a coverage-conditioned robustness prior---and over-optimization is a structural blind spot it partially exposes.} Uncertainty-\emph{penalizing} planning ($\beta{<}0$) is null under expert data but pays reliably on the one model trained from random-policy data; a controlled model-quality ladder shows the gain switches on by \emph{coverage}, not weakness---connecting EFE planning to pessimism in offline RL (Secs.~\ref{sec:reversed},~\ref{sec:ladder}). On the hardest environments, however, the planner exploits world-model errors: the planning cost improves while real success \emph{declines}, and no cost-internal stopping rule can detect it. The epistemic signal marks the exploitation as measurable population-level drift into uncertainty---a diagnostic, not yet a per-instance alarm (Secs.~\ref{sec:blindspot},~\ref{sec:wall}).
+\item \textbf{EFE descent is a robust compute controller; its epistemic signal is not an exploration bonus.} Success--depth curves rise steeply and plateau at environment-specific depths (Fig.~\ref{fig:depth}). A single $\deltaefe$ halting rule---halt when elite-EFE descent stalls---matches the best fixed depth everywhere at $6$--$27\%$ fewer iterations, with flat sensitivity across an order of magnitude of its own threshold, and allocates per instance so that trivial cases exit early while hard ones think to the cap (Fig.~\ref{fig:descent}). Meanwhile $+\beta$-weighted information seeking degrades success dose-dependently in all four environments (resolved at both tested weights in every environment; monotone from the smallest weight in three), down to a ${\sim}9.5\times$ collapse on PushT (20 seeds; Fig.~\ref{fig:beta}): with a frozen model there is no learner to pay back curiosity; the bonus only drags plans into regions of least model reliability (Secs.~\ref{sec:controller},~\ref{sec:beta}). The controller transfers, one threshold per family, to two further planner families---TD-MPC2 on 19 DMControl tasks and DINO-WM---within a few percent of each family's best fixed depth on every healthy environment (Sec.~\ref{sec:crossfamily}).
+\item \textbf{Reversed, the epistemic signal is a coverage-conditioned robustness prior---and over-optimization is a structural blind spot it partially exposes.} Uncertainty-\emph{penalizing} planning ($\beta{<}0$) is null-to-harmful under expert data---large penalties \emph{cost} up to $12$ points---but pays a small premium on the one model trained from random-policy data: $+4.4$ points at each of the two largest penalties ($5.7\%$ relative, resolved at $20$ seeds), the whole negative range trending positive; a controlled model-quality ladder shows the gain switches on by \emph{coverage}, not weakness---connecting EFE planning to pessimism in offline RL (Secs.~\ref{sec:reversed},~\ref{sec:ladder}). On the hardest environments, however, the planner exploits world-model errors: the planning cost improves while real success \emph{declines}, and no cost-internal stopping rule can detect it. The epistemic signal marks the exploitation as measurable population-level drift into uncertainty---a diagnostic, not yet a per-instance alarm (Secs.~\ref{sec:blindspot},~\ref{sec:wall}).
 \item \textbf{Test-time learning is gated by the same coverage structure as the robustness prior.} A coverage-hole intervention---replicated across two independently trained models, with success-matched, sham-update, and data-volume controls flat---recovers $37.6$--$48.0\%$ of the deficit caused by a spatial training gap, yet never helps under broad coverage (Sec.~\ref{sec:online}).
 \end{enumerate}
 
@@ -127,17 +127,17 @@ i.e., when a marginal iteration no longer buys free-energy descent. Every instan
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.82\linewidth]{figures/fig3_beta_dose_response.png}
-\caption{\textbf{Dose--response of the epistemic weight $\beta$.} Positive $\beta$ (textbook information seeking) degrades success monotonically in every environment---down to $6\%$ on PushT. Negative $\beta$ (uncertainty penalty) is null on expert-data environments and beneficial on Reacher, whose world model was trained on random-policy data.}
+\includegraphics[width=\linewidth]{figures/dose_response_main.pdf}
+\caption{\textbf{Dose--response of the epistemic weight $\beta$ (20 seeds per cell, 50 episodes each).} \emph{(a)} Success vs.\ $\beta$ (symlog); dashed lines mark each environment's own $\beta{=}0$ baseline, shaded bands the per-environment replicate noise floor ($2.1$--$3.7$ points). Positive $\beta$ degrades success in every environment; negative $\beta$ is null-to-harmful on the expert-data environments and yields a small gain only on Reacher (random-policy data), resolved at the two largest penalties. \emph{(b)} Seed-paired contrasts against $\beta{=}0$ with $95\%$ CIs. Replicate-noise calibration and per-seed collapse ratios in App.~\ref{app:scale} (Fig.~\ref{fig:dosefull}).}
 \label{fig:beta}
 \end{figure}
 
-\textbf{Information seeking is a test-time toxin.} Fig.~\ref{fig:beta} shows dose-dependent degradation with $+\beta$ in every environment (strictly monotone in three; on Cube the degradation at the intermediate weight is small and within seed noise, $-3.0{\pm}3.8$ points over four paired seeds), severity tracking precision requirements: success falls ${\sim}2\times$ on TwoRoom and $9.3{\pm}1.4\times$ on PushT over the dose range ($88.4{\pm}5.6 \to 29.5{\pm}6.0 \to 9.5{\pm}1.9$ at $\beta{=}0/{+}10/{+}50$, four to five seeds per cell). The mechanism is plain: with a frozen model, information gain has no learner to pay it back, so the bonus only relocates plans into the model's least reliable regions. This is, to our knowledge, the first multi-environment dose--response confirmation that EFE's epistemic drive is not intrinsically beneficial \citep{millidge2021whence} in the deployment regime. The asymmetry is not a units artifact: it survives a dimensionless, magnitude-matched weight (App.~\ref{app:scale}).
+\textbf{Information seeking is a test-time toxin.} Fig.~\ref{fig:beta} shows dose-dependent degradation with $+\beta$ in every environment at 20 seeds per cell: every environment's deficit at $\beta{=}{+}10$ and $\beta{=}{+}50$ excludes zero under a seed-paired test (from $-4.2$ points on Reacher to $-51.0$ on PushT at $\beta{=}{+}10$; $-15.2$ to $-75.7$ at $\beta{=}{+}50$), and the decline is monotone from $\beta{=}{+}3$ on in three environments, with Reacher's onset at $\beta{=}{+}10$. Severity tracks precision requirements: success falls ${\sim}1.7\times$ on TwoRoom and ${\sim}9.5\times$ on PushT over the dose range ($84.6 \to 33.6 \to 8.9$ at $\beta{=}0/{+}10/{+}50$). The mechanism is plain: with a frozen model, information gain has no learner to pay it back, so the bonus only relocates plans into the model's least reliable regions. This is, to our knowledge, the first multi-environment dose--response confirmation that EFE's epistemic drive is not intrinsically beneficial \citep{millidge2021whence} in the deployment regime. The asymmetry is not a units artifact: it survives a dimensionless, magnitude-matched weight (App.~\ref{app:scale}).
 
 \subsection{Reversed: the epistemic term as a robustness prior}
 \label{sec:reversed}
 
-Penalizing uncertainty ($\beta{<}0$) turns Eq.~\ref{eq:efe} into risk-averse planning, and its value tracks the world model's training data. On TwoRoom, PushT and Cube (expert data, good coverage) the effect is null after seed averaging: on PushT across six seeds; on TwoRoom in a four-seed paired contrast that splits $2$--$2$ in sign ($-3.0{\pm}8.3$ points); and on Cube $+1.0{\pm}7.4$ points over four paired seeds, with two of four seeds negative or tied (App.~\ref{app:scale}). On Reacher---the one model trained on \emph{random} data---the gain is large and unusually stable: $12.5\%$ relative with ${\sim}6\times$ smaller seed dispersion and non-overlapping per-seed ranges, the entire negative-$\beta$ range outperforming. This is the offline-RL pessimism principle \citep{yu2020mopo,kumar2020cql} operating inside the EFE framework: \emph{the reversed epistemic signal pays where the model has coverage gaps to avoid.} Reacher differs in more than data quality, so coverage is a hypothesis here; Sec.~\ref{sec:ladder}'s controlled sweep establishes it---degrading quality alone never reproduces the gain. The gain is robust to the proxy's knobs---stable across ensemble size and moderate dropout rates (App.~\ref{app:scale}).
+Penalizing uncertainty ($\beta{<}0$) turns Eq.~\ref{eq:efe} into risk-averse planning, and its value tracks the world model's training data. At 20 seeds per cell the picture is sharp (Fig.~\ref{fig:beta}b). On the expert-data environments the penalty never helps beyond noise---the one contrast whose CI clears zero (PushT $\beta{=}{-}3$: $+2.2$) sits below that environment's $3.2$-point replicate floor---and at larger weights it \emph{harms}: TwoRoom loses $3.8$ points at $\beta{=}{-}20$ and $12.0$ at $\beta{=}{-}50$, PushT $5.3$ at $\beta{=}{-}50$, all seed-paired CIs excluding zero. On Reacher---the one model trained on \emph{random} data---the whole negative range trends positive, and the trend resolves at the two largest penalties: $+4.4$ points at both $\beta{=}{-}20$ and $\beta{=}{-}50$ ($5.7\%$ relative, CIs excluding zero and above the replicate floor), with $+2.4$ at $\beta{=}{-}10$ falling short of resolution. This gain is an order of magnitude smaller than a preliminary single-seed estimate had suggested, but it is the only positive cell block in the grid, and it sits exactly where the coverage account predicts. This is the offline-RL pessimism principle \citep{yu2020mopo,kumar2020cql} operating inside the EFE framework: \emph{the reversed epistemic signal pays where the model has coverage gaps to avoid, and costs where it has none.} Reacher differs in more than data quality, so coverage is a hypothesis here; Sec.~\ref{sec:ladder}'s controlled sweep establishes it---degrading quality alone never reproduces the gain. The gain is robust to the proxy's knobs---stable across ensemble size and moderate dropout rates (App.~\ref{app:scale}).
 
 Consistently, the \emph{epistemic-aware} stopping rule (halt only when pragmatic descent stalls \emph{and} the epistemic signal settles) is the best-performing variant on Reacher (a ${\sim}5\%$ relative gain over cost-only halting; Table~\ref{tab:stopping}) and indistinguishable elsewhere---the uncertainty signal helps exactly where it is informative.
 
@@ -773,38 +773,35 @@ guard $\gamma{=}1.5$        & $66.7{\pm}6.4$ @ $22.3$ & --- & --- & --- \\
 \section{Dimensionless-$\beta$ and Sensitivity Sweeps}
 \label{app:scale}
 
-\textbf{PushT and Cube seed supplements.} The extreme-dose PushT cells and every Cube
-$\beta$ cell were originally single-seed, which mattered because the headline collapse ratio
-was computed from one of them. We reran them at seeds $\{1,2,3,4\}$, 50 episodes each, same
-protocol. On PushT, $\beta{=}{+}50$ gives $9.5{\pm}1.9$ (it was $6.0$ at the single seed) and
-$\beta{=}{+}10$ gives $29.5{\pm}6.0$ (it was $38.0$), so the dose--response remains strictly
-monotone, $88.4 \to 29.5 \to 9.5$. The collapse ratio, however, moves materially: dividing
-each seed by its own $\beta{=}0$ cell gives paired ratios $\{10.8, 8.6, 7.7, 10.3\}$, i.e.\
-$9.3{\pm}1.4\times$, and the single-seed value of $14.7\times$ lies outside that range---it
-was the low tail of the $\beta{=}{+}50$ distribution, not a typical draw. We therefore quote
-${\sim}9\times$ throughout. On Cube, $\beta{=}{-}10$ minus $\beta{=}0$ is $+1.0{\pm}7.4$
-points over four paired seeds ($\{-8,+2,+10,0\}$) and $\beta{=}{+}10$ minus $\beta{=}0$ is
-$-3.0{\pm}3.8$ ($\{0,-8,0,-4\}$); the new Cube $\beta{=}0$ cells ($63.5{\pm}6.0$) agree with
-the pre-existing three-seed fixed-depth-30 mean of $63.3$. Cube's $\beta{=}{\pm}3$ and
-$\beta{=}{\pm}50$ cells remain single-seed, as do PushT's $\beta{=}{-}50$ and $\beta{=}{-}20$.
+\textbf{The uniform $n{=}20$ grid.} All $\beta$ cells in Fig.~\ref{fig:beta} were re-run to a
+uniform 20 seeds per cell (50 episodes each, identical CEM/MC-dropout protocol and software
+renderer) after an audit found the original grid mixed single-seed cells into headline
+numbers, mixed two rendering backends that differ by ${\sim}4.7$ points on identical cells,
+and in one case divided a five-seed numerator by a single-seed denominator. A replicate
+battery (re-running identical env/$\beta$/seed cells five to six times) puts the
+within-cell noise floor at $2.1$--$3.7$ points depending on environment; the observed rerun
+spread is $0.56\times$ the binomial expectation at 50 episodes, i.e.\ roughly two-thirds of
+episode outcomes are pinned by the seed, so resolving sub-noise-floor effects requires more
+episodes rather than more seeds. Headline estimates use exactly one base run per
+(environment, $\beta$, seed) cell; the replicate battery enters only this noise calibration.
+We call a contrast \emph{resolved} when its seed-paired $95\%$ CI excludes zero \emph{and}
+its magnitude exceeds the environment's replicate floor; one contrast in the grid (PushT
+$\beta{=}{-}3$: $+2.2$, CI $[+0.1,+4.3]$) passes the first criterion but not the second,
+and we do not interpret it. Earlier, smaller versions of these contrasts were unstable
+in instructive ways: the Reacher $\beta{=}{-}10$ contrast read $-2.5$ at $n{=}4$,
+$+0.8$ at $n{=}12$, and settles at $+2.4$ (CI $[-0.5,+5.3]$) at $n{=}20$---a trend aligned
+with the resolved gains at larger penalties but itself short of resolution; the first
+two seeds of the TwoRoom contrast both read $+4.0$ before seeds 3--4 reversed the sign.
+Point estimates from $n{\le}4$ cells in this pipeline should not be trusted.
+Fig.~\ref{fig:dosefull} reproduces the main-text dose--response panels together with the
+replicate-noise calibration and the per-seed collapse ratios.
 
-\textbf{TwoRoom seed supplement for the expert-coverage null.} The expert-data side of
-Sec.~\ref{sec:reversed} originally rested on a single seed on TwoRoom, so we ran the
-contrast paired: $\beta{=}{-}10$ and $\beta{=}0$ at seeds $\{1,2,3,4\}$, 50 episodes each,
-under the identical protocol (CEM, $n_{\text{steps}}{=}30$, MC-dropout $K{=}4$). The
-$\beta{=}0$ cells are protocol-identical to the fixed-depth-30 arm and reproduce it to
-$1.3$ points mean absolute deviation (92.0 vs.\ 92.0, 84.0 vs.\ 86.0, 94.0 vs.\ 92.0),
-which validates the pipeline independently of the contrast. Results:
-$\beta{=}{-}10$ gives $87.5{\pm}6.2$ and $\beta{=}0$ gives $90.5{\pm}4.4$; the paired
-differences are $+4, +4, -12, -8$, i.e.\ $-3.0{\pm}8.3$ points with a $2$--$2$ sign split
-(paired $t{=}{-}0.73$, $\mathrm{df}{=}3$). Pooling the pre-existing seed with the new ones
-gives $\beta{=}{-}10 = 87.6{\pm}5.4$ ($n{=}5$). We therefore report no detectable
-uncertainty-penalty effect under expert coverage, now at four paired seeds rather than one.
-The first two seeds both returned $+4.0$ and in isolation would have suggested a positive
-effect; seeds 3 and 4 reversed it. Cube's $\beta$ cells and the $+\beta$ arms on
-PushT/Reacher remain single-seed---their datasets were unavailable on the machine that
-still had GPU capacity---so the extreme-dose ratios quoted in Sec.~\ref{sec:beta} carry no
-seed dispersion.
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/dose_response_n20.pdf}
+\caption{\textbf{The uniform $n{=}20$ dose--response grid, with noise calibration.} \emph{(a,b)} As in Fig.~\ref{fig:beta}. \emph{(c)} Rerun spread at fixed seed and config (replicate battery) against the binomial expectation at 50 episodes: the observed spread is $0.56\times$ binomial, i.e.\ roughly two-thirds of episode outcomes are pinned by the seed. \emph{(d)} Collapse ratio at $\beta{=}{+}50$: annotated values are pooled ratios of means (PushT $84.6/8.9 \approx 9.5\times$, bootstrap $95\%$ CI $[7.8,12.2]$); dots are per-seed ratios, right-skewed on PushT (range $5$--$45\times$), so their mean exceeds the pooled value.}
+\label{fig:dosefull}
+\end{figure}
 
 \begin{figure}[h]
 \centering
