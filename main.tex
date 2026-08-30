@@ -35,7 +35,7 @@ Active inference offers an unusually clean candidate answer. In its account, per
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.72\linewidth]{figures/teaser_v4.pdf}
+\includegraphics[width=0.64\linewidth]{figures/teaser_v4.pdf}
 \caption{\textbf{EFE as a test-time compute controller.} A frozen latent world model imagines candidate futures; candidates are scored by a pragmatic goal term and a $\beta$-weighted epistemic (uncertainty) term (Eq.~\ref{eq:efe}); a halting controller watches the elite-EFE descent and decides between another refinement iteration (``think more'') and acting. This paper measures what each signal is actually good for.}
 \label{fig:teaser}
 \end{figure}
@@ -120,7 +120,7 @@ i.e., when a marginal iteration no longer buys free-energy descent. Every instan
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.70\linewidth]{figures/roles_v4.pdf}
+\includegraphics[width=0.62\linewidth]{figures/roles_v4.pdf}
 \caption{\textbf{Three test-time uses of the same uncertainty signal.} Seeking uncertainty (the textbook exploration reading) fails on a frozen model; avoiding it is robust planning and pays where the model's training data has gaps; feeding it to the halting controller governs how long to think.}
 \label{fig:roles}
 \end{figure}
@@ -167,7 +167,7 @@ The epistemic signal offers a partial exit. Over the same solves, while the prag
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.46\linewidth]{figures/blindspot_v4.pdf}
+\includegraphics[width=0.42\linewidth]{figures/blindspot_v4.pdf}
 \caption{\textbf{The blind spot's signature.} Past the useful depth (dashed), the optimized cost keeps improving while true success degrades---invisible to any cost-internal stopping rule---and the epistemic signal drifts upward, marking the slide into model exploitation.}
 \label{fig:blindspot}
 \end{figure}
@@ -181,8 +181,8 @@ The cost-internal rules behave as the class-property claim predicts. The transfe
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.8\linewidth]{figures/fig12_wall_collapse.png}
-\caption{\textbf{DINO-WM: PushT plateaus, Wall collapses (released checkpoints, 3 seeds; gray: per-seed, red: mean).} Wall's fixed-depth success peaks at $0.56{\pm}0.02$ (depth 15) and declines in every seed to $0.31{\pm}0.07$ at the 50-iteration cap---a ${\sim}44\%$ peak-to-cap drop. Cost-internal halting finds no stall during the collapse: the $\deltaefe$ rule runs to its 30-iteration cap on nearly every episode, landing at $0.39$--$0.41{\pm}0.05$---matching fixed depth 30 ($0.39{\pm}0.04$), not the peak; the epistemic-aware variant likewise rides to the cap yet lands at $0.52{\pm}0.08$, above the cost-only rule in 4 of 5 seeds---its ensemble-mean cost blunting, not eliminating, the exploitation. Full grids: App.~\ref{app:tables}.}
+\includegraphics[width=0.74\linewidth]{figures/fig12_wall_collapse.png}
+\caption{\textbf{DINO-WM: PushT plateaus, Wall collapses (released checkpoints, 3 seeds; gray: per-seed, red: mean).} Wall's fixed-depth success peaks at $0.56{\pm}0.02$ (depth 15) and declines in every seed to $0.31{\pm}0.07$ at the 50-iteration cap---a ${\sim}44\%$ peak-to-cap drop. Cost-internal halting finds no stall during the collapse: the $\deltaefe$ rule runs to its 30-iteration cap on nearly every episode, landing at $0.39$--$0.41{\pm}0.05$ (fixed depth 30: $0.39{\pm}0.04$---not the peak); the epistemic-aware variant also rides to the cap yet lands at $0.52{\pm}0.08$, above the cost-only rule in 4 of 5 seeds. Full grids: App.~\ref{app:tables}.}
 \label{fig:wall}
 \end{figure}
 
@@ -191,56 +191,51 @@ The cost-internal rules behave as the class-property claim predicts. The transfe
 \section{Results III: One Rule, Three Families}
 \label{sec:crossfamily}
 
-If free-energy-descent stalling is a \emph{principle} rather than an artifact of LeWM's cost landscape, the same rule---same statistic, same stall test, one threshold per family, no per-task tuning---should transfer to planners it has never seen. We test two additional families with released, third-party-trained checkpoints.
+If free-energy-descent stalling is a \emph{principle} rather than an artifact of LeWM's cost landscape, the same rule---same statistic, same stall test, one threshold per family---should transfer to planners it has never seen. We test two further families with released, third-party checkpoints.
 
-\textbf{TD-MPC2: nineteen tasks, one threshold.} TD-MPC2 \citep{hansen2024tdmpc2} refines action distributions by iterated MPPI against a learned latent value; we treat MPPI iterations as depth, apply Eq.~\ref{eq:halt} to the elite planning cost, and evaluate released single-task checkpoints on 19 DMControl tasks. The transferred rule at its tightest threshold matches the best \emph{tuned} fixed depth to within $98.7\%$ on average ($95\%$ worst-case) at roughly a third of the budget, with no per-task tuning (App.~\ref{app:tdmpc2}).
-
-
-\textbf{DINO-WM: a third family, pre-trained features.} DINO-WM \citep{zhou2024dinowm} plans by CEM over a dynamics model on frozen DINOv2 features. On PushT the fixed-depth curve behaves like LeWM's healthy environments and the transferred rule halts on the plateau at just over half the budget, matching each seed's full-budget success within noise (App.~\ref{app:dino}). The second environment is the subject of Sec.~\ref{sec:wall}.
+\textbf{TD-MPC2: nineteen tasks, one threshold.} TD-MPC2 \citep{hansen2024tdmpc2} refines action distributions by iterated MPPI against a learned latent value; we treat MPPI iterations as depth, apply Eq.~\ref{eq:halt} to the elite planning cost, and evaluate released single-task checkpoints on 19 DMControl tasks. The transferred rule at its tightest threshold matches the best \emph{tuned} fixed depth to within $98.7\%$ on average ($95\%$ worst-case) at roughly a third of the budget (App.~\ref{app:tdmpc2}).
 
 
-Taken together: one stall rule, three families, one threshold each, no per-task adjustment---within a few percent of each family's best tuned fixed depth wherever the depth curve is healthy (Sec.~\ref{sec:wall}).
+\textbf{DINO-WM: a third family, pre-trained features.} DINO-WM \citep{zhou2024dinowm} plans by CEM over a dynamics model on frozen DINOv2 features. On PushT the fixed-depth curve mirrors LeWM's healthy environments: the transferred rule halts on the plateau at just over half the budget, matching each seed's full-budget success within noise (App.~\ref{app:dino}; second environment: Sec.~\ref{sec:wall}).
+
+
+Taken together: one stall rule, three families, one threshold each---within a few percent of each family's best tuned fixed depth wherever the curve is healthy (Sec.~\ref{sec:wall}).
 
 \section{Test-Time Learning and a Coverage Decomposition}
 \label{sec:regret}
 
-Across the preceding results, two distinct axes of improvement emerge that
+Across the preceding results, two axes of improvement emerge that
 do not interact in a $2{\times}2$ factorial (Table~\ref{tab:regret}; interaction
 $+0.4$\,pts against $3.7$--$5.9$\,pts cell dispersion, App.~\ref{app:regret}).
 \emph{Stopping regret}---success lost to a suboptimal depth choice---is
-reduced to within seed noise by the $\deltaefe$ controller wherever the depth
-curve is healthy, robustly across the three families (Sec.~\ref{sec:crossfamily}).
+reduced to within seed noise by the controller across the three families
+(Sec.~\ref{sec:crossfamily}).
 \emph{Model regret}---success forfeited to coverage gaps in a frozen model---is
-irreducible by any allocation of depth and instead opens on to test-time
+irreducible by any allocation of depth and instead opens onto test-time
 learning: on a controlled TwoRoom coverage hole, a lightweight online adapter
 recovers $37.6$--$48.0\%$ of the hole-induced deficit at two checkpoints, every seed
-positive, while the same protocol is a no-op on the full-data and released
-models (Sec.~\ref{sec:online}; App.~\ref{app:online}). Where refinement begins
-exploiting world-model error, the blind spot is structural: a minimax
-construction (App.~\ref{app:regret}, Prop.~2) shows no halting rule reading
-only the optimized objective can reliably detect it, which is precisely what we
-observe in Secs.~\ref{sec:blindspot} and~\ref{sec:wall}.
+positive, and is a no-op on the full-data and released models
+(Sec.~\ref{sec:online}; App.~\ref{app:online}). Where refinement exploits
+world-model error, the blind spot is structural: no halting rule
+reading only the optimized objective can reliably detect it
+(App.~\ref{app:regret}, Prop.~2; Secs.~\ref{sec:blindspot},~\ref{sec:wall}).
 
 \section{Ablations and Robustness}
-Ensemble size $K \in \{1,2,4,8\}$ leaves success flat on PushT, so the mean-imagination smoothing in Eq.~\ref{eq:efe} is not load-bearing; single-rollout baselines confirm the same null on TwoRoom. Extending fixed depth $1.7\times$ past the plateau moves PushT within noise---the degradation regime is real only where the model is weakest (Cube). Full per-run tables and every null are in App.~\ref{app:tables} and the released logs.
+Ensemble size $K \in \{1,2,4,8\}$ leaves success flat on PushT, so the mean-imagination smoothing in Eq.~\ref{eq:efe} is not load-bearing; single-rollout baselines confirm the null on TwoRoom. Extending fixed depth $1.7\times$ past the plateau moves PushT within noise---degradation is real only where the model is weakest (Cube). Full per-run tables: App.~\ref{app:tables} and the released logs.
 
 \section{Discussion and Limitations}
 \label{sec:limits}
-Our claims are scoped to test-time planning on frozen models in near-fully-observed, short receding-horizon control, with the epistemic term an uncalibrated MC-dropout proxy. The regret decomposition (Sec.~\ref{sec:regret}) fails to detect an interaction between inference quality and model coverage, at a design resolving only interactions at the seed-dispersion scale; partially observed settings where belief updates matter remain where the epistemic term should recover its classical role \citep{sekar2020plan2explore}. The core dissection uses one world-model family at moderate scale; Sec.~\ref{sec:crossfamily} carries the controller to two further families. The blind spot, now stated structurally (App.~\ref{app:regret}), is a cross-family failure mode invisible to any cost-internal detector, ours included---the clearest opening for applying our halting principle to other iterative latent reasoners.
+Our claims are scoped to test-time planning on frozen models in near-fully-observed, short receding-horizon control, with an uncalibrated MC-dropout proxy for the epistemic term; one world-model family at moderate scale anchors the dissection (Sec.~\ref{sec:crossfamily} adds two), and the $2{\times}2$ of Sec.~\ref{sec:regret} resolves interactions only at the seed-dispersion scale. Partially observed settings, where belief updates matter, are where the epistemic term should recover its classical role \citep{sekar2020plan2explore}. The blind spot, stated structurally (App.~\ref{app:regret}), is invisible to any cost-internal detector, ours included---the clearest opening for extending the halting principle to other iterative latent reasoners.
 
 \section{Conclusion}
 Test-time planning with expected free energy separates into two regret axes
-in which we detect no interaction. \emph{Stopping regret}---misallocated
-compute---is reduced to within seed noise by the $\deltaefe$ controller
-wherever the depth curve is healthy, across three planner families; a
-plateau-shape bound says when to expect that and when not to.
-\emph{Model regret}---coverage gaps---is partly recoverable by test-time
-learning, but only where coverage is genuinely missing. Where the curve is not
-healthy the blind spot is structural: no rule reading only the cost it
-optimizes can detect that cost being exploited, which is why the epistemic
-signal, reversed, both buys robustness and exposes the slide. For deployed
-world-model planning, the controller view---not the exploration view---is the
-productive reading of active inference.
+with no detected interaction: \emph{stopping regret}, which the $\deltaefe$
+controller reduces to within seed noise across three planner families wherever
+the depth curve is healthy; and \emph{model regret}, partly recoverable by
+test-time learning but only where coverage is genuinely missing. Where the
+curve is not healthy, no rule reading only its own cost detects the
+exploitation. For deployed world-model planning, the controller view---not the
+exploration view---is the productive reading of active inference.
 
 \bibliographystyle{iclr2027_conference}
 \bibliography{references}
