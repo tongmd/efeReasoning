@@ -1,0 +1,132 @@
+{
+  "date": "2026-09-15",
+  "project": "knowing",
+  "base_commit": "17e430847bd694426799b1795cc7a3530b8f08da",
+  "model_requested": "gpt-image-2.5-sunburst",
+  "provider": "OpenLux",
+  "transport_cli": "/Users/stone/.codex/skills/.system/imagegen/scripts/image_gen.py",
+  "python": "/Users/stone/.codex/cache/imagegen-gpt2-venv/bin/python",
+  "credential_handling": "OPENAI_API_KEY receives the existing OPENLUX_API_KEY environment value only per command; no credentials recorded.",
+  "image_creation": "All new figures, labels, arrows, and all corrections are model-generated. Accepted assets are exact saved model bytes. No scripted drawing, overlays, crops, or manual arrow repair.",
+  "reference_preparation": "Unchanged original figure PDFs were rendered by pdftoppm; this is reference rendering only.",
+  "attempts": [
+    {
+      "name": "teaser_v1",
+      "model": "gpt-image-2.5-sunburst",
+      "endpoint": "https://api.openlux.ai/v1",
+      "operation": "images.edit via bundled image_gen.py",
+      "quality": "high",
+      "size": "auto",
+      "no_augment": true,
+      "prompt_file": "figures/sunburst_20260915/prompts/teaser_v1.txt",
+      "prompt_sha256": "90f5247d0ea0e63899c2ad878dafabe19c2e2647f98a1d52eaf333fb3c23348d",
+      "references": [
+        {
+          "path": "figures/sunburst_20260915/references/teaser_earlier_original.png",
+          "sha256": "1fc9105b11cd96154f7df30595ccd087d05875b9eb9d8d28f7624f6649773fa6"
+        }
+      ],
+      "raw_model_output": "figures/sunburst_20260915/teaser_v1.png",
+      "raw_output_sha256": "e327f852b63fe924dc4ebaca73927d95059528646d3cb9324e728a82f6c101b9",
+      "dimensions": [
+        2059,
+        764
+      ],
+      "accepted": true,
+      "post_generation_image_manipulation": false,
+      "log": "teaser_v1.log"
+    },
+    {
+      "name": "pipeline_v1",
+      "model": "gpt-image-2.5-sunburst",
+      "endpoint": "https://api.openlux.ai/v1",
+      "operation": "images.edit via bundled image_gen.py",
+      "quality": "high",
+      "size": "auto",
+      "no_augment": true,
+      "prompt_file": "figures/sunburst_20260915/prompts/pipeline_v1.txt",
+      "prompt_sha256": "fa1ec72bd3cf14e3fe8956cafea4633ae413886a80de10a276dd95e78b7c1227",
+      "references": [
+        {
+          "path": "figures/sunburst_20260915/references/pipeline_current.png",
+          "sha256": "7f86abe20f170bb0771a16c4b21164a79e9bf0bfd63f23907bc4f593405b71af"
+        },
+        {
+          "path": "figures/sunburst_20260915/references/teaser_earlier_original.png",
+          "sha256": "1fc9105b11cd96154f7df30595ccd087d05875b9eb9d8d28f7624f6649773fa6"
+        }
+      ],
+      "raw_model_output": "figures/sunburst_20260915/pipeline_v1.png",
+      "raw_output_sha256": "c48b3f9e3d06f8b0773332ea063ee1dd0471807274021de80e37826aebbedbdf",
+      "dimensions": [
+        2020,
+        778
+      ],
+      "accepted": false,
+      "post_generation_image_manipulation": false,
+      "log": "pipeline_v1.log"
+    },
+    {
+      "name": "pipeline_v2",
+      "model": "gpt-image-2.5-sunburst",
+      "endpoint": "https://api.openlux.ai/v1",
+      "operation": "images.edit via bundled image_gen.py",
+      "quality": "high",
+      "size": "auto",
+      "no_augment": true,
+      "prompt_file": "figures/sunburst_20260915/prompts/pipeline_v2.txt",
+      "prompt_sha256": "23a351ff16f8008f870851a91253958613cdbc87dbbc01591f7222b7ee7deda7",
+      "references": [
+        {
+          "path": "figures/sunburst_20260915/pipeline_v1.png",
+          "sha256": "c48b3f9e3d06f8b0773332ea063ee1dd0471807274021de80e37826aebbedbdf"
+        }
+      ],
+      "raw_model_output": "figures/sunburst_20260915/pipeline_v2.png",
+      "raw_output_sha256": "9cd62903a8d2a6dfac4c0b391ee68e142960f7854c808bef336604ae39c6c8b3",
+      "dimensions": [
+        2020,
+        778
+      ],
+      "accepted": false,
+      "post_generation_image_manipulation": false,
+      "log": "pipeline_v2.log"
+    },
+    {
+      "name": "pipeline_v3",
+      "model": "gpt-image-2.5-sunburst",
+      "endpoint": "https://api.openlux.ai/v1",
+      "operation": "images.edit via bundled image_gen.py",
+      "quality": "high",
+      "size": "auto",
+      "no_augment": true,
+      "prompt_file": "figures/sunburst_20260915/prompts/pipeline_v3.txt",
+      "prompt_sha256": "50020a1b3c2dca9d767ec1c8d2ed102178dc4256ab817170cfa1d37ac82fc94f",
+      "references": [
+        {
+          "path": "figures/sunburst_20260915/pipeline_v2.png",
+          "sha256": "9cd62903a8d2a6dfac4c0b391ee68e142960f7854c808bef336604ae39c6c8b3"
+        }
+      ],
+      "raw_model_output": "figures/sunburst_20260915/pipeline_v3.png",
+      "raw_output_sha256": "7ba9488a561b227138381a552fbf59c94d8e1dafedfe62b51486cbb33f2d8af3",
+      "dimensions": [
+        2048,
+        768
+      ],
+      "accepted": true,
+      "post_generation_image_manipulation": false,
+      "log": "pipeline_v3.log"
+    }
+  ],
+  "integration": {
+    "main.tex": {
+      "only_includegraphics_changed": true,
+      "before_sha256": "69d0aaf768fff87a53c5740013e04ab15d19285a95eb16b7af3bb16c82a77912",
+      "after_sha256": "dc0b99b4de9e4118414c2aeff946596cf621bb91efd288a7a08b79cc92fdc113"
+    }
+  },
+  "empirical_assets_unchanged": true,
+  "comparison": "../../sunburst_comparison.tex and ../../sunburst_comparison.pdf",
+  "preflight_note": "An attempted custom size 2048x768 was rejected locally by bundled CLI before any API call; actual successful calls used size auto."
+}

@@ -1,0 +1,89 @@
+{
+  "project": "knowing",
+  "roots": {
+    "clean": {
+      "pages": 26,
+      "references_start_pages": [
+        10
+      ],
+      "conclusion_start_pages": [
+        9
+      ],
+      "main_body_end_page": 9,
+      "overfull_boxes": 0,
+      "undefined_citations_or_references": 0,
+      "multiply_defined": 0,
+      "unembedded_fonts": [],
+      "sha256": "d7d7a0bba69eb7048d8f8923fdc991ab3a2bb1fd813bec0e5fa0865b2c3188b9",
+      "build_success": true
+    },
+    "main": {
+      "pages": 26,
+      "references_start_pages": [
+        10
+      ],
+      "conclusion_start_pages": [
+        9
+      ],
+      "main_body_end_page": 9,
+      "overfull_boxes": 0,
+      "undefined_citations_or_references": 0,
+      "multiply_defined": 0,
+      "unembedded_fonts": [],
+      "sha256": "fd4218a2da93eeb958febba3ef2bb45fd131d3586612cd58537a736690c9ef8d",
+      "build_success": true
+    },
+    "review": {
+      "pages": 29,
+      "references_start_pages": [
+        10
+      ],
+      "conclusion_start_pages": [
+        9
+      ],
+      "main_body_end_page": 9,
+      "overfull_boxes": 0,
+      "undefined_citations_or_references": 0,
+      "multiply_defined": 0,
+      "unembedded_fonts": [
+        "Helvetica                            Type 1            WinAnsi          no  no  no     597  0"
+      ],
+      "sha256": "f3c8efeb6fc0618f0fbc6f7ae5108524fb602842d9c8c24b3ef999954c7955df",
+      "build_success": true
+    },
+    "sunburst_comparison": {
+      "pages": 2,
+      "references_start_pages": [],
+      "conclusion_start_pages": [],
+      "main_body_end_page": null,
+      "overfull_boxes": 0,
+      "undefined_citations_or_references": 0,
+      "multiply_defined": 0,
+      "unembedded_fonts": [],
+      "sha256": "93d1deaaf194487f99b9a9661839e9e6a7d2bae908128a9e5a510eb6fb59aeec",
+      "build_success": true
+    },
+    "source_redline": {
+      "pages": 32,
+      "references_start_pages": [
+        16
+      ],
+      "conclusion_start_pages": [
+        13
+      ],
+      "main_body_end_page": null,
+      "overfull_boxes": 0,
+      "undefined_citations_or_references": 0,
+      "multiply_defined": 0,
+      "unembedded_fonts": [],
+      "sha256": "ecfb0024228ad38040faecdd537551bcd253db7dddad090b371bd7b9332d36cb",
+      "build_success": true
+    }
+  },
+  "main_limit": 9,
+  "within_main_limit": true,
+  "baseline_main_body_end_page": 9,
+  "preserved_font_margin_and_spacing_settings": true,
+  "visual_qa": "Accepted main figure pages, conclusion page9, and every comparison page visually inspected.",
+  "historical_review_note": "The existing review still includes historical figure_comparison.pdf; its inherited unembedded Helvetica font is unchanged. New sunburst_comparison.pdf is separate and has all fonts embedded. source_redline.tex was compiled unchanged as a historical artifact."
+}

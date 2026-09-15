@@ -1,0 +1,328 @@
+{
+  "project": "knowing",
+  "base_commit": "17e430847bd694426799b1795cc7a3530b8f08da",
+  "scope": "All current MAIN conceptual/method figures. Empirical plots and benchmark evidence remain byte-identical. Historical appendix-only diagrams remain in place.",
+  "active_figure_inventory": [
+    {
+      "original": "output/imagegen/teaser_v4_gptimg2_final.png",
+      "source": "main.tex",
+      "line": 45,
+      "scope": "main",
+      "original_sha256": "91fa5459fe12d1bef96c6f4dfc2d25d34e14dd82155d7ee9bd099c709bd58d52",
+      "original_unchanged": true,
+      "type": "conceptual / method",
+      "decision": "redrawn completely by requested model",
+      "accepted": "figures/sunburst_20260915/teaser_v1.png",
+      "accepted_sha256": "e327f852b63fe924dc4ebaca73927d95059528646d3cb9324e728a82f6c101b9"
+    },
+    {
+      "original": "figures/main_pipeline.pdf",
+      "source": "main.tex",
+      "line": 100,
+      "scope": "main",
+      "original_sha256": "eab25b1b21ec13b1f3c833512ee063166468df91ff78b297856f63864dde34cc",
+      "original_unchanged": true,
+      "type": "conceptual / method",
+      "decision": "redrawn completely by requested model",
+      "accepted": "figures/sunburst_20260915/pipeline_v3.png",
+      "accepted_sha256": "7ba9488a561b227138381a552fbf59c94d8e1dafedfe62b51486cbb33f2d8af3"
+    },
+    {
+      "original": "figures/fig1_depth_curves.png",
+      "source": "sections/page_fit_appendix.tex",
+      "line": 8,
+      "scope": "appendix",
+      "original_sha256": "b7a37c4ab7c60f031235a9cf9744b538342925c322143e0a297abdcd624a9af9",
+      "original_unchanged": true,
+      "type": "empirical or benchmark evidence",
+      "decision": "preserved byte-identically; never sent for synthesis"
+    },
+    {
+      "original": "figures/fig7_efe_descent.png",
+      "source": "sections/page_fit_appendix.tex",
+      "line": 16,
+      "scope": "appendix",
+      "original_sha256": "083d02dd6a21fd8abb37435a48883a429bac9ee4a621aa8e98a4c08844169b5b",
+      "original_unchanged": true,
+      "type": "empirical or benchmark evidence",
+      "decision": "preserved byte-identically; never sent for synthesis"
+    },
+    {
+      "original": "figures/fig5_difficulty_corr.png",
+      "source": "sections/page_fit_appendix.tex",
+      "line": 19,
+      "scope": "appendix",
+      "original_sha256": "fc0e9d10eeec71070cb306aa0512365374131e596efdde3bbfd0cb5911e8a346",
+      "original_unchanged": true,
+      "type": "empirical or benchmark evidence",
+      "decision": "preserved byte-identically; never sent for synthesis"
+    },
+    {
+      "original": "figures/dose_response_main.pdf",
+      "source": "sections/page_fit_appendix.tex",
+      "line": 27,
+      "scope": "appendix",
+      "original_sha256": "f79e67af98a8b2529c8a49bc70ef976b1314fa82e14ab2e834410af10187bc94",
+      "original_unchanged": true,
+      "type": "empirical or benchmark evidence",
+      "decision": "preserved byte-identically; never sent for synthesis"
+    },
+    {
+      "original": "figures/fig12_wall_collapse.png",
+      "source": "sections/page_fit_appendix.tex",
+      "line": 34,
+      "scope": "appendix",
+      "original_sha256": "321227405157e391f193b890ce4d921aa509a27408dd2062db0c0f85c90435ad",
+      "original_unchanged": true,
+      "type": "empirical or benchmark evidence",
+      "decision": "preserved byte-identically; never sent for synthesis"
+    },
+    {
+      "original": "figures/fig13_ladder.png",
+      "source": "sections/page_fit_appendix.tex",
+      "line": 52,
+      "scope": "appendix",
+      "original_sha256": "2959d495e09e5aeb31979c3f7aa1b2d5b61b3bcab062ddcd186f98727bc166f7",
+      "original_unchanged": true,
+      "type": "empirical or benchmark evidence",
+      "decision": "preserved byte-identically; never sent for synthesis"
+    },
+    {
+      "original": "output/imagegen/roles_v4_gptimg2.png",
+      "source": "sections/page_fit_appendix.tex",
+      "line": 64,
+      "scope": "appendix",
+      "original_sha256": "fb130f119b1457f0354e24fb2bd93c5c899d4e6937423fbad9c6306b44779c17",
+      "original_unchanged": true,
+      "type": "historical appendix conceptual diagram",
+      "decision": "preserved; outside current main-figure redraw scope"
+    },
+    {
+      "original": "output/imagegen/blindspot_v4_gptimg2.png",
+      "source": "sections/page_fit_appendix.tex",
+      "line": 71,
+      "scope": "appendix",
+      "original_sha256": "f076295c8d23ec21e6219bd35bf63b49ab0a25ad2f71e05f569a563f2f736e8f",
+      "original_unchanged": true,
+      "type": "historical appendix conceptual diagram",
+      "decision": "preserved; outside current main-figure redraw scope"
+    },
+    {
+      "original": "figures/fig10_halting_pareto.png",
+      "source": "main.tex",
+      "line": 813,
+      "scope": "appendix",
+      "original_sha256": "58c618768f2669065a64b8c0fb2afa926ededfdb263c024e7a0ecb21ad707b4b",
+      "original_unchanged": true,
+      "type": "empirical or benchmark evidence",
+      "decision": "preserved byte-identically; never sent for synthesis"
+    },
+    {
+      "original": "figures/dose_response_n100.pdf",
+      "source": "main.tex",
+      "line": 862,
+      "scope": "appendix",
+      "original_sha256": "12f8d80bb4fd23e47bc79c847baa5594ecaf03c3632b906b3539f2ac8f34fd9c",
+      "original_unchanged": true,
+      "type": "empirical or benchmark evidence",
+      "decision": "preserved byte-identically; never sent for synthesis"
+    },
+    {
+      "original": "figures/fig11_nbeta.png",
+      "source": "main.tex",
+      "line": 869,
+      "scope": "appendix",
+      "original_sha256": "1b7649e928b46470bee061b1ce874b9df80636f5fec33deba72f4af0d4e8aee3",
+      "original_unchanged": true,
+      "type": "empirical or benchmark evidence",
+      "decision": "preserved byte-identically; never sent for synthesis"
+    }
+  ],
+  "all_preexisting_figure_asset_hashes": {
+    "figures/ai_generated/arch_final.png": {
+      "sha256": "7b3ead2397d6755e4890e3f34cf2093e4685c8684992b4fc7c3f0cefecc944cc",
+      "unchanged": true
+    },
+    "figures/blindspot_v3.png": {
+      "sha256": "8d30d99251073f18078339caab1e16dd43a31bb3dca3decfbaad6f57980289dd",
+      "unchanged": true
+    },
+    "figures/blindspot_v4.pdf": {
+      "sha256": "c1105472ddae952b6539981e207f3be480d0a73cc80c5178766b59eb9cb0dfd2",
+      "unchanged": true
+    },
+    "figures/dose_response_main.pdf": {
+      "sha256": "f79e67af98a8b2529c8a49bc70ef976b1314fa82e14ab2e834410af10187bc94",
+      "unchanged": true
+    },
+    "figures/dose_response_main.png": {
+      "sha256": "666d2b832470f15df8445441f2a1946de78b3d83145d3b1566ce90da04e23740",
+      "unchanged": true
+    },
+    "figures/dose_response_main_unclipped.pdf": {
+      "sha256": "ff234f90934614e246e35c4eee83ddf4a571ebc8a3ff4dee387c34f2ea2c056f",
+      "unchanged": true
+    },
+    "figures/dose_response_n100.pdf": {
+      "sha256": "12f8d80bb4fd23e47bc79c847baa5594ecaf03c3632b906b3539f2ac8f34fd9c",
+      "unchanged": true
+    },
+    "figures/dose_response_n100.png": {
+      "sha256": "ac3d87cca3c12d88cef5c9070f095d9fb5382a6fb40a670e3d51d70bd2109c8e",
+      "unchanged": true
+    },
+    "figures/dose_response_n20.pdf": {
+      "sha256": "cf069a65d97b5a2339b87434abf052ee7762854ea6f10e424e4e0bbf228422a2",
+      "unchanged": true
+    },
+    "figures/dose_response_n20.png": {
+      "sha256": "f8ec166d64b603acf3f5cabaed333baa1c3ccbb409be700d97e9a1275deb80fa",
+      "unchanged": true
+    },
+    "figures/families_v3.png": {
+      "sha256": "e2ecad53276c9dc26a11f91c19fdcb87164dafdf69fa4033b0633765b7f8dd06",
+      "unchanged": true
+    },
+    "figures/families_v4.pdf": {
+      "sha256": "4e4eee7b615d5594def35c350db701307e283ec99d53fa41444d99a7144b0029",
+      "unchanged": true
+    },
+    "figures/fig0_blindspot.png": {
+      "sha256": "332b9f02f2cf0c3b80424736bb5167d1825b54c290c2af93b62877a90b8f7ae6",
+      "unchanged": true
+    },
+    "figures/fig0_roles.png": {
+      "sha256": "29f977c734a6d579d1a54609728dbce1fc5325d656e4297434a75938dc48d7d5",
+      "unchanged": true
+    },
+    "figures/fig0_teaser.png": {
+      "sha256": "cc0f9b1208b14194abdb75bdc2fb23eb88eab0d7af5d0439240c8cc466fc8ef0",
+      "unchanged": true
+    },
+    "figures/fig10_halting_pareto.png": {
+      "sha256": "58c618768f2669065a64b8c0fb2afa926ededfdb263c024e7a0ecb21ad707b4b",
+      "unchanged": true
+    },
+    "figures/fig11_nbeta.png": {
+      "sha256": "1b7649e928b46470bee061b1ce874b9df80636f5fec33deba72f4af0d4e8aee3",
+      "unchanged": true
+    },
+    "figures/fig12_wall_collapse.pdf": {
+      "sha256": "a231a6424fc6e571d917e8c5222f94396da47c5e6114af3e967d0639eb617efc",
+      "unchanged": true
+    },
+    "figures/fig12_wall_collapse.png": {
+      "sha256": "321227405157e391f193b890ce4d921aa509a27408dd2062db0c0f85c90435ad",
+      "unchanged": true
+    },
+    "figures/fig13_ladder.png": {
+      "sha256": "2959d495e09e5aeb31979c3f7aa1b2d5b61b3bcab062ddcd186f98727bc166f7",
+      "unchanged": true
+    },
+    "figures/fig1_depth_curves.png": {
+      "sha256": "b7a37c4ab7c60f031235a9cf9744b538342925c322143e0a297abdcd624a9af9",
+      "unchanged": true
+    },
+    "figures/fig2_overthinking_pusht.png": {
+      "sha256": "419192afe31ee4f2ccf9f86581483be2743f47e3f370c8ea8701f06f339b35ef",
+      "unchanged": true
+    },
+    "figures/fig3_beta_dose_response.png": {
+      "sha256": "3e99be65d3d2a6133aa90c5f0c85ec5a72ce1508066edc4a5410535cc51b0e26",
+      "unchanged": true
+    },
+    "figures/fig4_iters_hist.png": {
+      "sha256": "368198acbc3ec45de928447a558d47edb40fb5adf9bceea50dff5d1bbdd2492f",
+      "unchanged": true
+    },
+    "figures/fig5_difficulty_corr.png": {
+      "sha256": "fc0e9d10eeec71070cb306aa0512365374131e596efdde3bbfd0cb5911e8a346",
+      "unchanged": true
+    },
+    "figures/fig5_difficulty_corr_all.png": {
+      "sha256": "8c8277c1357e3475c334989921e095ef2ab6b170c73a64432a7454d30273318f",
+      "unchanged": true
+    },
+    "figures/fig6_pareto.png": {
+      "sha256": "dc686b3b2b1d0f958e576ac3a927fa139acd959f1c161fea5cf278d2bbfb603a",
+      "unchanged": true
+    },
+    "figures/fig7_efe_descent.png": {
+      "sha256": "083d02dd6a21fd8abb37435a48883a429bac9ee4a621aa8e98a4c08844169b5b",
+      "unchanged": true
+    },
+    "figures/fig8_seed_variance.png": {
+      "sha256": "2a47c8aee48fd85603112bab8c7116e19aa553dde2132a9dbcd455130d88da00",
+      "unchanged": true
+    },
+    "figures/fig9_K_ablation.png": {
+      "sha256": "b8dfd2519e46ec34f32806ccca36ff4b726bd7c16eee69b9aeb9dffddb801fc6",
+      "unchanged": true
+    },
+    "figures/fig_arch.png": {
+      "sha256": "c8d46b1e5687078670ff575f160387c5d6ca618247676f68643bca208b283bdb",
+      "unchanged": true
+    },
+    "figures/fig_vismap.png": {
+      "sha256": "b7c55b3c1eeff9924b6115a1d3df4f2233f85fc5a2a0f5487244a217836a193f",
+      "unchanged": true
+    },
+    "figures/main_pipeline.pdf": {
+      "sha256": "eab25b1b21ec13b1f3c833512ee063166468df91ff78b297856f63864dde34cc",
+      "unchanged": true
+    },
+    "figures/main_pipeline.svg": {
+      "sha256": "8280d58b66432b112ecaa6c87108ba1e7f903c8e425e6cf4bd9ce159e12c35c9",
+      "unchanged": true
+    },
+    "figures/roles_v3.png": {
+      "sha256": "f82beb2f551777c22bc375e0a265faa1dee5c6647ad610f54387b5fa8e332cdd",
+      "unchanged": true
+    },
+    "figures/roles_v4.pdf": {
+      "sha256": "158aa4d1ad2b2c7685b8fae14df6b8ba2adecfd9d80a291140539f6632c961cf",
+      "unchanged": true
+    },
+    "figures/teaser_v3.png": {
+      "sha256": "052d7049ff8a4d4078460f5a5e37eba8ca7c4675e8b550de8594bb821c2ac8a0",
+      "unchanged": true
+    },
+    "figures/teaser_v4.pdf": {
+      "sha256": "3bce12a437c8d2884dadcc2ad7973bcd1cedbacaa23783baebd43ba65be7b7b1",
+      "unchanged": true
+    },
+    "output/imagegen/blindspot_v4_gptimg2.png": {
+      "sha256": "f076295c8d23ec21e6219bd35bf63b49ab0a25ad2f71e05f569a563f2f736e8f",
+      "unchanged": true
+    },
+    "output/imagegen/blindspot_v4_original.png": {
+      "sha256": "d1b49501b6160a9fb7d1ee37fb1da4a3381e07ca6d9f385dc7495d4d21824a20",
+      "unchanged": true
+    },
+    "output/imagegen/roles_v4_gptimg2.png": {
+      "sha256": "fb130f119b1457f0354e24fb2bd93c5c899d4e6937423fbad9c6306b44779c17",
+      "unchanged": true
+    },
+    "output/imagegen/roles_v4_original.png": {
+      "sha256": "bbd08bdba44059794ef0f4245bca69a41278d377847fa3864747d9ca38eb0be3",
+      "unchanged": true
+    },
+    "output/imagegen/teaser_v4_gptimg2.png": {
+      "sha256": "e5d0b0d0ddf41d21253b558e202dc3cfe6478d1c6265378fbcb921bf99ce6196",
+      "unchanged": true
+    },
+    "output/imagegen/teaser_v4_gptimg2_final.png": {
+      "sha256": "91fa5459fe12d1bef96c6f4dfc2d25d34e14dd82155d7ee9bd099c709bd58d52",
+      "unchanged": true
+    },
+    "output/imagegen/teaser_v4_original.png": {
+      "sha256": "7938555609f4ad77de60431d0951eae633ca38a58fa99c90f7154e0cdd0012ef",
+      "unchanged": true
+    },
+    "output/writing_polish_20260910/final_contact.png": {
+      "sha256": "f9faf5dcd17cba8bf4b2d2ca80fe3bc7364b60edc85abae1e886fe1e4c6fe6c8",
+      "unchanged": true
+    }
+  },
+  "all_preexisting_figure_assets_unchanged": true
+}

@@ -1,0 +1,62 @@
+{
+  "model": "gpt-image-2.5-sunburst",
+  "manuscript_width_pt": 396,
+  "review_basis": "Raw model output plus full PDF page renders; comparison sheets inspected original above model redraw.",
+  "typography": "Final pipeline prompt requires >=40 px nominal lettering at 2048 px width, equivalent to about7.7pt at396pt manuscript width; raster lettering was also visually checked against manuscript text. No output resizing or font overlays applied.",
+  "reviews": [
+    {
+      "asset": "teaser_v1.png",
+      "score": 9,
+      "decision": "ACCEPT",
+      "checks": [
+        "Correct C_beta = P - beta U minus sign.",
+        "Candidate futures to ranking to stopping is left-to-right; upper feedback points back to future imagination.",
+        "Stall/cap acts; otherwise refines.",
+        "Curve is conceptual, contains no synthesized measurements.",
+        "White open scholarly layout and restrained blue/rust; labels legible in full manuscript page2."
+      ]
+    },
+    {
+      "asset": "pipeline_v1.png",
+      "score": 7,
+      "decision": "REJECT",
+      "issues": [
+        "Adaptation connector used redundant arrowheads and contradictory does-not-update wording.",
+        "Secondary labels too dense and small at manuscript width."
+      ]
+    },
+    {
+      "asset": "pipeline_v2.png",
+      "score": 8,
+      "decision": "REJECT",
+      "issues": [
+        "Scientific caveat improved, but routing still had redundant arrowheads and too-small labels."
+      ]
+    },
+    {
+      "asset": "pipeline_v3.png",
+      "score": 9,
+      "decision": "ACCEPT",
+      "checks": [
+        "Observe/encode to CEM sample and imagined futures to stall-or-cap decision.",
+        "Yes arrow ends at act/observe; No refit-elites arrow returns to sample plans.",
+        "Next-observation feedback originates at act/observe and ends at observation.",
+        "Cost minus sign correct.",
+        "Separate coverage experiment distinguishes online/sham from frozen no-update comparator.",
+        "Dataset-sampled pairing reflects latest source; no held-out claim.",
+        "Labels reduced and enlarged; all visible in full manuscript page3 without clipping."
+      ]
+    }
+  ],
+  "caption_preservation": true,
+  "conclusion_page_visual_review": 9,
+  "main_page_limit": 9,
+  "qa_files": [
+    "figures/sunburst_20260915/qa/clean_pipeline.png",
+    "figures/sunburst_20260915/qa/clean_conclusion.png",
+    "figures/sunburst_20260915/qa/clean_teaser.png",
+    "figures/sunburst_20260915/qa/comparison-2.png",
+    "figures/sunburst_20260915/qa/comparison-1.png"
+  ],
+  "all_fixes_model_only": true
+}
