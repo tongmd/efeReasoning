@@ -1,0 +1,10 @@
+{
+  "tool": "collaboration.spawn_agent",
+  "task_name": "experiment_integrity",
+  "fork_turns": "none",
+  "model": "gpt-5.5",
+  "reasoning_effort": "xhigh",
+  "scope": "Fresh independent experiment integrity + paper-to-evidence review; raw beta audit, selected nonbeta source/artifact checks; no Claude calls.",
+  "status": "completed",
+  "final_verdict": "WARN"
+}

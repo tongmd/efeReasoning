@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Success (\%, mean $\pm$ sample s.d., denominator $R-1$) and mean refinement depth; 50 episodes per seed. Seed counts (fixed, primary, best-elite) are TwoRoom $(3,5,3)$, PushT $(5,5,3)$, and Cube/Reacher $(3,3,3)$. The fixed depth is selected from the evaluated grid. Unequal seed sets make these marginal means descriptive; exact sets are in Appendix Table~\ref{tab:stopping}.}
+\label{tab:controller_main}
+\small
+\begin{tabular}{lccc}
+\toprule
+Environment & Best fixed & Primary & Best-elite \\
+ & success @ depth & success @ depth & success @ depth \\
+\midrule
+TwoRoom & $90.0\pm3.5$ @ $30$ & $88.0\pm5.1$ @ $22.0$ & $89.3\pm5.8$ @ $9.3$ \\
+PushT & $88.4\pm5.5$ @ $30$ & $87.2\pm6.4$ @ $28.3$ & $87.3\pm3.1$ @ $15.3$ \\
+Cube & $67.3\pm9.0$ @ $10$ & $63.3\pm6.1$ @ $28.1$ & $63.3\pm4.6$ @ $15.8$ \\
+Reacher & $72.0\pm7.2$ @ $30$ & $74.7\pm3.1$ @ $22.3$ & $74.0\pm2.0$ @ $9.3$ \\
+\bottomrule
+\end{tabular}
+\end{table}

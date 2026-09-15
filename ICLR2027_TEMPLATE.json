@@ -1,0 +1,536 @@
+{
+  "date": "2026-09-10",
+  "paper": "Knowing When to Stop Thinking",
+  "scope": "Template-only source formatting and provenance refresh. Scientific content, bibliography records, citations, numeric data, figure assets, captions, and figure placement are unchanged. Earlier citation-audit verdicts and unresolved evidence limitations remain; no new external citation or experiment audit is claimed.",
+  "official_source": {
+    "author_guidelines": "https://iclr.cc/Conferences/2027/AuthorGuidelines",
+    "template_zip": "https://media.iclr.cc/Conferences/ICLR2027/iclr-2027-style-files.zip",
+    "zip_sha256": "0d940dfa9398ae99a18f24a85a8a683f367204b6af6d17d2899e60a67102529e",
+    "repository": "https://github.com/ICLR/Master-Template",
+    "commit": "46ed6f4c6cef5b175dde23639e77d44c3463b230",
+    "commit_date": "2026-09-01T14:19:09Z",
+    "official_zip_matches_pinned_github": true
+  },
+  "installed_files": {
+    "iclr2027_conference.sty": {
+      "sha256": "797deef41724e93761426ac0cbcca46279a91cc650dd1f0ce76a4f08d2098ea6",
+      "bytes": 9025,
+      "matches_official": true,
+      "before_sha256": "dd7afdee0aab7ddb58e370d7ca75b1073707c9f20a4c0377f1079c99f2df944f"
+    },
+    "iclr2027_conference.bst": {
+      "sha256": "2d67552db7ed38ccfccb5957b52f95656e25c249724761d3cf5f7922ad1844c5",
+      "bytes": 26973,
+      "matches_official": true,
+      "before_sha256": "2d67552db7ed38ccfccb5957b52f95656e25c249724761d3cf5f7922ad1844c5"
+    },
+    "fancyhdr.sty": {
+      "sha256": "b56ec4434b9f4607529a4b23dc68ad8d4b94f1f631c8cddaf7da78140d53a5ea",
+      "bytes": 20521,
+      "matches_official": true,
+      "before_sha256": "b56ec4434b9f4607529a4b23dc68ad8d4b94f1f631c8cddaf7da78140d53a5ea"
+    },
+    "natbib.sty": {
+      "sha256": "88bc70c0e48461934cab5b2accef06b74a8b3ac45ad03ccd3f2a6b7e0d6d530d",
+      "bytes": 45154,
+      "matches_official": true,
+      "before_sha256": null
+    }
+  },
+  "optional_files": "Existing math_commands.tex is preserved. The sample manuscript and example bibliography are not dependencies and were not copied.",
+  "source_migration": {
+    "main.tex": {
+      "before_sha256": "865dca0ce289b528843fde00896c8f07a209a14a8408888ff032b3e401b991ad",
+      "after_sha256": "291810be75568a6fd75ca433db45673dd65c4e399645731f8e08d4cb1b3a2063"
+    },
+    "source_redline.tex": {
+      "before_sha256": "8b8cc170a1c734807cbe2870b299951ab4b02998899327e76689e9715c125947",
+      "after_sha256": "67a0d459968b1fd6a451a9538c23d9b37c081665fa0346fe152a91694edcd1da"
+    },
+    "iclr_main.tex": {
+      "before_sha256": "c1b2759a712b26a8d26bc1b4ef5c5194f80d13185c33f5d0eceed7544e34400e",
+      "after_sha256": "3802a40857170338773ab8d0a2df0b3aa2d6373d4b7ff3722200d7bd82c3c9df"
+    },
+    "build_overleaf.sh": {
+      "before_sha256": "44008395e0a47fd378424940cb4762f1c06b7967b75cc67579a625a7e194e250",
+      "after_sha256": "b4c9d20ae5b1d80d07dc4b5f0190ce4b3b53ef3e6da30cdff668de9409fcec09"
+    },
+    "build_review.sh": {
+      "before_sha256": "44008395e0a47fd378424940cb4762f1c06b7967b75cc67579a625a7e194e250",
+      "after_sha256": "b4c9d20ae5b1d80d07dc4b5f0190ce4b3b53ef3e6da30cdff668de9409fcec09"
+    }
+  },
+  "historical_versions": "review_baseline and older 2026 style files are retained as historical material; active submission variants use official 2027 files.",
+  "remote_preflight": {
+    "fetch_succeeded": true,
+    "credential_username": "git",
+    "terminal_prompt": false,
+    "baseline_commit": "e50402274978d38ea3be0624a77261dee1be9ba9",
+    "origin_main": "e50402274978d38ea3be0624a77261dee1be9ba9",
+    "ahead": 0,
+    "behind": 0
+  },
+  "preservation": {
+    "scientific_asset_count": 76,
+    "scientific_asset_manifest_sha256": "d7b59d4e764e79bfbaa92173e7db9b77559562bb782e06ede54e12cddb94082d",
+    "changed_scientific_assets": {},
+    "changed_tex_equal_after_removing_comments_and_normalizing_style_name": true,
+    "active_source_hashes": {
+      "main.tex": "291810be75568a6fd75ca433db45673dd65c4e399645731f8e08d4cb1b3a2063",
+      "math_commands.tex": "90473c4d0542070db244cea73ef962d6cddc5b2a746757e6a40ddf5fdfb90ba9",
+      "sections/trackf_draft.tex": "8174cd9c71391523fbd805bae198289ae9b649ace2223456c49824c8cf11664e",
+      "sections/page_fit_appendix.tex": "031dc168733eb53acc6e36b87d3794810c234036ab072f5a62119744635d5d96",
+      "references.bib": "ac9c4cc04b55025533b23dfac0a1cc0582081aa21218d1d6b485de24cbae6876"
+    },
+    "template_and_entry_source_hashes": {
+      "clean.tex": "e67fc68571105adbe719147fdf147554310e975c93f2da3e83c222af0c3e8f38",
+      "iclr_main.tex": "3802a40857170338773ab8d0a2df0b3aa2d6373d4b7ff3722200d7bd82c3c9df",
+      "main.tex": "291810be75568a6fd75ca433db45673dd65c4e399645731f8e08d4cb1b3a2063",
+      "math_commands.tex": "90473c4d0542070db244cea73ef962d6cddc5b2a746757e6a40ddf5fdfb90ba9",
+      "references.bib": "ac9c4cc04b55025533b23dfac0a1cc0582081aa21218d1d6b485de24cbae6876",
+      "review.tex": "646e9e0197407a0c65b5888aff1fd2b5f729f7717729914ef2dab9f2bbfe2ff6",
+      "sections/page_fit_appendix.tex": "031dc168733eb53acc6e36b87d3794810c234036ab072f5a62119744635d5d96",
+      "sections/trackf_draft.tex": "8174cd9c71391523fbd805bae198289ae9b649ace2223456c49824c8cf11664e",
+      "source_redline.tex": "67a0d459968b1fd6a451a9538c23d9b37c081665fa0346fe152a91694edcd1da"
+    },
+    "main_figure_count": 2,
+    "figure_relocations": 0,
+    "content_moves": 0
+  },
+  "build": {
+    "fresh_command": "latexmk -C clean.tex main.tex review.tex source_redline.tex; bash build_overleaf.sh",
+    "compiler": "latexmk 4.77 / pdfTeX (TeX Live 2022)",
+    "artifacts": {
+      "clean": {
+        "pages": 22,
+        "conclusion_start_page": 8,
+        "references_start_page": 8,
+        "appendix_start_page": 10,
+        "red_text_spans": 0,
+        "out_of_page_blocks": [],
+        "sha256": "c5f907de4e025c6f5e956de33e4da801c4f5236abb08d6ffc06cc108417c0f11",
+        "overfull_hbox_count": 0,
+        "overfull_vbox_count": 0,
+        "undefined_citations_or_references": false,
+        "multiply_defined": false,
+        "unembedded_font_rows": [],
+        "figure_labels": {
+          "fig:teaser": {
+            "number": "1",
+            "page": 2
+          },
+          "fig:depth": {
+            "number": "2",
+            "page": 4
+          },
+          "fig:descent": {
+            "number": "3",
+            "page": 10
+          },
+          "fig:beta": {
+            "number": "4",
+            "page": 10
+          },
+          "fig:wall": {
+            "number": "5",
+            "page": 11
+          },
+          "fig:ladder": {
+            "number": "6",
+            "page": 11
+          },
+          "fig:roles": {
+            "number": "7",
+            "page": 12
+          },
+          "fig:blindspot": {
+            "number": "8",
+            "page": 12
+          },
+          "fig:pareto-stop": {
+            "number": "9",
+            "page": 18
+          },
+          "fig:dosefull": {
+            "number": "10",
+            "page": 21
+          },
+          "fig:nbeta": {
+            "number": "11",
+            "page": 22
+          }
+        },
+        "main_text_end_page": 8,
+        "main_figure_count": 2,
+        "iclr2027_submission_header": true,
+        "anonymous_authors": true,
+        "remaining_warning_classes": [
+          "LaTeX Warning: `h' float specifier changed to `ht'.",
+          "Package hyperref Warning: Token not allowed in a PDF string (Unicode):"
+        ]
+      },
+      "main": {
+        "pages": 22,
+        "conclusion_start_page": 8,
+        "references_start_page": 8,
+        "appendix_start_page": 10,
+        "red_text_spans": 1045,
+        "out_of_page_blocks": [],
+        "sha256": "1d1df5575548137fcee8be3ef64d46490705d18d3876d60220f853bc18371a22",
+        "overfull_hbox_count": 0,
+        "overfull_vbox_count": 0,
+        "undefined_citations_or_references": false,
+        "multiply_defined": false,
+        "unembedded_font_rows": [],
+        "figure_labels": {
+          "fig:teaser": {
+            "number": "1",
+            "page": 2
+          },
+          "fig:depth": {
+            "number": "2",
+            "page": 4
+          },
+          "fig:descent": {
+            "number": "3",
+            "page": 10
+          },
+          "fig:beta": {
+            "number": "4",
+            "page": 10
+          },
+          "fig:wall": {
+            "number": "5",
+            "page": 11
+          },
+          "fig:ladder": {
+            "number": "6",
+            "page": 11
+          },
+          "fig:roles": {
+            "number": "7",
+            "page": 12
+          },
+          "fig:blindspot": {
+            "number": "8",
+            "page": 12
+          },
+          "fig:pareto-stop": {
+            "number": "9",
+            "page": 19
+          },
+          "fig:dosefull": {
+            "number": "10",
+            "page": 21
+          },
+          "fig:nbeta": {
+            "number": "11",
+            "page": 22
+          }
+        },
+        "main_text_end_page": 8,
+        "main_figure_count": 2,
+        "iclr2027_submission_header": true,
+        "anonymous_authors": true,
+        "remaining_warning_classes": [
+          "LaTeX Warning: `h' float specifier changed to `ht'.",
+          "Package hyperref Warning: Token not allowed in a PDF string (Unicode):"
+        ]
+      },
+      "review": {
+        "pages": 25,
+        "conclusion_start_page": 8,
+        "references_start_page": 8,
+        "appendix_start_page": 10,
+        "red_text_spans": 1045,
+        "out_of_page_blocks": [],
+        "sha256": "fab97694c9f3592c5af23b44c7bc1c982ebd5e90133916afad004492fb907aa3",
+        "overfull_hbox_count": 0,
+        "overfull_vbox_count": 0,
+        "undefined_citations_or_references": false,
+        "multiply_defined": false,
+        "unembedded_font_rows": [
+          "Helvetica                            Type 1            WinAnsi          no  no  no     647  0"
+        ],
+        "figure_labels": {
+          "fig:teaser": {
+            "number": "1",
+            "page": 2
+          },
+          "fig:depth": {
+            "number": "2",
+            "page": 4
+          },
+          "fig:descent": {
+            "number": "3",
+            "page": 10
+          },
+          "fig:beta": {
+            "number": "4",
+            "page": 10
+          },
+          "fig:wall": {
+            "number": "5",
+            "page": 11
+          },
+          "fig:ladder": {
+            "number": "6",
+            "page": 11
+          },
+          "fig:roles": {
+            "number": "7",
+            "page": 12
+          },
+          "fig:blindspot": {
+            "number": "8",
+            "page": 12
+          },
+          "fig:pareto-stop": {
+            "number": "9",
+            "page": 19
+          },
+          "fig:dosefull": {
+            "number": "10",
+            "page": 21
+          },
+          "fig:nbeta": {
+            "number": "11",
+            "page": 22
+          }
+        },
+        "main_text_end_page": 8,
+        "main_figure_count": 2,
+        "iclr2027_submission_header": true,
+        "anonymous_authors": true,
+        "remaining_warning_classes": [
+          "LaTeX Warning: `h' float specifier changed to `ht'.",
+          "Package hyperref Warning: Token not allowed in a PDF string (Unicode):"
+        ]
+      },
+      "source_redline": {
+        "pages": 24,
+        "conclusion_start_page": 9,
+        "references_start_page": 9,
+        "appendix_start_page": 12,
+        "red_text_spans": 4483,
+        "out_of_page_blocks": [],
+        "sha256": "781531fee88c2bd3a8827fa20656cc01bdcc4c8e2537ff361278afc5f7fd5f83",
+        "overfull_hbox_count": 0,
+        "overfull_vbox_count": 0,
+        "undefined_citations_or_references": false,
+        "multiply_defined": false,
+        "unembedded_font_rows": [],
+        "figure_labels": {
+          "fig:teaser": {
+            "number": "1",
+            "page": 2
+          },
+          "fig:depth": {
+            "number": "2",
+            "page": 4
+          },
+          "fig:descent": {
+            "number": "3",
+            "page": 12
+          },
+          "fig:beta": {
+            "number": "4",
+            "page": 12
+          },
+          "fig:wall": {
+            "number": "5",
+            "page": 13
+          },
+          "fig:ladder": {
+            "number": "6",
+            "page": 13
+          },
+          "fig:roles": {
+            "number": "7",
+            "page": 14
+          },
+          "fig:blindspot": {
+            "number": "8",
+            "page": 14
+          },
+          "fig:pareto-stop": {
+            "number": "9",
+            "page": 21
+          },
+          "fig:dosefull": {
+            "number": "10",
+            "page": 23
+          },
+          "fig:nbeta": {
+            "number": "11",
+            "page": 24
+          }
+        },
+        "iclr2027_submission_header": true,
+        "anonymous_authors": true,
+        "remaining_warning_classes": [
+          "LaTeX Warning: `h' float specifier changed to `ht'.",
+          "Package hyperref Warning: Token not allowed in a PDF string (Unicode):"
+        ]
+      }
+    },
+    "dependencies": {
+      "clean": {
+        "recorder_file": "clean.fls",
+        "local_input_hashes": {
+          "clean.tex": "e67fc68571105adbe719147fdf147554310e975c93f2da3e83c222af0c3e8f38",
+          "fancyhdr.sty": "b56ec4434b9f4607529a4b23dc68ad8d4b94f1f631c8cddaf7da78140d53a5ea",
+          "figures/dose_response_main_unclipped.pdf": "ff234f90934614e246e35c4eee83ddf4a571ebc8a3ff4dee387c34f2ea2c056f",
+          "figures/dose_response_n20.pdf": "cf069a65d97b5a2339b87434abf052ee7762854ea6f10e424e4e0bbf228422a2",
+          "figures/fig10_halting_pareto.png": "58c618768f2669065a64b8c0fb2afa926ededfdb263c024e7a0ecb21ad707b4b",
+          "figures/fig11_nbeta.png": "1b7649e928b46470bee061b1ce874b9df80636f5fec33deba72f4af0d4e8aee3",
+          "figures/fig12_wall_collapse.png": "2c66698691f28188f087ad2e0083aad3a8a1420b1a6dbcc056ce2d41462adfbc",
+          "figures/fig13_ladder.png": "2959d495e09e5aeb31979c3f7aa1b2d5b61b3bcab062ddcd186f98727bc166f7",
+          "figures/fig1_depth_curves.png": "b7a37c4ab7c60f031235a9cf9744b538342925c322143e0a297abdcd624a9af9",
+          "figures/fig5_difficulty_corr.png": "fc0e9d10eeec71070cb306aa0512365374131e596efdde3bbfd0cb5911e8a346",
+          "figures/fig7_efe_descent.png": "083d02dd6a21fd8abb37435a48883a429bac9ee4a621aa8e98a4c08844169b5b",
+          "iclr2027_conference.sty": "797deef41724e93761426ac0cbcca46279a91cc650dd1f0ce76a4f08d2098ea6",
+          "main.tex": "291810be75568a6fd75ca433db45673dd65c4e399645731f8e08d4cb1b3a2063",
+          "math_commands.tex": "90473c4d0542070db244cea73ef962d6cddc5b2a746757e6a40ddf5fdfb90ba9",
+          "natbib.sty": "88bc70c0e48461934cab5b2accef06b74a8b3ac45ad03ccd3f2a6b7e0d6d530d",
+          "output/imagegen/blindspot_v4_gptimg2.png": "f076295c8d23ec21e6219bd35bf63b49ab0a25ad2f71e05f569a563f2f736e8f",
+          "output/imagegen/roles_v4_gptimg2.png": "fb130f119b1457f0354e24fb2bd93c5c899d4e6937423fbad9c6306b44779c17",
+          "output/imagegen/teaser_v4_gptimg2_final.png": "91fa5459fe12d1bef96c6f4dfc2d25d34e14dd82155d7ee9bd099c709bd58d52",
+          "sections/page_fit_appendix.tex": "031dc168733eb53acc6e36b87d3794810c234036ab072f5a62119744635d5d96",
+          "sections/trackf_draft.tex": "8174cd9c71391523fbd805bae198289ae9b649ace2223456c49824c8cf11664e"
+        },
+        "official_style_inputs_verified": true,
+        "iclr2026_inputs": false,
+        "bibstyle": "iclr2027_conference",
+        "bst_verification": "BibTeX blg confirms the official local iclr2027_conference.bst.",
+        "all_local_inputs_present_in_git_index": true
+      },
+      "main": {
+        "recorder_file": "main.fls",
+        "local_input_hashes": {
+          "fancyhdr.sty": "b56ec4434b9f4607529a4b23dc68ad8d4b94f1f631c8cddaf7da78140d53a5ea",
+          "figures/dose_response_main_unclipped.pdf": "ff234f90934614e246e35c4eee83ddf4a571ebc8a3ff4dee387c34f2ea2c056f",
+          "figures/dose_response_n20.pdf": "cf069a65d97b5a2339b87434abf052ee7762854ea6f10e424e4e0bbf228422a2",
+          "figures/fig10_halting_pareto.png": "58c618768f2669065a64b8c0fb2afa926ededfdb263c024e7a0ecb21ad707b4b",
+          "figures/fig11_nbeta.png": "1b7649e928b46470bee061b1ce874b9df80636f5fec33deba72f4af0d4e8aee3",
+          "figures/fig12_wall_collapse.png": "2c66698691f28188f087ad2e0083aad3a8a1420b1a6dbcc056ce2d41462adfbc",
+          "figures/fig13_ladder.png": "2959d495e09e5aeb31979c3f7aa1b2d5b61b3bcab062ddcd186f98727bc166f7",
+          "figures/fig1_depth_curves.png": "b7a37c4ab7c60f031235a9cf9744b538342925c322143e0a297abdcd624a9af9",
+          "figures/fig5_difficulty_corr.png": "fc0e9d10eeec71070cb306aa0512365374131e596efdde3bbfd0cb5911e8a346",
+          "figures/fig7_efe_descent.png": "083d02dd6a21fd8abb37435a48883a429bac9ee4a621aa8e98a4c08844169b5b",
+          "iclr2027_conference.sty": "797deef41724e93761426ac0cbcca46279a91cc650dd1f0ce76a4f08d2098ea6",
+          "main.tex": "291810be75568a6fd75ca433db45673dd65c4e399645731f8e08d4cb1b3a2063",
+          "math_commands.tex": "90473c4d0542070db244cea73ef962d6cddc5b2a746757e6a40ddf5fdfb90ba9",
+          "natbib.sty": "88bc70c0e48461934cab5b2accef06b74a8b3ac45ad03ccd3f2a6b7e0d6d530d",
+          "output/imagegen/blindspot_v4_gptimg2.png": "f076295c8d23ec21e6219bd35bf63b49ab0a25ad2f71e05f569a563f2f736e8f",
+          "output/imagegen/roles_v4_gptimg2.png": "fb130f119b1457f0354e24fb2bd93c5c899d4e6937423fbad9c6306b44779c17",
+          "output/imagegen/teaser_v4_gptimg2_final.png": "91fa5459fe12d1bef96c6f4dfc2d25d34e14dd82155d7ee9bd099c709bd58d52",
+          "sections/page_fit_appendix.tex": "031dc168733eb53acc6e36b87d3794810c234036ab072f5a62119744635d5d96",
+          "sections/trackf_draft.tex": "8174cd9c71391523fbd805bae198289ae9b649ace2223456c49824c8cf11664e"
+        },
+        "official_style_inputs_verified": true,
+        "iclr2026_inputs": false,
+        "bibstyle": "iclr2027_conference",
+        "bst_verification": "BibTeX blg confirms the official local iclr2027_conference.bst.",
+        "all_local_inputs_present_in_git_index": true
+      },
+      "review": {
+        "recorder_file": "review.fls",
+        "local_input_hashes": {
+          "fancyhdr.sty": "b56ec4434b9f4607529a4b23dc68ad8d4b94f1f631c8cddaf7da78140d53a5ea",
+          "figure_comparison.pdf": "7fb46b5a7080f395dc55c368b879ef9ed347639822f09c10dcaa7a55e24175ac",
+          "figures/dose_response_main_unclipped.pdf": "ff234f90934614e246e35c4eee83ddf4a571ebc8a3ff4dee387c34f2ea2c056f",
+          "figures/dose_response_n20.pdf": "cf069a65d97b5a2339b87434abf052ee7762854ea6f10e424e4e0bbf228422a2",
+          "figures/fig10_halting_pareto.png": "58c618768f2669065a64b8c0fb2afa926ededfdb263c024e7a0ecb21ad707b4b",
+          "figures/fig11_nbeta.png": "1b7649e928b46470bee061b1ce874b9df80636f5fec33deba72f4af0d4e8aee3",
+          "figures/fig12_wall_collapse.png": "2c66698691f28188f087ad2e0083aad3a8a1420b1a6dbcc056ce2d41462adfbc",
+          "figures/fig13_ladder.png": "2959d495e09e5aeb31979c3f7aa1b2d5b61b3bcab062ddcd186f98727bc166f7",
+          "figures/fig1_depth_curves.png": "b7a37c4ab7c60f031235a9cf9744b538342925c322143e0a297abdcd624a9af9",
+          "figures/fig5_difficulty_corr.png": "fc0e9d10eeec71070cb306aa0512365374131e596efdde3bbfd0cb5911e8a346",
+          "figures/fig7_efe_descent.png": "083d02dd6a21fd8abb37435a48883a429bac9ee4a621aa8e98a4c08844169b5b",
+          "iclr2027_conference.sty": "797deef41724e93761426ac0cbcca46279a91cc650dd1f0ce76a4f08d2098ea6",
+          "main.tex": "291810be75568a6fd75ca433db45673dd65c4e399645731f8e08d4cb1b3a2063",
+          "math_commands.tex": "90473c4d0542070db244cea73ef962d6cddc5b2a746757e6a40ddf5fdfb90ba9",
+          "natbib.sty": "88bc70c0e48461934cab5b2accef06b74a8b3ac45ad03ccd3f2a6b7e0d6d530d",
+          "output/imagegen/blindspot_v4_gptimg2.png": "f076295c8d23ec21e6219bd35bf63b49ab0a25ad2f71e05f569a563f2f736e8f",
+          "output/imagegen/roles_v4_gptimg2.png": "fb130f119b1457f0354e24fb2bd93c5c899d4e6937423fbad9c6306b44779c17",
+          "output/imagegen/teaser_v4_gptimg2_final.png": "91fa5459fe12d1bef96c6f4dfc2d25d34e14dd82155d7ee9bd099c709bd58d52",
+          "review.tex": "646e9e0197407a0c65b5888aff1fd2b5f729f7717729914ef2dab9f2bbfe2ff6",
+          "sections/page_fit_appendix.tex": "031dc168733eb53acc6e36b87d3794810c234036ab072f5a62119744635d5d96",
+          "sections/trackf_draft.tex": "8174cd9c71391523fbd805bae198289ae9b649ace2223456c49824c8cf11664e"
+        },
+        "official_style_inputs_verified": true,
+        "iclr2026_inputs": false,
+        "bibstyle": "iclr2027_conference",
+        "bst_verification": "BibTeX blg confirms the official local iclr2027_conference.bst.",
+        "all_local_inputs_present_in_git_index": true
+      },
+      "source_redline": {
+        "recorder_file": "source_redline.fls",
+        "local_input_hashes": {
+          "fancyhdr.sty": "b56ec4434b9f4607529a4b23dc68ad8d4b94f1f631c8cddaf7da78140d53a5ea",
+          "figures/dose_response_main_unclipped.pdf": "ff234f90934614e246e35c4eee83ddf4a571ebc8a3ff4dee387c34f2ea2c056f",
+          "figures/dose_response_n20.pdf": "cf069a65d97b5a2339b87434abf052ee7762854ea6f10e424e4e0bbf228422a2",
+          "figures/fig10_halting_pareto.png": "58c618768f2669065a64b8c0fb2afa926ededfdb263c024e7a0ecb21ad707b4b",
+          "figures/fig11_nbeta.png": "1b7649e928b46470bee061b1ce874b9df80636f5fec33deba72f4af0d4e8aee3",
+          "figures/fig12_wall_collapse.png": "2c66698691f28188f087ad2e0083aad3a8a1420b1a6dbcc056ce2d41462adfbc",
+          "figures/fig13_ladder.png": "2959d495e09e5aeb31979c3f7aa1b2d5b61b3bcab062ddcd186f98727bc166f7",
+          "figures/fig1_depth_curves.png": "b7a37c4ab7c60f031235a9cf9744b538342925c322143e0a297abdcd624a9af9",
+          "figures/fig5_difficulty_corr.png": "fc0e9d10eeec71070cb306aa0512365374131e596efdde3bbfd0cb5911e8a346",
+          "figures/fig7_efe_descent.png": "083d02dd6a21fd8abb37435a48883a429bac9ee4a621aa8e98a4c08844169b5b",
+          "iclr2027_conference.sty": "797deef41724e93761426ac0cbcca46279a91cc650dd1f0ce76a4f08d2098ea6",
+          "natbib.sty": "88bc70c0e48461934cab5b2accef06b74a8b3ac45ad03ccd3f2a6b7e0d6d530d",
+          "output/imagegen/blindspot_v4_gptimg2.png": "f076295c8d23ec21e6219bd35bf63b49ab0a25ad2f71e05f569a563f2f736e8f",
+          "output/imagegen/roles_v4_gptimg2.png": "fb130f119b1457f0354e24fb2bd93c5c899d4e6937423fbad9c6306b44779c17",
+          "output/imagegen/teaser_v4_gptimg2_final.png": "91fa5459fe12d1bef96c6f4dfc2d25d34e14dd82155d7ee9bd099c709bd58d52",
+          "source_redline.tex": "67a0d459968b1fd6a451a9538c23d9b37c081665fa0346fe152a91694edcd1da"
+        },
+        "official_style_inputs_verified": true,
+        "iclr2026_inputs": false,
+        "bibstyle": "iclr2027_conference",
+        "bst_verification": "Selected by aux; redline has an inline historical bibliography, so BibTeX is unnecessary.",
+        "all_local_inputs_present_in_git_index": true
+      }
+    }
+  },
+  "page_limit": {
+    "submission_main_text_limit": 9,
+    "basis": "The Paper formatting section of the official 2027 Author Guidelines; references and appendices excluded. The FAQ retains conflicting 10-page wording, so the stricter explicit formatting section governs this check.",
+    "clean_main_text_end_page": 8,
+    "within_limit": true,
+    "redline_is_internal_review_artifact": true
+  },
+  "before_after": {
+    "clean": {
+      "pages_before": 22,
+      "pages_after": 22,
+      "text_changed_pages_after_header_year_normalization": [],
+      "pixel_changed_pages_below_y72pt_at_0_65x": []
+    },
+    "main": {
+      "pages_before": 22,
+      "pages_after": 22,
+      "text_changed_pages_after_header_year_normalization": [],
+      "pixel_changed_pages_below_y72pt_at_0_65x": []
+    },
+    "review": {
+      "pages_before": 25,
+      "pages_after": 25,
+      "text_changed_pages_after_header_year_normalization": [],
+      "pixel_changed_pages_below_y72pt_at_0_65x": []
+    },
+    "source_redline": {
+      "pages_before": 24,
+      "pages_after": 24,
+      "text_changed_pages_after_header_year_normalization": [],
+      "pixel_changed_pages_below_y72pt_at_0_65x": []
+    }
+  },
+  "visual_qa": "Both clean first pages visually inspected. Every page of all four variants is pixel-identical to its prior build below the header region (y >= 72 pt, 0.65x raster); extracted text is identical after normalizing only the ICLR header year. Page boundaries and figure placement are unchanged.",
+  "limitations": "Earlier citation and evidence qualifications remain. Historical review comparison PDF retains its pre-existing unembedded Helvetica; it is absent from the clean manuscript.",
+  "git_whitespace_check": {
+    "authored_sources_and_docs": "pass",
+    "official_files": "Retained byte for byte, including upstream trailing whitespace.",
+    "upstream_trailing_whitespace_lines_in_staged_diff": 4
+  }
+}

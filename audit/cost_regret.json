@@ -1,0 +1,206 @@
+{
+  "method": {
+    "selection": "exact primary adaCost groups in nonbeta_inputs.csv",
+    "unit": "optimizer call; no success filtering",
+    "raw": "last recorded elite mean minus minimum recorded elite mean",
+    "normalization": "raw / (iteration-3 elite mean minus trajectory minimum)",
+    "zero_denominator": "excluded from normalized mean; retained for raw mean",
+    "weighting": "equal weight per optimizer call with complete trajectory",
+    "precision": "recorded costs rounded to four decimals by logger"
+  },
+  "manifest_sha256": "af4590d6a06870f067171fa192d7a16e53a2899b47a73761555393479e6977de",
+  "runs": [
+    {
+      "env": "tworoom",
+      "seed": 42,
+      "name": "tworoom_adaCost.jsonl",
+      "sha256": "c5e9bc387a1ba45b4fff54f4c3d6e821311992d26b5cbd5391ab674a0c22fc06",
+      "calls": 62,
+      "complete": 0
+    },
+    {
+      "env": "tworoom",
+      "seed": 1,
+      "name": "tworoom_adaCost_s1.jsonl",
+      "sha256": "99d3dac5200951967236e2839479d05393494d0e09d4e8a6d0d0168296c80ffa",
+      "calls": 59,
+      "complete": 59
+    },
+    {
+      "env": "tworoom",
+      "seed": 2,
+      "name": "tworoom_adaCost_s2.jsonl",
+      "sha256": "8f45af0199fc292bddf2c4737b87bf6a0ad7d817d1e15a00950926ae207532ac",
+      "calls": 63,
+      "complete": 63
+    },
+    {
+      "env": "tworoom",
+      "seed": 3,
+      "name": "tworoom_adaCost_s3.jsonl",
+      "sha256": "af314dcc1bb57b8003d7c453157ad5f77412777dce2451881a3824de573eb9e5",
+      "calls": 57,
+      "complete": 57
+    },
+    {
+      "env": "tworoom",
+      "seed": 4,
+      "name": "tworoom_adaCost_s4.jsonl",
+      "sha256": "230a083bd4f0aec253e87b8f3623321ea8c6724ae891db41f299e2c618ebfa63",
+      "calls": 62,
+      "complete": 62
+    },
+    {
+      "env": "reacher",
+      "seed": 42,
+      "name": "reacher_adaCost.jsonl",
+      "sha256": "061a8955624dab2eebb882f1bd25f639ec49b0c09caa472e99c3c75206125ac9",
+      "calls": 81,
+      "complete": 0
+    },
+    {
+      "env": "reacher",
+      "seed": 1,
+      "name": "reacher_adaCost_s1.jsonl",
+      "sha256": "1a68cdf9c135ec5e3aedf18923898a93e5c30a26920c616dd089860c52f6d922",
+      "calls": 77,
+      "complete": 77
+    },
+    {
+      "env": "reacher",
+      "seed": 2,
+      "name": "reacher_adaCost_s2.jsonl",
+      "sha256": "175b861d436cd6b5b9800fed4df509a39a61357f1a695e2df749ed3baab76a9f",
+      "calls": 79,
+      "complete": 79
+    },
+    {
+      "env": "pusht",
+      "seed": 42,
+      "name": "pusht_adaCost.jsonl",
+      "sha256": "9df251feb79f128b938d038911bf43b42ec87d8aab61a31aa3e7a839e4c3205a",
+      "calls": 64,
+      "complete": 0
+    },
+    {
+      "env": "pusht",
+      "seed": 1,
+      "name": "pusht_adaCost_s1.jsonl",
+      "sha256": "22fe9cec0d010a64ba2de68f7235dfd4ee0e24ab59d2499faadab9eaab8ea1c6",
+      "calls": 62,
+      "complete": 0
+    },
+    {
+      "env": "pusht",
+      "seed": 2,
+      "name": "pusht_adaCost_s2.jsonl",
+      "sha256": "904405d7c0239768566cbb5c6263a04fa7c90bc6e3b4e456ebb9bb8f04029550",
+      "calls": 70,
+      "complete": 0
+    },
+    {
+      "env": "pusht",
+      "seed": 3,
+      "name": "pusht_adaCost_s3.jsonl",
+      "sha256": "a0e9fc3e939a3d282ee6829b1203c3ff653843cf50ca86737c97e6d6f7d65843",
+      "calls": 58,
+      "complete": 58
+    },
+    {
+      "env": "pusht",
+      "seed": 4,
+      "name": "pusht_adaCost_s4.jsonl",
+      "sha256": "7f174f664d309e93d10a4900ecaec5778d135cf1d74fd06686ad8185e722f948",
+      "calls": 66,
+      "complete": 66
+    },
+    {
+      "env": "cube",
+      "seed": 42,
+      "name": "cube_adaCost.jsonl",
+      "sha256": "b66d9f0a063df81eb86833d80a6390761e2742a0d57677c4f757e71ef5f4d12e",
+      "calls": 65,
+      "complete": 0
+    },
+    {
+      "env": "cube",
+      "seed": 1,
+      "name": "cube_adaCost_s1.jsonl",
+      "sha256": "b6c5b0632fe8ef131d3c2e367ba8e7a57bb2b2252c03ba92e888e5e60f121194",
+      "calls": 73,
+      "complete": 73
+    },
+    {
+      "env": "cube",
+      "seed": 2,
+      "name": "cube_adaCost_s2.jsonl",
+      "sha256": "a5586409c8bbc3e2684bab5f23d4dd783f14ca14280e3c780e67bbdcf6f14dee",
+      "calls": 69,
+      "complete": 69
+    }
+  ],
+  "summary": {
+    "tworoom": {
+      "selected_runs": 5,
+      "total_calls": 303,
+      "trajectory_seeds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "complete_calls": 241,
+      "missing_trajectory_calls": 62,
+      "mean_raw": 6.395069294605809,
+      "mean_normalized": 0.17795001634204796,
+      "normalized_calls": 239,
+      "zero_denominator_calls": 2,
+      "zero_denominator_positive_regret_calls": 2
+    },
+    "reacher": {
+      "selected_runs": 3,
+      "total_calls": 237,
+      "trajectory_seeds": [
+        1,
+        2
+      ],
+      "complete_calls": 156,
+      "missing_trajectory_calls": 81,
+      "mean_raw": 2.7231115384615387,
+      "mean_normalized": 0.24712972502089806,
+      "normalized_calls": 151,
+      "zero_denominator_calls": 5,
+      "zero_denominator_positive_regret_calls": 5
+    },
+    "pusht": {
+      "selected_runs": 5,
+      "total_calls": 320,
+      "trajectory_seeds": [
+        3,
+        4
+      ],
+      "complete_calls": 124,
+      "missing_trajectory_calls": 196,
+      "mean_raw": 0.07542661290322576,
+      "mean_normalized": 0.007061050502580329,
+      "normalized_calls": 124,
+      "zero_denominator_calls": 0,
+      "zero_denominator_positive_regret_calls": 0
+    },
+    "cube": {
+      "selected_runs": 3,
+      "total_calls": 207,
+      "trajectory_seeds": [
+        1,
+        2
+      ],
+      "complete_calls": 142,
+      "missing_trajectory_calls": 65,
+      "mean_raw": 0.04200492957746459,
+      "mean_normalized": 0.015114246053426057,
+      "normalized_calls": 141,
+      "zero_denominator_calls": 1,
+      "zero_denominator_positive_regret_calls": 0
+    }
+  }
+}

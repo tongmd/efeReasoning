@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-09-15T14:51:34.792504+00:00",
+  "pages": 26,
+  "main_body_pages": 9,
+  "references_start": 10,
+  "compile_errors": 0,
+  "undefined_citations_or_references": 0,
+  "overfull_boxes": 0,
+  "font_count": 36,
+  "nonembedded_fonts": [],
+  "visual_qa": "All pages inspected as rendered contact sheets; new dose and DINO figures inspected separately.",
+  "main_pdf_sha256": "8032f8e23bbe3cc82400103b5bde4814850479e97da96cebe7f86c13bbf09369",
+  "science_status": "WARN: primary audited results reconciled; historical appendix and provenance limitations remain.",
+  "source_bases": {
+    "overleaf": "64e60f5",
+    "github_paper": "97a50a2",
+    "code": "9b87709"
+  }
+}

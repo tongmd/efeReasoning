@@ -1,0 +1,356 @@
+{
+  "base_runs": 3200,
+  "episodes": 160000,
+  "pusht_collapse": {
+    "ratio": 10.54278728606357,
+    "ci": [
+      9.658426966292133,
+      11.594594594594593
+    ],
+    "finite_range": [
+      5.0,
+      45.0
+    ],
+    "zero_denominators": 0
+  },
+  "selected": [
+    {
+      "env": "reacher",
+      "beta": -50,
+      "n": 100,
+      "mean": 81.48,
+      "sd": 5.939901029682586,
+      "delta": 3.34,
+      "sd_diff": 7.601461847712073,
+      "t_ci": [
+        1.8317050544932296,
+        4.84829494550677
+      ],
+      "p": 2.798483642357335e-05,
+      "bootstrap_ci": [
+        1.86,
+        4.82
+      ],
+      "historical_gate": false,
+      "s1_20": {
+        "delta": 4.4,
+        "sd_diff": 9.144454747636894,
+        "t_ci": [
+          0.12026343925090277,
+          8.679736560749099
+        ],
+        "p": 0.04448079903586009,
+        "bootstrap_ci": [
+          0.5,
+          8.3
+        ]
+      },
+      "s21_100": {
+        "delta": 3.075,
+        "sd_diff": 7.20719577131605,
+        "t_ci": [
+          1.4711171482109968,
+          4.6788828517890035
+        ],
+        "p": 0.0002678862557570977,
+        "bootstrap_ci": [
+          1.525,
+          4.625
+        ]
+      },
+      "holm_p_28": 0.00039178770993002687
+    },
+    {
+      "env": "reacher",
+      "beta": -20,
+      "n": 100,
+      "mean": 80.52,
+      "sd": 5.105908639047807,
+      "delta": 2.38,
+      "sd_diff": 6.7371726228066136,
+      "t_ci": [
+        1.0431987876063193,
+        3.7168012123936807
+      ],
+      "p": 0.0006267573966227096,
+      "bootstrap_ci": [
+        1.04,
+        3.7
+      ],
+      "historical_gate": false,
+      "s1_20": {
+        "delta": 4.4,
+        "sd_diff": 6.946411417339701,
+        "t_ci": [
+          1.1489793837652078,
+          7.651020616234793
+        ],
+        "p": 0.010636108200009368,
+        "bootstrap_ci": [
+          1.5,
+          7.4
+        ]
+      },
+      "s21_100": {
+        "delta": 1.875,
+        "sd_diff": 6.632056786185555,
+        "t_ci": [
+          0.39910805964390317,
+          3.350891940356097
+        ],
+        "p": 0.013440464612535109,
+        "bootstrap_ci": [
+          0.47437500000000055,
+          3.35
+        ]
+      },
+      "holm_p_28": 0.006894331362849806
+    },
+    {
+      "env": "reacher",
+      "beta": -10,
+      "n": 100,
+      "mean": 79.0,
+      "sd": 4.903101471559001,
+      "delta": 0.86,
+      "sd_diff": 6.625661773694302,
+      "t_ci": [
+        -0.45467504068423625,
+        2.174675040684236
+      ],
+      "p": 0.19730891739872847,
+      "bootstrap_ci": [
+        -0.44,
+        2.16
+      ],
+      "historical_gate": false,
+      "s1_20": {
+        "delta": 2.4,
+        "sd_diff": 6.176355593799035,
+        "t_ci": [
+          -0.4906233970702054,
+          5.290623397070205
+        ],
+        "p": 0.09843222291259666,
+        "bootstrap_ci": [
+          -0.3,
+          4.9
+        ]
+      },
+      "s21_100": {
+        "delta": 0.475,
+        "sd_diff": 6.714757976542736,
+        "t_ci": [
+          -1.0192961887274712,
+          1.9692961887274714
+        ],
+        "p": 0.5287468524421052,
+        "bootstrap_ci": [
+          -0.925,
+          1.95
+        ]
+      },
+      "holm_p_28": 0.7892356695949139
+    }
+  ],
+  "replicate_groups": [
+    {
+      "env": "cube",
+      "beta": 0,
+      "seed": 1,
+      "runs": [
+        [
+          "cube_beta0_s1.log",
+          54.0
+        ],
+        [
+          "cube_beta0_s1_rep2.log",
+          52.0
+        ],
+        [
+          "cube_beta0_s1_rep3.log",
+          56.00000000000001
+        ],
+        [
+          "cube_beta0_s1_rep4.log",
+          54.0
+        ],
+        [
+          "cube_beta0_s1_rep5.log",
+          57.99999999999999
+        ],
+        [
+          "cube_beta0_s1_rep6.log",
+          56.00000000000001
+        ]
+      ],
+      "sd": 2.0976176963403024,
+      "binomial_sd": 7.035623639735144
+    },
+    {
+      "env": "pusht",
+      "beta": 0,
+      "seed": 1,
+      "runs": [
+        [
+          "pusht_beta0_s1.log",
+          86.0
+        ],
+        [
+          "pusht_beta0_s1_rep2.log",
+          78.0
+        ],
+        [
+          "pusht_beta0_s1_rep3.log",
+          90.0
+        ],
+        [
+          "pusht_beta0_s1_rep4.log",
+          84.0
+        ],
+        [
+          "pusht_beta0_s1_rep5.log",
+          86.0
+        ],
+        [
+          "pusht_beta0_s1_rep6.log",
+          80.0
+        ]
+      ],
+      "sd": 4.381780460041329,
+      "binomial_sd": 5.184592558726289
+    },
+    {
+      "env": "pusht",
+      "beta": 50,
+      "seed": 1,
+      "runs": [
+        [
+          "pusht_beta50_s1.log",
+          4.0
+        ],
+        [
+          "pusht_beta50_s1_rep2.log",
+          10.0
+        ],
+        [
+          "pusht_beta50_s1_rep3.log",
+          6.0
+        ],
+        [
+          "pusht_beta50_s1_rep4.log",
+          6.0
+        ],
+        [
+          "pusht_beta50_s1_rep5.log",
+          6.0
+        ],
+        [
+          "pusht_beta50_s1_rep6.log",
+          8.0
+        ]
+      ],
+      "sd": 2.0655911179772892,
+      "binomial_sd": 3.5276684147527875
+    },
+    {
+      "env": "reacher",
+      "beta": 0,
+      "seed": 1,
+      "runs": [
+        [
+          "reacher_beta0_s1.log",
+          90.0
+        ],
+        [
+          "reacher_beta0_s1_rep2.log",
+          82.0
+        ],
+        [
+          "reacher_beta0_s1_rep3.log",
+          80.0
+        ],
+        [
+          "reacher_beta0_s1_rep4.log",
+          82.0
+        ],
+        [
+          "reacher_beta0_s1_rep5.log",
+          80.0
+        ],
+        [
+          "reacher_beta0_s1_rep6.log",
+          82.0
+        ]
+      ],
+      "sd": 3.7237973450050514,
+      "binomial_sd": 5.353295973302595
+    },
+    {
+      "env": "tworoom",
+      "beta": 0,
+      "seed": 1,
+      "runs": [
+        [
+          "tworoom_beta0_s1.log",
+          94.0
+        ],
+        [
+          "tworoom_beta0_s1_rep2.log",
+          92.0
+        ],
+        [
+          "tworoom_beta0_s1_rep3.log",
+          94.0
+        ],
+        [
+          "tworoom_beta0_s1_rep4.log",
+          94.0
+        ],
+        [
+          "tworoom_beta0_s1_rep5.log",
+          92.0
+        ],
+        [
+          "tworoom_beta0_s1_rep6.log",
+          94.0
+        ]
+      ],
+      "sd": 1.0327955589886446,
+      "binomial_sd": 3.5276684147527897
+    },
+    {
+      "env": "tworoom",
+      "beta": 50,
+      "seed": 1,
+      "runs": [
+        [
+          "tworoom_beta50_s1.log",
+          52.0
+        ],
+        [
+          "tworoom_beta50_s1_rep2.log",
+          54.0
+        ],
+        [
+          "tworoom_beta50_s1_rep3.log",
+          44.0
+        ],
+        [
+          "tworoom_beta50_s1_rep4.log",
+          54.0
+        ],
+        [
+          "tworoom_beta50_s1_rep5.log",
+          52.0
+        ],
+        [
+          "tworoom_beta50_s1_rep6.log",
+          44.0
+        ]
+      ],
+      "sd": 4.732863826479693,
+      "binomial_sd": 7.0710678118654755
+    }
+  ]
+}

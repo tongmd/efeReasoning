@@ -1,0 +1,25 @@
+\begin{table}[h]
+\centering
+\caption{\textbf{Stopping-rule battery.} Success (\%, mean $\pm$ sample s.d., denominator $R-1$) @ mean depth; 50 episodes per seed, cap 30. Primary seeds are $\{42,1,2,3,4\}$ on TwoRoom/PushT and $\{42,1,2\}$ on Cube/Reacher. Fixed-reference seeds are $\{1,2,3\}$ on TwoRoom, $\{42,1,2,3,4\}$ on PushT, and $\{42,1,2\}$ on Cube/Reacher. Best-elite, variance, and mean-change each use $\{42,1,2\}$; shared thresholds are $10^{-2}$, $3\times10^{-2}$, and $10^{-1}$. No-EMA uses $\{42,1,2\}$ on TwoRoom. Epistemic-aware uses $\{42,1,2,3\}$ on Reacher and seed 42 elsewhere. Elite-stability is single-seed. Thus some rows use different seed sets and their mean differences are not fully paired effects; ``---'' denotes an unrun cell.}
+\label{tab:stopping}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Halting signal & TwoRoom & PushT & Cube & Reacher \\
+\midrule
+$\deltaefe$ EMA-mean (primary) & $88.0\pm5.1$ @ $22.0$ & $87.2\pm6.4$ @ $28.3$ & $63.3\pm6.1$ @ $28.1$ & $74.7\pm3.1$ @ $22.3$ \\
+no-EMA (v1) & $87.3\pm6.1$ @ $16.4$ & --- & --- & --- \\
+epistemic-aware (adaEFE) & $90.0$ @ $24.9$ & $96.0$ @ $29.8$ & $72.0$ @ $29.2$ & $78.5\pm4.1$ @ $26.7$ \\
+best-elite cost stall & $89.3\pm5.8$ @ $9.3$ & $87.3\pm3.1$ @ $15.3$ & $63.3\pm4.6$ @ $15.8$ & $74.0\pm2.0$ @ $9.3$ \\
+elite-variance stall & $88.0\pm5.3$ @ $8.5$ & $77.3\pm12.9$ @ $20.9$ & $66.0\pm7.2$ @ $10.3$ & $76.7\pm5.0$ @ $19.0$ \\
+mean-change stall & $88.7\pm4.2$ @ $22.5$ & $89.3\pm1.2$ @ $17.9$ & $65.3\pm6.1$ @ $24.7$ & $76.0\pm8.7$ @ $26.2$ \\
+elite-stability (fixed radius) & \multicolumn{4}{c}{depth $30.0$ at thresholds $\{0.6,0.8,0.9\}$ (seed 42)} \\
+elite-stability (self-cal.\ $t=1.0$) & $86.0$ @ $14.8$ & $90.0$ @ $23.7$ & $70.0$ @ $21.1$ & $64.0$ @ $21.2$ \\
+\midrule
+best fixed depth & $90.0\pm3.5$ ($N=30$) & $88.4\pm5.5$ ($N=30$) & $67.3\pm9.0$ ($N=10$) & $72.0\pm7.2$ ($N=30$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

@@ -1,0 +1,389 @@
+{
+  "audit_skill": "experiment-audit",
+  "date": "2026-09-15",
+  "generated_at": "2026-09-15T14:46:55.093915+00:00",
+  "auditor": "Fresh independent Codex sub-agent audit; fork_turns=none; requested reviewer model gpt-5.5 with xhigh reasoning; no Claude or external service calls.",
+  "overall_verdict": "WARN",
+  "integrity_status": "warn",
+  "project": "EFE reasoning / LeWM planner evidence",
+  "scope": {
+    "primary": "Beta grid method, raw-log integrity, Hydra config consistency, start-index pairing, renderer provenance, Overleaf beta audit script rerun, and selected load-bearing non-beta artifact checks.",
+    "paper_source": "/Users/stone/efeReasoning-overleaf-codex-20260915",
+    "raw_beta_logs": "/Users/stone/efe-audit-evidence-20260915/tom/grid/logs",
+    "limitations": [
+      "Fresh independent Codex sub-agent review with fork_turns=none, requested gpt-5.5/xhigh; no Claude or other external service was called.",
+      "Non-beta tables were checked through regenerated audit artifacts and selected line-by-line claims, not by rerunning every non-beta raw statistic from scratch.",
+      "Remote systems and raw files were not modified."
+    ]
+  },
+  "checks": {
+    "ground_truth_provenance": {
+      "status": "PASS",
+      "classification": "simulation_only_with_dataset_derived_start_goal_targets",
+      "evidence": [
+        "eval.py:40-47 loads HDF5Dataset",
+        "eval.py:109-132 samples valid dataset start rows by seed",
+        "eval.py:145-153 calls world.evaluate with dataset/start/goal inputs",
+        "pusht.yaml:27-45, tworoom.yaml:26-43, reacher.yaml:26-45, cube.yaml:32-56 define dataset-backed state/goal callables"
+      ],
+      "details": "Dataset rows define starts/goals for simulator evaluation. I found no model-output-derived fake ground truth in the audited LeWM evaluation path."
+    },
+    "score_normalization": {
+      "status": "PASS",
+      "evidence": [
+        "efe.py:70 computes pragmatic objective",
+        "efe.py:72-80 computes MC-dropout variance disagreement",
+        "efe.py:82-83 stores components",
+        "efe.py:93-99 applies beta and optional norm_beta",
+        "evaluator/efe.yaml:4-7 sets K=4, mc_dropout=true, norm_beta=false for raw beta grid"
+      ],
+      "details": "Reported metrics are simulator success rates from episode outcomes. The raw beta grid does not normalize reported scores by model output statistics. Scale-matched beta is separately labeled as a sensitivity/normalization study."
+    },
+    "result_file_existence_and_recompute": {
+      "status": "PASS",
+      "evidence": [
+        "/Users/stone/efe-audit-evidence-20260915/integrity_review/INTEGRITY_RECOMPUTE.json:613-614 records bad_logs=[] and base_cells_ok=3200",
+        "/Users/stone/efe-audit-evidence-20260915/integrity_review/INTEGRITY_RECOMPUTE.json:869 records config_bad=[]",
+        "/Users/stone/efe-audit-evidence-20260915/integrity_review/INTEGRITY_RECOMPUTE.json:1767 records selected_indices_mismatch_count=0",
+        "/Users/stone/efeReasoning-overleaf-codex-20260915/audit/beta_stats.json:2-3 records base_runs=3200 and episodes=160000",
+        "/Users/stone/efeReasoning-overleaf-codex-20260915/scripts/audit_beta_grid.py:43-45 enforces complete expected grid"
+      ],
+      "details": "All 3,200 base beta cells exist and validate. The independent parser and Overleaf audit script agree exactly on row-level n, mean, sample SD, paired delta, and paired-difference SD. The rerun of scripts/audit_beta_grid.py produced identical beta_stats.json and raw_log_sha256.json."
+    },
+    "dead_code_load_bearing_paths": {
+      "status": "PASS",
+      "evidence": [
+        "adaptive_solver.py:142 calls self.cost.get_cost",
+        "adaptive_solver.py:180-185 reads last_pragmatic/last_epistemic",
+        "adaptive_solver.py:262-267 performs halt decision",
+        "eval_online.py:223-231 calls world.evaluate per round",
+        "online_adapter.py:145-159 restricts trainable set to predictor",
+        "online_adapter.py:353-398 computes loss and optimizer step"
+      ],
+      "details": "The load-bearing EFE cost, halting, and online-update paths are called. This was scoped to claim-supporting paths."
+    },
+    "scope_assessment": {
+      "status": "WARN",
+      "evidence": [
+        "main.tex:306-307 states remaining evidence limits",
+        "main.tex:699-715 and 719-723 qualify per-solve cost-regret reconstruction",
+        "main.tex:730-736 reports 663 full-trace calls, 404 missing endpoint-only calls, and 8 zero-denominator calls",
+        "main.tex:892 retains one reviewcomment on incomplete TD-MPC2 spread-normalized columns"
+      ],
+      "details": "The paper now records the major scope limits directly. Remaining WARN is scope-limited/incomplete TD-MPC2 spread-normalized evidence, which are explicitly not a paired cross-family replication."
+    },
+    "renderer_provenance": {
+      "status": "PASS",
+      "evidence": [
+        "/Users/stone/efe-audit-evidence-20260915/tom/grid/status.log:1-6 shows PushT gl=egl and other envs gl=osmesa",
+        "/Users/stone/efe-audit-evidence-20260915/tom/grid/queue_n100.txt:1-32 and :2529-2560 show n=100 extension renderer pattern",
+        "/Users/stone/efe-audit-evidence-20260915/integrity_review/INTEGRITY_RECOMPUTE.json:2043-2058 records queue_renderer_by_env",
+        "/Users/stone/efe-audit-evidence-20260915/integrity_review/INTEGRITY_RECOMPUTE.json:2061 records queue_renderer_mismatches=[]",
+        "/Users/stone/efe-audit-evidence-20260915/integrity_review/INTEGRITY_RECOMPUTE.json:2151 records 645 older START lines without renderer fields"
+      ],
+      "details": "Supported renderer statement is mixed renderer: PushT EGL; TwoRoom/Reacher/Cube OSMesa. Do not claim all OSMesa."
+    },
+    "evaluation_type": {
+      "status": "PASS",
+      "classification": "simulation_only / dataset-derived target evaluation"
+    }
+  },
+  "beta_grid": {
+    "base_cells_ok": 3200,
+    "missing_base_cells": 0,
+    "bad_logs": 0,
+    "config_bad": 0,
+    "selected_indices_mismatch_count": 0,
+    "files_in_grid_logs": 3234,
+    "quarantine_log_count": 13,
+    "pusht_collapse_ratio_beta0_over_beta50": {
+      "ratio": 10.54278728606357,
+      "ci": [
+        9.658426966292133,
+        11.594594594594593
+      ],
+      "finite_range": [
+        5.0,
+        45.0
+      ],
+      "zero_denominators": 0
+    },
+    "selected_contrasts": {
+      "pusht|10": {
+        "beta": 10,
+        "ci95_boot": [
+          -55.98,
+          -53.3
+        ],
+        "ci_excludes_zero": true,
+        "delta": -54.66,
+        "env": "pusht",
+        "exceeds_floor": true,
+        "floor": 3.22,
+        "n_pair": 100,
+        "negative_count": 100,
+        "positive_count": 0,
+        "sd_diff": 6.934353071862762,
+        "verdict": "RESOLVED",
+        "zero_count": 0
+      },
+      "pusht|50": {
+        "beta": 50,
+        "ci95_boot": [
+          -79.14,
+          -76.96
+        ],
+        "ci_excludes_zero": true,
+        "delta": -78.06,
+        "env": "pusht",
+        "exceeds_floor": true,
+        "floor": 3.22,
+        "n_pair": 100,
+        "negative_count": 100,
+        "positive_count": 0,
+        "sd_diff": 5.67436197632684,
+        "verdict": "RESOLVED",
+        "zero_count": 0
+      },
+      "reacher|-20": {
+        "beta": -20,
+        "ci95_boot": [
+          1.06,
+          3.66
+        ],
+        "ci_excludes_zero": true,
+        "delta": 2.38,
+        "env": "reacher",
+        "exceeds_floor": false,
+        "floor": 3.72,
+        "n_pair": 100,
+        "negative_count": 31,
+        "positive_count": 57,
+        "sd_diff": 6.7371726228066136,
+        "verdict": "ci-only(<floor)",
+        "zero_count": 12
+      },
+      "reacher|-50": {
+        "beta": -50,
+        "ci95_boot": [
+          1.88,
+          4.8
+        ],
+        "ci_excludes_zero": true,
+        "delta": 3.34,
+        "env": "reacher",
+        "exceeds_floor": false,
+        "floor": 3.72,
+        "n_pair": 100,
+        "negative_count": 25,
+        "positive_count": 65,
+        "sd_diff": 7.601461847712072,
+        "verdict": "ci-only(<floor)",
+        "zero_count": 10
+      },
+      "reacher|-10": {
+        "beta": -10,
+        "ci95_boot": [
+          -0.44,
+          2.14
+        ],
+        "ci_excludes_zero": false,
+        "delta": 0.86,
+        "env": "reacher",
+        "exceeds_floor": false,
+        "floor": 3.72,
+        "n_pair": 100,
+        "negative_count": 41,
+        "positive_count": 44,
+        "sd_diff": 6.625661773694303,
+        "verdict": "n.r.",
+        "zero_count": 15
+      },
+      "pusht|-3": {
+        "beta": -3,
+        "ci95_boot": [
+          0.6,
+          2.22
+        ],
+        "ci_excludes_zero": true,
+        "delta": 1.42,
+        "env": "pusht",
+        "exceeds_floor": false,
+        "floor": 3.22,
+        "n_pair": 100,
+        "negative_count": 26,
+        "positive_count": 53,
+        "sd_diff": 4.063088341235872,
+        "verdict": "ci-only(<floor)",
+        "zero_count": 21
+      },
+      "tworoom|-20": {
+        "beta": -20,
+        "ci95_boot": [
+          -5.44,
+          -3.9
+        ],
+        "ci_excludes_zero": true,
+        "delta": -4.68,
+        "env": "tworoom",
+        "exceeds_floor": true,
+        "floor": 2.88,
+        "n_pair": 100,
+        "negative_count": 83,
+        "positive_count": 9,
+        "sd_diff": 3.941183742599334,
+        "verdict": "RESOLVED",
+        "zero_count": 8
+      },
+      "tworoom|-50": {
+        "beta": -50,
+        "ci95_boot": [
+          -14.56,
+          -12.32
+        ],
+        "ci_excludes_zero": true,
+        "delta": -13.44,
+        "env": "tworoom",
+        "exceeds_floor": true,
+        "floor": 2.88,
+        "n_pair": 100,
+        "negative_count": 98,
+        "positive_count": 0,
+        "sd_diff": 5.742487406704661,
+        "verdict": "RESOLVED",
+        "zero_count": 2
+      },
+      "cube|10": {
+        "beta": 10,
+        "ci95_boot": [
+          -4.46,
+          -2.48
+        ],
+        "ci_excludes_zero": true,
+        "delta": -3.48,
+        "env": "cube",
+        "exceeds_floor": true,
+        "floor": 2.1,
+        "n_pair": 100,
+        "negative_count": 71,
+        "positive_count": 21,
+        "sd_diff": 5.0582066530989565,
+        "verdict": "RESOLVED",
+        "zero_count": 8
+      },
+      "cube|50": {
+        "beta": 50,
+        "ci95_boot": [
+          -14.06,
+          -11.88
+        ],
+        "ci_excludes_zero": true,
+        "delta": -12.98,
+        "env": "cube",
+        "exceeds_floor": true,
+        "floor": 2.1,
+        "n_pair": 100,
+        "negative_count": 100,
+        "positive_count": 0,
+        "sd_diff": 5.501110998900333,
+        "verdict": "RESOLVED",
+        "zero_count": 0
+      }
+    }
+  },
+  "nonbeta_spot_checks": {
+    "td_summary": {
+      "n_tasks": 19,
+      "seeds": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "episodes_per_seed": 30,
+      "mean_retained_pct": 98.94387321387418,
+      "worst_retained_pct": 96.10272331122559,
+      "mean_halt_depth": 3.7878140350877194
+    },
+    "dino_wall_peak": {
+      "depth": 11,
+      "mean": 0.5760000000000001,
+      "sd": 0.05366563145999495,
+      "final": 0.35600000000000004,
+      "relative_decline": 0.3819444444444444,
+      "all_seeds_decline": true,
+      "selection": "post-hoc maximum of common-depth seed means"
+    },
+    "dino_wall_summary": {
+      "wall_ensK5": {
+        "mean": 0.508,
+        "sd": 0.06572670690061995,
+        "mean_depth": 30.0,
+        "paired_pp": 15.2,
+        "paired_ci": [
+          6.669488194407739,
+          23.730511805592258
+        ]
+      },
+      "wall_fixed30": {
+        "mean": 0.35600000000000004,
+        "sd": 0.026076809620810593,
+        "mean_depth": 30.0,
+        "paired_pp": 0.0,
+        "paired_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "wall_halt1e-2": {
+        "mean": 0.364,
+        "sd": 0.043358966777357594,
+        "mean_depth": 29.040000000000003,
+        "paired_pp": 0.7999999999999996,
+        "paired_ci": [
+          -6.354398568940217,
+          7.954398568940217
+        ]
+      },
+      "wall_halt3e-3": {
+        "mean": 0.35600000000000004,
+        "sd": 0.04774934554525328,
+        "mean_depth": 29.792,
+        "paired_pp": 0.0,
+        "paired_ci": [
+          -3.0414432275832692,
+          3.0414432275832692
+        ]
+      }
+    },
+    "per_solve_trace_manifest_from_current_paper": {
+      "complete_traces": 663,
+      "missing_endpoint_only": 404,
+      "total_calls_accounted": 1067,
+      "zero_denominator_calls": 8,
+      "positive_raw_regret_among_zero_denom": 7
+    }
+  },
+  "artifact_checks": {
+    "overleaf_audit_rerun_beta_stats_equal": true,
+    "overleaf_audit_rerun_raw_hash_manifest_equal": true,
+    "input_hash_manifest": "/Users/stone/efe-audit-evidence-20260915/integrity_review/INPUT_HASHES.json",
+    "recompute_json": "/Users/stone/efe-audit-evidence-20260915/integrity_review/INTEGRITY_RECOMPUTE.json",
+    "rerun_beta_stats": "/Users/stone/efe-audit-evidence-20260915/integrity_review/overleaf_audit_rerun/beta_stats.json"
+  },
+  "corrected_issues": [
+    "Seed-count table now says 100 seeds per cell at main.tex:82.",
+    "DINO-WM Wall text now uses recovered cap-30 values at main.tex:294-296 and sections/page_fit_appendix.tex:35.",
+    "TD-MPC2 main-row summary now matches nonbeta_statistics.json at main.tex:184.",
+    "Per-solve regret text now defines denominator handling and all-call/partial-trace scope at main.tex:699-723."
+  ],
+  "remaining_limitations": [
+    "One inline reviewcomment remains in main.tex:892 documenting the incomplete TD-MPC2 spread-normalized columns; surrounding prose already says unequal task subsets prevent direct dose-response comparison, and the marker is hidden in the default clean PDF unless \\ReviewBuild is defined.",
+    "Non-beta claims remain mostly descriptive/small-seed unless an interval or paired design is explicitly stated.",
+    "This audit was performed by a fresh independent Codex sub-agent with fork_turns=none and requested gpt-5.5/xhigh; no Claude or external service was called."
+  ],
+  "reviewer_model": "gpt-5.5",
+  "reviewer_reasoning": "xhigh",
+  "fork_turns": "none",
+  "thread_id": "/root/experiment_integrity"
+}

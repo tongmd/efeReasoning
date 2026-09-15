@@ -1,0 +1,9 @@
+\clearpage
+\section*{Remaining Review Questions after the Data Audit}
+\reviewcomment{The beta grid, primary controller tables, recovered TD-MPC2 and DINO-WM batteries, coverage table, and factorial have new run-level manifests and reproducible aggregators. See the accompanying audit report for exact scope and source hashes; this is not a certification of all historical appendix cells.}
+\reviewcomment{Behavioral start--goal sampling is not established as training-disjoint. Separate held-out evaluation is needed before making generalization claims.}
+\reviewcomment{Original execution-time code, checkpoint, and dataset hashes are incomplete. A current source snapshot cannot reconstruct historical changes.}
+\reviewcomment{The same labeled online condition yields 55.2 and 56.0 in distinct recovered run sets. Visible goal filters and update counts match; the cause is unresolved. Preserve both, and do not infer a protocol difference.}
+\reviewcomment{Target shuffling retains anchor supervision and need not preserve gradient norms. Online-minus-sham measures the effect of target pairing under this control, not pure semantic content.}
+\reviewcomment{Family threshold-selection splits remain undocumented. Shared thresholds are not untouched zero-shot transfer; fixed-reference depths are selected on the evaluation grid.}
+\reviewcomment{The old checkpoint ladder and exploratory sensitivity/guard cells need their own versioned raw-data audit before stronger claims.}

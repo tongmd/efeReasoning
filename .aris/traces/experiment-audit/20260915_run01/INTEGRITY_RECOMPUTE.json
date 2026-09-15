@@ -1,0 +1,2683 @@
+{
+  "auditor": {
+    "date": "2026-09-15",
+    "agent": "fresh independent Codex sub-agent",
+    "thread": "/root/experiment_integrity",
+    "fork_turns": "none",
+    "requested_model": "gpt-5.5",
+    "requested_reasoning_effort": "xhigh",
+    "external_services": "none; no Claude or other external reviewer/service calls"
+  },
+  "experiment_audit": {
+    "dinowm_live": {
+      "exists": true,
+      "files": [
+        {
+          "last_step": 30,
+          "last_success_rate": 0.9,
+          "name": "pusht_fixed30_s1",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.84,
+          "name": "pusht_fixed30_s2",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.88,
+          "name": "pusht_fixed30_s3",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.8,
+          "name": "pusht_fixed30_s4",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.84,
+          "name": "pusht_fixed30_s5",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.88,
+          "name": "pusht_halt1e-2_s1",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.82,
+          "name": "pusht_halt1e-2_s2",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.88,
+          "name": "pusht_halt1e-2_s3",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.84,
+          "name": "pusht_halt1e-2_s4",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.84,
+          "name": "pusht_halt1e-2_s5",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.88,
+          "name": "pusht_halt3e-3_s1",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.82,
+          "name": "pusht_halt3e-3_s2",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.88,
+          "name": "pusht_halt3e-3_s3",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.84,
+          "name": "pusht_halt3e-3_s4",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.84,
+          "name": "pusht_halt3e-3_s5",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.56,
+          "name": "wall_ensK5_s1",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.5,
+          "name": "wall_ensK5_s2",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.56,
+          "name": "wall_ensK5_s3",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.4,
+          "name": "wall_ensK5_s4",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.52,
+          "name": "wall_ensK5_s5",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.34,
+          "name": "wall_fixed30_s1",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.4,
+          "name": "wall_fixed30_s2",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.36,
+          "name": "wall_fixed30_s3",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.34,
+          "name": "wall_fixed30_s4",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.34,
+          "name": "wall_fixed30_s5",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.34,
+          "name": "wall_halt1e-2_s1",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.34,
+          "name": "wall_halt1e-2_s2",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.36,
+          "name": "wall_halt1e-2_s3",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.44,
+          "name": "wall_halt1e-2_s4",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.34,
+          "name": "wall_halt1e-2_s5",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.34,
+          "name": "wall_halt3e-3_s1",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.44,
+          "name": "wall_halt3e-3_s2",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.34,
+          "name": "wall_halt3e-3_s3",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.34,
+          "name": "wall_halt3e-3_s4",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.32,
+          "name": "wall_halt3e-3_s5",
+          "rows": 62
+        }
+      ],
+      "root": "/Users/stone/tongLab/efeReasoning/results/dinowm_wall_pusht",
+      "summary": {
+        "pusht|fixed30": {
+          "mean": 0.852,
+          "n": 5,
+          "sd": 0.038987177379235856,
+          "values": [
+            0.9,
+            0.84,
+            0.88,
+            0.8,
+            0.84
+          ]
+        },
+        "pusht|halt1e-2": {
+          "mean": 0.852,
+          "n": 5,
+          "sd": 0.0268328157299975,
+          "values": [
+            0.88,
+            0.82,
+            0.88,
+            0.84,
+            0.84
+          ]
+        },
+        "pusht|halt3e-3": {
+          "mean": 0.852,
+          "n": 5,
+          "sd": 0.0268328157299975,
+          "values": [
+            0.88,
+            0.82,
+            0.88,
+            0.84,
+            0.84
+          ]
+        },
+        "wall|ensK5": {
+          "mean": 0.508,
+          "n": 5,
+          "sd": 0.06572670690061995,
+          "values": [
+            0.56,
+            0.5,
+            0.56,
+            0.4,
+            0.52
+          ]
+        },
+        "wall|fixed30": {
+          "mean": 0.356,
+          "n": 5,
+          "sd": 0.026076809620810593,
+          "values": [
+            0.34,
+            0.4,
+            0.36,
+            0.34,
+            0.34
+          ]
+        },
+        "wall|halt1e-2": {
+          "mean": 0.364,
+          "n": 5,
+          "sd": 0.04335896677735759,
+          "values": [
+            0.34,
+            0.34,
+            0.36,
+            0.44,
+            0.34
+          ]
+        },
+        "wall|halt3e-3": {
+          "mean": 0.356,
+          "n": 5,
+          "sd": 0.04774934554525328,
+          "values": [
+            0.34,
+            0.44,
+            0.34,
+            0.34,
+            0.32
+          ]
+        }
+      }
+    },
+    "dinowm_origin": {
+      "exists": true,
+      "files": [
+        {
+          "last_step": 30,
+          "last_success_rate": 0.9,
+          "name": "pusht_fixed30_s1",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.84,
+          "name": "pusht_fixed30_s2",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.88,
+          "name": "pusht_fixed30_s3",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.8,
+          "name": "pusht_fixed30_s4",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.84,
+          "name": "pusht_fixed30_s5",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.88,
+          "name": "pusht_halt1e-2_s1",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.82,
+          "name": "pusht_halt1e-2_s2",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.88,
+          "name": "pusht_halt1e-2_s3",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.84,
+          "name": "pusht_halt1e-2_s4",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.84,
+          "name": "pusht_halt1e-2_s5",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.88,
+          "name": "pusht_halt3e-3_s1",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.82,
+          "name": "pusht_halt3e-3_s2",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.88,
+          "name": "pusht_halt3e-3_s3",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.84,
+          "name": "pusht_halt3e-3_s4",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.84,
+          "name": "pusht_halt3e-3_s5",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.56,
+          "name": "wall_ensK5_s1",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.5,
+          "name": "wall_ensK5_s2",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.56,
+          "name": "wall_ensK5_s3",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.4,
+          "name": "wall_ensK5_s4",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.52,
+          "name": "wall_ensK5_s5",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.34,
+          "name": "wall_fixed30_s1",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.4,
+          "name": "wall_fixed30_s2",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.36,
+          "name": "wall_fixed30_s3",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.34,
+          "name": "wall_fixed30_s4",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.34,
+          "name": "wall_fixed30_s5",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.34,
+          "name": "wall_halt1e-2_s1",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.34,
+          "name": "wall_halt1e-2_s2",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.36,
+          "name": "wall_halt1e-2_s3",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.44,
+          "name": "wall_halt1e-2_s4",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.34,
+          "name": "wall_halt1e-2_s5",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.34,
+          "name": "wall_halt3e-3_s1",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.44,
+          "name": "wall_halt3e-3_s2",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.34,
+          "name": "wall_halt3e-3_s3",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.34,
+          "name": "wall_halt3e-3_s4",
+          "rows": 62
+        },
+        {
+          "last_step": 30,
+          "last_success_rate": 0.32,
+          "name": "wall_halt3e-3_s5",
+          "rows": 62
+        }
+      ],
+      "root": "/Users/stone/efeReasoning-code-audit-20260915/results/dinowm_wall_pusht",
+      "summary": {
+        "pusht|fixed30": {
+          "mean": 0.852,
+          "n": 5,
+          "sd": 0.038987177379235856,
+          "values": [
+            0.9,
+            0.84,
+            0.88,
+            0.8,
+            0.84
+          ]
+        },
+        "pusht|halt1e-2": {
+          "mean": 0.852,
+          "n": 5,
+          "sd": 0.0268328157299975,
+          "values": [
+            0.88,
+            0.82,
+            0.88,
+            0.84,
+            0.84
+          ]
+        },
+        "pusht|halt3e-3": {
+          "mean": 0.852,
+          "n": 5,
+          "sd": 0.0268328157299975,
+          "values": [
+            0.88,
+            0.82,
+            0.88,
+            0.84,
+            0.84
+          ]
+        },
+        "wall|ensK5": {
+          "mean": 0.508,
+          "n": 5,
+          "sd": 0.06572670690061995,
+          "values": [
+            0.56,
+            0.5,
+            0.56,
+            0.4,
+            0.52
+          ]
+        },
+        "wall|fixed30": {
+          "mean": 0.356,
+          "n": 5,
+          "sd": 0.026076809620810593,
+          "values": [
+            0.34,
+            0.4,
+            0.36,
+            0.34,
+            0.34
+          ]
+        },
+        "wall|halt1e-2": {
+          "mean": 0.364,
+          "n": 5,
+          "sd": 0.04335896677735759,
+          "values": [
+            0.34,
+            0.34,
+            0.36,
+            0.44,
+            0.34
+          ]
+        },
+        "wall|halt3e-3": {
+          "mean": 0.356,
+          "n": 5,
+          "sd": 0.04774934554525328,
+          "values": [
+            0.34,
+            0.44,
+            0.34,
+            0.34,
+            0.32
+          ]
+        }
+      }
+    },
+    "grid": {
+      "bad_logs": [],
+      "base_cells_ok": 3200,
+      "base_counts": {
+        "cube": {
+          "-10": 100,
+          "-20": 100,
+          "-3": 100,
+          "-50": 100,
+          "0": 100,
+          "10": 100,
+          "3": 100,
+          "50": 100
+        },
+        "pusht": {
+          "-10": 100,
+          "-20": 100,
+          "-3": 100,
+          "-50": 100,
+          "0": 100,
+          "10": 100,
+          "3": 100,
+          "50": 100
+        },
+        "reacher": {
+          "-10": 100,
+          "-20": 100,
+          "-3": 100,
+          "-50": 100,
+          "0": 100,
+          "10": 100,
+          "3": 100,
+          "50": 100
+        },
+        "tworoom": {
+          "-10": 100,
+          "-20": 100,
+          "-3": 100,
+          "-50": 100,
+          "0": 100,
+          "10": 100,
+          "3": 100,
+          "50": 100
+        }
+      },
+      "cell_table": {
+        "cube": {
+          "-10": {
+            "mean": 69.52,
+            "n": 100,
+            "sd": 6.606516525829676
+          },
+          "-20": {
+            "mean": 69.08,
+            "n": 100,
+            "sd": 6.403408183431411
+          },
+          "-3": {
+            "mean": 68.66,
+            "n": 100,
+            "sd": 6.77520732844644
+          },
+          "-50": {
+            "mean": 68.96,
+            "n": 100,
+            "sd": 5.9593233972939705
+          },
+          "0": {
+            "mean": 67.64,
+            "n": 100,
+            "sd": 6.5958664741984085
+          },
+          "10": {
+            "mean": 64.16,
+            "n": 100,
+            "sd": 6.808669458710695
+          },
+          "3": {
+            "mean": 67.58,
+            "n": 100,
+            "sd": 7.425291206070607
+          },
+          "50": {
+            "mean": 54.66,
+            "n": 100,
+            "sd": 6.721321418899829
+          }
+        },
+        "pusht": {
+          "-10": {
+            "mean": 87.42,
+            "n": 100,
+            "sd": 4.19036894786031
+          },
+          "-20": {
+            "mean": 86.4,
+            "n": 100,
+            "sd": 4.644971213662963
+          },
+          "-3": {
+            "mean": 87.66,
+            "n": 100,
+            "sd": 4.866334567332185
+          },
+          "-50": {
+            "mean": 81.72,
+            "n": 100,
+            "sd": 5.109072935731713
+          },
+          "0": {
+            "mean": 86.24,
+            "n": 100,
+            "sd": 4.506157403537358
+          },
+          "10": {
+            "mean": 31.58,
+            "n": 100,
+            "sd": 6.012075390832229
+          },
+          "3": {
+            "mean": 70.12,
+            "n": 100,
+            "sd": 5.796690103983148
+          },
+          "50": {
+            "mean": 8.18,
+            "n": 100,
+            "sd": 3.8359806405595265
+          }
+        },
+        "reacher": {
+          "-10": {
+            "mean": 79.0,
+            "n": 100,
+            "sd": 4.903101471559001
+          },
+          "-20": {
+            "mean": 80.52,
+            "n": 100,
+            "sd": 5.105908639047807
+          },
+          "-3": {
+            "mean": 77.62,
+            "n": 100,
+            "sd": 5.3461588211924775
+          },
+          "-50": {
+            "mean": 81.48,
+            "n": 100,
+            "sd": 5.939901029682586
+          },
+          "0": {
+            "mean": 78.14,
+            "n": 100,
+            "sd": 5.586817094958922
+          },
+          "10": {
+            "mean": 72.4,
+            "n": 100,
+            "sd": 6.388120287540053
+          },
+          "3": {
+            "mean": 76.58,
+            "n": 100,
+            "sd": 5.550830313720388
+          },
+          "50": {
+            "mean": 48.88,
+            "n": 100,
+            "sd": 6.788701248874091
+          }
+        },
+        "tworoom": {
+          "-10": {
+            "mean": 82.36,
+            "n": 100,
+            "sd": 5.7093225199110655
+          },
+          "-20": {
+            "mean": 79.82,
+            "n": 100,
+            "sd": 5.6073184502059625
+          },
+          "-3": {
+            "mean": 83.12,
+            "n": 100,
+            "sd": 5.765238919418674
+          },
+          "-50": {
+            "mean": 71.06,
+            "n": 100,
+            "sd": 6.441375096306155
+          },
+          "0": {
+            "mean": 84.5,
+            "n": 100,
+            "sd": 5.32100848647428
+          },
+          "10": {
+            "mean": 63.88,
+            "n": 100,
+            "sd": 7.252000768857871
+          },
+          "3": {
+            "mean": 76.42,
+            "n": 100,
+            "sd": 6.57694166130137
+          },
+          "50": {
+            "mean": 48.4,
+            "n": 100,
+            "sd": 7.696253844067465
+          }
+        }
+      },
+      "collapse_ratio_beta50": {
+        "cube": {
+          "ci95_boot": [
+            1.2146167557932264,
+            1.2602382725241996
+          ],
+          "mean_beta0": 67.64,
+          "mean_beta50": 54.66,
+          "n_pair": 100,
+          "ratio": 1.2374679839004759
+        },
+        "pusht": {
+          "ci95_boot": [
+            9.647321428571427,
+            11.609625668449198
+          ],
+          "mean_beta0": 86.24,
+          "mean_beta50": 8.18,
+          "n_pair": 100,
+          "ratio": 10.54278728606357
+        },
+        "reacher": {
+          "ci95_boot": [
+            1.551004016064257,
+            1.6487723678734914
+          ],
+          "mean_beta0": 78.14,
+          "mean_beta50": 48.88,
+          "n_pair": 100,
+          "ratio": 1.59860883797054
+        },
+        "tworoom": {
+          "ci95_boot": [
+            1.6946812829882258,
+            1.8011026293469043
+          ],
+          "mean_beta0": 84.5,
+          "mean_beta50": 48.4,
+          "n_pair": 100,
+          "ratio": 1.7458677685950414
+        }
+      },
+      "config_bad": [],
+      "config_examples": [
+        {
+          "cell": "cube_beta-50_s1",
+          "path": "/Users/stone/efe-audit-evidence-20260915/tom/grid/hydra/cube_beta-50_s1/.hydra/config.yaml"
+        },
+        {
+          "cell": "cube_beta-50_s2",
+          "path": "/Users/stone/efe-audit-evidence-20260915/tom/grid/hydra/cube_beta-50_s2/.hydra/config.yaml"
+        },
+        {
+          "cell": "cube_beta-50_s3",
+          "path": "/Users/stone/efe-audit-evidence-20260915/tom/grid/hydra/cube_beta-50_s3/.hydra/config.yaml"
+        },
+        {
+          "cell": "cube_beta-50_s4",
+          "path": "/Users/stone/efe-audit-evidence-20260915/tom/grid/hydra/cube_beta-50_s4/.hydra/config.yaml"
+        },
+        {
+          "cell": "cube_beta-50_s5",
+          "path": "/Users/stone/efe-audit-evidence-20260915/tom/grid/hydra/cube_beta-50_s5/.hydra/config.yaml"
+        },
+        {
+          "cell": "cube_beta-50_s6",
+          "path": "/Users/stone/efe-audit-evidence-20260915/tom/grid/hydra/cube_beta-50_s6/.hydra/config.yaml"
+        },
+        {
+          "cell": "cube_beta-50_s7",
+          "path": "/Users/stone/efe-audit-evidence-20260915/tom/grid/hydra/cube_beta-50_s7/.hydra/config.yaml"
+        },
+        {
+          "cell": "cube_beta-50_s8",
+          "path": "/Users/stone/efe-audit-evidence-20260915/tom/grid/hydra/cube_beta-50_s8/.hydra/config.yaml"
+        }
+      ],
+      "contrasts_vs_beta0": {
+        "cube|-10": {
+          "beta": -10,
+          "ci95_boot": [
+            1.0200000000000002,
+            2.72
+          ],
+          "ci_excludes_zero": true,
+          "delta": 1.8799999999999997,
+          "env": "cube",
+          "exceeds_floor": false,
+          "floor": 2.1,
+          "n_pair": 100,
+          "negative_count": 26,
+          "positive_count": 63,
+          "sd_diff": 4.3467856462615515,
+          "verdict": "ci-only(<floor)",
+          "zero_count": 11
+        },
+        "cube|-20": {
+          "beta": -20,
+          "ci95_boot": [
+            0.6599999999999997,
+            2.24
+          ],
+          "ci_excludes_zero": true,
+          "delta": 1.44,
+          "env": "cube",
+          "exceeds_floor": false,
+          "floor": 2.1,
+          "n_pair": 100,
+          "negative_count": 22,
+          "positive_count": 50,
+          "sd_diff": 4.080800080000158,
+          "verdict": "ci-only(<floor)",
+          "zero_count": 28
+        },
+        "cube|-3": {
+          "beta": -3,
+          "ci95_boot": [
+            0.2999999999999989,
+            1.76
+          ],
+          "ci_excludes_zero": true,
+          "delta": 1.0199999999999996,
+          "env": "cube",
+          "exceeds_floor": false,
+          "floor": 2.1,
+          "n_pair": 100,
+          "negative_count": 24,
+          "positive_count": 55,
+          "sd_diff": 3.744302068449871,
+          "verdict": "ci-only(<floor)",
+          "zero_count": 21
+        },
+        "cube|-50": {
+          "beta": -50,
+          "ci95_boot": [
+            0.4000000000000001,
+            2.22
+          ],
+          "ci_excludes_zero": true,
+          "delta": 1.32,
+          "env": "cube",
+          "exceeds_floor": false,
+          "floor": 2.1,
+          "n_pair": 100,
+          "negative_count": 25,
+          "positive_count": 54,
+          "sd_diff": 4.7415634807966285,
+          "verdict": "ci-only(<floor)",
+          "zero_count": 21
+        },
+        "cube|10": {
+          "beta": 10,
+          "ci95_boot": [
+            -4.46,
+            -2.48
+          ],
+          "ci_excludes_zero": true,
+          "delta": -3.48,
+          "env": "cube",
+          "exceeds_floor": true,
+          "floor": 2.1,
+          "n_pair": 100,
+          "negative_count": 71,
+          "positive_count": 21,
+          "sd_diff": 5.0582066530989565,
+          "verdict": "RESOLVED",
+          "zero_count": 8
+        },
+        "cube|3": {
+          "beta": 3,
+          "ci95_boot": [
+            -0.9399999999999997,
+            0.84
+          ],
+          "ci_excludes_zero": false,
+          "delta": -0.05999999999999993,
+          "env": "cube",
+          "exceeds_floor": false,
+          "floor": 2.1,
+          "n_pair": 100,
+          "negative_count": 44,
+          "positive_count": 37,
+          "sd_diff": 4.6140321768809684,
+          "verdict": "n.r.",
+          "zero_count": 19
+        },
+        "cube|50": {
+          "beta": 50,
+          "ci95_boot": [
+            -14.06,
+            -11.88
+          ],
+          "ci_excludes_zero": true,
+          "delta": -12.98,
+          "env": "cube",
+          "exceeds_floor": true,
+          "floor": 2.1,
+          "n_pair": 100,
+          "negative_count": 100,
+          "positive_count": 0,
+          "sd_diff": 5.501110998900333,
+          "verdict": "RESOLVED",
+          "zero_count": 0
+        },
+        "pusht|-10": {
+          "beta": -10,
+          "ci95_boot": [
+            0.32,
+            2.04
+          ],
+          "ci_excludes_zero": true,
+          "delta": 1.18,
+          "env": "pusht",
+          "exceeds_floor": false,
+          "floor": 3.22,
+          "n_pair": 100,
+          "negative_count": 31,
+          "positive_count": 50,
+          "sd_diff": 4.413889921874382,
+          "verdict": "ci-only(<floor)",
+          "zero_count": 19
+        },
+        "pusht|-20": {
+          "beta": -20,
+          "ci95_boot": [
+            -0.76,
+            1.08
+          ],
+          "ci_excludes_zero": false,
+          "delta": 0.16,
+          "env": "pusht",
+          "exceeds_floor": false,
+          "floor": 3.22,
+          "n_pair": 100,
+          "negative_count": 39,
+          "positive_count": 40,
+          "sd_diff": 4.770955900238463,
+          "verdict": "n.r.",
+          "zero_count": 21
+        },
+        "pusht|-3": {
+          "beta": -3,
+          "ci95_boot": [
+            0.6,
+            2.22
+          ],
+          "ci_excludes_zero": true,
+          "delta": 1.42,
+          "env": "pusht",
+          "exceeds_floor": false,
+          "floor": 3.22,
+          "n_pair": 100,
+          "negative_count": 26,
+          "positive_count": 53,
+          "sd_diff": 4.063088341235872,
+          "verdict": "ci-only(<floor)",
+          "zero_count": 21
+        },
+        "pusht|-50": {
+          "beta": -50,
+          "ci95_boot": [
+            -5.52,
+            -3.5
+          ],
+          "ci_excludes_zero": true,
+          "delta": -4.52,
+          "env": "pusht",
+          "exceeds_floor": true,
+          "floor": 3.22,
+          "n_pair": 100,
+          "negative_count": 75,
+          "positive_count": 16,
+          "sd_diff": 5.17663749528357,
+          "verdict": "RESOLVED",
+          "zero_count": 9
+        },
+        "pusht|10": {
+          "beta": 10,
+          "ci95_boot": [
+            -55.98,
+            -53.3
+          ],
+          "ci_excludes_zero": true,
+          "delta": -54.66,
+          "env": "pusht",
+          "exceeds_floor": true,
+          "floor": 3.22,
+          "n_pair": 100,
+          "negative_count": 100,
+          "positive_count": 0,
+          "sd_diff": 6.934353071862762,
+          "verdict": "RESOLVED",
+          "zero_count": 0
+        },
+        "pusht|3": {
+          "beta": 3,
+          "ci95_boot": [
+            -17.36,
+            -14.9
+          ],
+          "ci_excludes_zero": true,
+          "delta": -16.12,
+          "env": "pusht",
+          "exceeds_floor": true,
+          "floor": 3.22,
+          "n_pair": 100,
+          "negative_count": 100,
+          "positive_count": 0,
+          "sd_diff": 6.323405296630491,
+          "verdict": "RESOLVED",
+          "zero_count": 0
+        },
+        "pusht|50": {
+          "beta": 50,
+          "ci95_boot": [
+            -79.14,
+            -76.96
+          ],
+          "ci_excludes_zero": true,
+          "delta": -78.06,
+          "env": "pusht",
+          "exceeds_floor": true,
+          "floor": 3.22,
+          "n_pair": 100,
+          "negative_count": 100,
+          "positive_count": 0,
+          "sd_diff": 5.67436197632684,
+          "verdict": "RESOLVED",
+          "zero_count": 0
+        },
+        "reacher|-10": {
+          "beta": -10,
+          "ci95_boot": [
+            -0.44,
+            2.14
+          ],
+          "ci_excludes_zero": false,
+          "delta": 0.86,
+          "env": "reacher",
+          "exceeds_floor": false,
+          "floor": 3.72,
+          "n_pair": 100,
+          "negative_count": 41,
+          "positive_count": 44,
+          "sd_diff": 6.625661773694303,
+          "verdict": "n.r.",
+          "zero_count": 15
+        },
+        "reacher|-20": {
+          "beta": -20,
+          "ci95_boot": [
+            1.06,
+            3.66
+          ],
+          "ci_excludes_zero": true,
+          "delta": 2.38,
+          "env": "reacher",
+          "exceeds_floor": false,
+          "floor": 3.72,
+          "n_pair": 100,
+          "negative_count": 31,
+          "positive_count": 57,
+          "sd_diff": 6.7371726228066136,
+          "verdict": "ci-only(<floor)",
+          "zero_count": 12
+        },
+        "reacher|-3": {
+          "beta": -3,
+          "ci95_boot": [
+            -1.8,
+            0.76
+          ],
+          "ci_excludes_zero": false,
+          "delta": -0.52,
+          "env": "reacher",
+          "exceeds_floor": false,
+          "floor": 3.72,
+          "n_pair": 100,
+          "negative_count": 49,
+          "positive_count": 39,
+          "sd_diff": 6.591209327888199,
+          "verdict": "n.r.",
+          "zero_count": 12
+        },
+        "reacher|-50": {
+          "beta": -50,
+          "ci95_boot": [
+            1.88,
+            4.8
+          ],
+          "ci_excludes_zero": true,
+          "delta": 3.34,
+          "env": "reacher",
+          "exceeds_floor": false,
+          "floor": 3.72,
+          "n_pair": 100,
+          "negative_count": 25,
+          "positive_count": 65,
+          "sd_diff": 7.601461847712072,
+          "verdict": "ci-only(<floor)",
+          "zero_count": 10
+        },
+        "reacher|10": {
+          "beta": 10,
+          "ci95_boot": [
+            -7.24,
+            -4.32
+          ],
+          "ci_excludes_zero": true,
+          "delta": -5.74,
+          "env": "reacher",
+          "exceeds_floor": true,
+          "floor": 3.72,
+          "n_pair": 100,
+          "negative_count": 75,
+          "positive_count": 20,
+          "sd_diff": 7.513785310811701,
+          "verdict": "RESOLVED",
+          "zero_count": 5
+        },
+        "reacher|3": {
+          "beta": 3,
+          "ci95_boot": [
+            -2.8,
+            -0.34
+          ],
+          "ci_excludes_zero": true,
+          "delta": -1.56,
+          "env": "reacher",
+          "exceeds_floor": false,
+          "floor": 3.72,
+          "n_pair": 100,
+          "negative_count": 54,
+          "positive_count": 30,
+          "sd_diff": 6.366452479341786,
+          "verdict": "ci-only(<floor)",
+          "zero_count": 16
+        },
+        "reacher|50": {
+          "beta": 50,
+          "ci95_boot": [
+            -31.04,
+            -27.54
+          ],
+          "ci_excludes_zero": true,
+          "delta": -29.26,
+          "env": "reacher",
+          "exceeds_floor": true,
+          "floor": 3.72,
+          "n_pair": 100,
+          "negative_count": 100,
+          "positive_count": 0,
+          "sd_diff": 8.856453448009969,
+          "verdict": "RESOLVED",
+          "zero_count": 0
+        },
+        "tworoom|-10": {
+          "beta": -10,
+          "ci95_boot": [
+            -2.9,
+            -1.38
+          ],
+          "ci_excludes_zero": true,
+          "delta": -2.14,
+          "env": "tworoom",
+          "exceeds_floor": false,
+          "floor": 2.88,
+          "n_pair": 100,
+          "negative_count": 64,
+          "positive_count": 22,
+          "sd_diff": 3.837665536192122,
+          "verdict": "ci-only(<floor)",
+          "zero_count": 14
+        },
+        "tworoom|-20": {
+          "beta": -20,
+          "ci95_boot": [
+            -5.44,
+            -3.9
+          ],
+          "ci_excludes_zero": true,
+          "delta": -4.68,
+          "env": "tworoom",
+          "exceeds_floor": true,
+          "floor": 2.88,
+          "n_pair": 100,
+          "negative_count": 83,
+          "positive_count": 9,
+          "sd_diff": 3.941183742599334,
+          "verdict": "RESOLVED",
+          "zero_count": 8
+        },
+        "tworoom|-3": {
+          "beta": -3,
+          "ci95_boot": [
+            -2.04,
+            -0.68
+          ],
+          "ci_excludes_zero": true,
+          "delta": -1.38,
+          "env": "tworoom",
+          "exceeds_floor": false,
+          "floor": 2.88,
+          "n_pair": 100,
+          "negative_count": 55,
+          "positive_count": 21,
+          "sd_diff": 3.5011686360673657,
+          "verdict": "ci-only(<floor)",
+          "zero_count": 24
+        },
+        "tworoom|-50": {
+          "beta": -50,
+          "ci95_boot": [
+            -14.56,
+            -12.32
+          ],
+          "ci_excludes_zero": true,
+          "delta": -13.44,
+          "env": "tworoom",
+          "exceeds_floor": true,
+          "floor": 2.88,
+          "n_pair": 100,
+          "negative_count": 98,
+          "positive_count": 0,
+          "sd_diff": 5.742487406704661,
+          "verdict": "RESOLVED",
+          "zero_count": 2
+        },
+        "tworoom|10": {
+          "beta": 10,
+          "ci95_boot": [
+            -21.94,
+            -19.36
+          ],
+          "ci_excludes_zero": true,
+          "delta": -20.62,
+          "env": "tworoom",
+          "exceeds_floor": true,
+          "floor": 2.88,
+          "n_pair": 100,
+          "negative_count": 100,
+          "positive_count": 0,
+          "sd_diff": 6.554788518728314,
+          "verdict": "RESOLVED",
+          "zero_count": 0
+        },
+        "tworoom|3": {
+          "beta": 3,
+          "ci95_boot": [
+            -9.08,
+            -7.08
+          ],
+          "ci_excludes_zero": true,
+          "delta": -8.08,
+          "env": "tworoom",
+          "exceeds_floor": true,
+          "floor": 2.88,
+          "n_pair": 100,
+          "negative_count": 96,
+          "positive_count": 1,
+          "sd_diff": 5.147677715104731,
+          "verdict": "RESOLVED",
+          "zero_count": 3
+        },
+        "tworoom|50": {
+          "beta": 50,
+          "ci95_boot": [
+            -37.7,
+            -34.52
+          ],
+          "ci_excludes_zero": true,
+          "delta": -36.1,
+          "env": "tworoom",
+          "exceeds_floor": true,
+          "floor": 2.88,
+          "n_pair": 100,
+          "negative_count": 100,
+          "positive_count": 0,
+          "sd_diff": 8.235792786871391,
+          "verdict": "RESOLVED",
+          "zero_count": 0
+        }
+      },
+      "duplicate_base_names": [],
+      "files_in_grid_logs": 3234,
+      "floors": {
+        "cube": {
+          "max_observed_replicate_range": 5.999999999999993,
+          "paper_floor": 2.1
+        },
+        "pusht": {
+          "max_observed_replicate_range": 12.0,
+          "paper_floor": 3.22
+        },
+        "reacher": {
+          "max_observed_replicate_range": 10.0,
+          "paper_floor": 3.72
+        },
+        "tworoom": {
+          "max_observed_replicate_range": 10.0,
+          "paper_floor": 2.88
+        }
+      },
+      "missing_base_cells": [],
+      "osmesa_control_logs": [
+        {
+          "beta": 10,
+          "computed_success_rate": 42.0,
+          "env": "pusht",
+          "episode_count": 50,
+          "episode_successes_line": 124,
+          "kind": "osmesa_control",
+          "path": "/Users/stone/efe-audit-evidence-20260915/tom/grid/logs/pusht_beta10_s1_osmesa.log",
+          "seed": 1,
+          "selected_indices_line": 116,
+          "status": "OK",
+          "success_rate": 42.0,
+          "success_rate_line": 124,
+          "valid_start_count": 1869611,
+          "valid_start_line": 115
+        },
+        {
+          "beta": 10,
+          "computed_success_rate": 28.0,
+          "env": "pusht",
+          "episode_count": 50,
+          "episode_successes_line": 124,
+          "kind": "osmesa_control",
+          "path": "/Users/stone/efe-audit-evidence-20260915/tom/grid/logs/pusht_beta10_s2_osmesa.log",
+          "seed": 2,
+          "selected_indices_line": 116,
+          "status": "OK",
+          "success_rate": 28.000000000000004,
+          "success_rate_line": 124,
+          "valid_start_count": 1869611,
+          "valid_start_line": 115
+        },
+        {
+          "beta": 50,
+          "computed_success_rate": 16.0,
+          "env": "pusht",
+          "episode_count": 50,
+          "episode_successes_line": 126,
+          "kind": "osmesa_control",
+          "path": "/Users/stone/efe-audit-evidence-20260915/tom/grid/logs/pusht_beta50_s1_osmesa.log",
+          "seed": 1,
+          "selected_indices_line": 118,
+          "status": "OK",
+          "success_rate": 16.0,
+          "success_rate_line": 126,
+          "valid_start_count": 1869611,
+          "valid_start_line": 117
+        },
+        {
+          "beta": 50,
+          "computed_success_rate": 10.0,
+          "env": "pusht",
+          "episode_count": 50,
+          "episode_successes_line": 126,
+          "kind": "osmesa_control",
+          "path": "/Users/stone/efe-audit-evidence-20260915/tom/grid/logs/pusht_beta50_s2_osmesa.log",
+          "seed": 2,
+          "selected_indices_line": 118,
+          "status": "OK",
+          "success_rate": 10.0,
+          "success_rate_line": 126,
+          "valid_start_count": 1869611,
+          "valid_start_line": 117
+        }
+      ],
+      "other_log_names": [],
+      "plus_beta_monotonicity": {
+        "cube": {
+          "point_estimate_monotone_decreasing": true,
+          "steps": [
+            {
+              "ci95_boot": [
+                -0.9399999999999997,
+                0.84
+              ],
+              "delta": -0.05999999999999993,
+              "from": 0,
+              "n_pair": 100,
+              "to": 3
+            },
+            {
+              "ci95_boot": [
+                -4.460000000000001,
+                -2.4000000000000004
+              ],
+              "delta": -3.4200000000000004,
+              "from": 3,
+              "n_pair": 100,
+              "to": 10
+            },
+            {
+              "ci95_boot": [
+                -10.48,
+                -8.52
+              ],
+              "delta": -9.5,
+              "from": 10,
+              "n_pair": 100,
+              "to": 50
+            }
+          ]
+        },
+        "pusht": {
+          "point_estimate_monotone_decreasing": true,
+          "steps": [
+            {
+              "ci95_boot": [
+                -17.36,
+                -14.9
+              ],
+              "delta": -16.12,
+              "from": 0,
+              "n_pair": 100,
+              "to": 3
+            },
+            {
+              "ci95_boot": [
+                -40.04,
+                -37.04
+              ],
+              "delta": -38.54,
+              "from": 3,
+              "n_pair": 100,
+              "to": 10
+            },
+            {
+              "ci95_boot": [
+                -24.64,
+                -22.2
+              ],
+              "delta": -23.4,
+              "from": 10,
+              "n_pair": 100,
+              "to": 50
+            }
+          ]
+        },
+        "reacher": {
+          "point_estimate_monotone_decreasing": true,
+          "steps": [
+            {
+              "ci95_boot": [
+                -2.8,
+                -0.34
+              ],
+              "delta": -1.56,
+              "from": 0,
+              "n_pair": 100,
+              "to": 3
+            },
+            {
+              "ci95_boot": [
+                -5.6,
+                -2.76
+              ],
+              "delta": -4.18,
+              "from": 3,
+              "n_pair": 100,
+              "to": 10
+            },
+            {
+              "ci95_boot": [
+                -25.12,
+                -21.92
+              ],
+              "delta": -23.52,
+              "from": 10,
+              "n_pair": 100,
+              "to": 50
+            }
+          ]
+        },
+        "tworoom": {
+          "point_estimate_monotone_decreasing": true,
+          "steps": [
+            {
+              "ci95_boot": [
+                -9.08,
+                -7.08
+              ],
+              "delta": -8.08,
+              "from": 0,
+              "n_pair": 100,
+              "to": 3
+            },
+            {
+              "ci95_boot": [
+                -13.86,
+                -11.2
+              ],
+              "delta": -12.54,
+              "from": 3,
+              "n_pair": 100,
+              "to": 10
+            },
+            {
+              "ci95_boot": [
+                -17.18,
+                -13.78
+              ],
+              "delta": -15.48,
+              "from": 10,
+              "n_pair": 100,
+              "to": 50
+            }
+          ]
+        }
+      },
+      "replicate_group_count": 30,
+      "replicate_summary": {
+        "cube": {
+          "groups": [
+            {
+              "beta": 0,
+              "env": "cube",
+              "n": 6,
+              "range": 5.999999999999993,
+              "sd": 2.0976176963403024,
+              "seed": 1,
+              "values": [
+                54.0,
+                52.0,
+                56.00000000000001,
+                54.0,
+                57.99999999999999,
+                56.00000000000001
+              ]
+            }
+          ],
+          "max_range": 5.999999999999993,
+          "mean_range": 5.999999999999993,
+          "n_groups": 1
+        },
+        "pusht": {
+          "groups": [
+            {
+              "beta": 0,
+              "env": "pusht",
+              "n": 6,
+              "range": 12.0,
+              "sd": 4.381780460041329,
+              "seed": 1,
+              "values": [
+                86.0,
+                78.0,
+                90.0,
+                84.0,
+                86.0,
+                80.0
+              ]
+            },
+            {
+              "beta": 50,
+              "env": "pusht",
+              "n": 6,
+              "range": 6.0,
+              "sd": 2.0655911179772892,
+              "seed": 1,
+              "values": [
+                4.0,
+                10.0,
+                6.0,
+                6.0,
+                6.0,
+                8.0
+              ]
+            }
+          ],
+          "max_range": 12.0,
+          "mean_range": 9.0,
+          "n_groups": 2
+        },
+        "reacher": {
+          "groups": [
+            {
+              "beta": 0,
+              "env": "reacher",
+              "n": 6,
+              "range": 10.0,
+              "sd": 3.723797345005051,
+              "seed": 1,
+              "values": [
+                90.0,
+                82.0,
+                80.0,
+                82.0,
+                80.0,
+                82.0
+              ]
+            }
+          ],
+          "max_range": 10.0,
+          "mean_range": 10.0,
+          "n_groups": 1
+        },
+        "tworoom": {
+          "groups": [
+            {
+              "beta": 0,
+              "env": "tworoom",
+              "n": 6,
+              "range": 2.0,
+              "sd": 1.0327955589886446,
+              "seed": 1,
+              "values": [
+                94.0,
+                92.0,
+                94.0,
+                94.0,
+                92.0,
+                94.0
+              ]
+            },
+            {
+              "beta": 50,
+              "env": "tworoom",
+              "n": 6,
+              "range": 10.0,
+              "sd": 4.732863826479693,
+              "seed": 1,
+              "values": [
+                52.0,
+                54.0,
+                44.0,
+                54.0,
+                52.0,
+                44.0
+              ]
+            }
+          ],
+          "max_range": 10.0,
+          "mean_range": 6.0,
+          "n_groups": 2
+        }
+      },
+      "selected_indices_mismatch_count": 0,
+      "selected_indices_mismatches": [],
+      "selected_indices_missing": [],
+      "selected_indices_missing_count": 0,
+      "valid_start_counts": {
+        "cube": [
+          1760000
+        ],
+        "pusht": [
+          1869611
+        ],
+        "reacher": [
+          1760000
+        ],
+        "tworoom": [
+          670809
+        ]
+      }
+    },
+    "results_csv": {
+      "by_env_kind": {
+        "cube|": 48,
+        "pusht|": 71,
+        "reacher|": 56,
+        "tworoom|": 54
+      },
+      "columns": [
+        "env",
+        "config",
+        "seed",
+        "success",
+        "mean_iters",
+        "name"
+      ],
+      "envs": [
+        "cube",
+        "pusht",
+        "reacher",
+        "tworoom"
+      ],
+      "exists": true,
+      "first_rows": [
+        {
+          "config": "adaCost",
+          "env": "cube",
+          "mean_iters": "28.861538461538462",
+          "name": "cube_adaCost",
+          "seed": "42",
+          "success": "70.0"
+        },
+        {
+          "config": "adaCost",
+          "env": "cube",
+          "mean_iters": "27.931506849315067",
+          "name": "cube_adaCost_s1",
+          "seed": "1",
+          "success": "57.99999999999999"
+        },
+        {
+          "config": "adaCost",
+          "env": "cube",
+          "mean_iters": "27.55072463768116",
+          "name": "cube_adaCost_s2",
+          "seed": "2",
+          "success": "62.0"
+        },
+        {
+          "config": "adaEFE",
+          "env": "cube",
+          "mean_iters": "29.16923076923077",
+          "name": "cube_adaEFE",
+          "seed": "42",
+          "success": "72.0"
+        },
+        {
+          "config": "beta-10",
+          "env": "cube",
+          "mean_iters": "",
+          "name": "cube_beta-10",
+          "seed": "42",
+          "success": "70.0"
+        }
+      ],
+      "kinds": [
+        ""
+      ],
+      "path": "/Users/stone/tongLab/efeReasoning/results/results.csv",
+      "rows": 229
+    },
+    "status_and_queues": {
+      "queue_config_mismatches": [],
+      "queue_entries": 2634,
+      "queue_entries_by_file": {
+        "grid_queue.txt": 74,
+        "queue_n100.txt": 2560
+      },
+      "queue_first_entries": [
+        {
+          "beta": -50,
+          "env": "tworoom",
+          "job": "tworoom_beta-50_s1",
+          "line": 1,
+          "overrides": "evaluator=efe evaluator.beta=-50 seed=1",
+          "policy": "tworooms/lewm",
+          "queue_file": "grid_queue.txt",
+          "renderer": "osmesa",
+          "seed": 1
+        },
+        {
+          "beta": -50,
+          "env": "pusht",
+          "job": "pusht_beta-50_s1",
+          "line": 2,
+          "overrides": "evaluator=efe evaluator.beta=-50 seed=1",
+          "policy": "pusht/lewm",
+          "queue_file": "grid_queue.txt",
+          "renderer": "egl",
+          "seed": 1
+        },
+        {
+          "beta": -50,
+          "env": "reacher",
+          "job": "reacher_beta-50_s1",
+          "line": 3,
+          "overrides": "evaluator=efe evaluator.beta=-50 seed=1",
+          "policy": "reacher/lewm",
+          "queue_file": "grid_queue.txt",
+          "renderer": "osmesa",
+          "seed": 1
+        },
+        {
+          "beta": -50,
+          "env": "cube",
+          "job": "cube_beta-50_s1",
+          "line": 4,
+          "overrides": "evaluator=efe evaluator.beta=-50 seed=1",
+          "policy": "cube/lewm",
+          "queue_file": "grid_queue.txt",
+          "renderer": "osmesa",
+          "seed": 1
+        },
+        {
+          "beta": -50,
+          "env": "tworoom",
+          "job": "tworoom_beta-50_s2",
+          "line": 5,
+          "overrides": "evaluator=efe evaluator.beta=-50 seed=2",
+          "policy": "tworooms/lewm",
+          "queue_file": "grid_queue.txt",
+          "renderer": "osmesa",
+          "seed": 2
+        },
+        {
+          "beta": -50,
+          "env": "pusht",
+          "job": "pusht_beta-50_s2",
+          "line": 6,
+          "overrides": "evaluator=efe evaluator.beta=-50 seed=2",
+          "policy": "pusht/lewm",
+          "queue_file": "grid_queue.txt",
+          "renderer": "egl",
+          "seed": 2
+        },
+        {
+          "beta": -50,
+          "env": "reacher",
+          "job": "reacher_beta-50_s2",
+          "line": 7,
+          "overrides": "evaluator=efe evaluator.beta=-50 seed=2",
+          "policy": "reacher/lewm",
+          "queue_file": "grid_queue.txt",
+          "renderer": "osmesa",
+          "seed": 2
+        },
+        {
+          "beta": -50,
+          "env": "cube",
+          "job": "cube_beta-50_s2",
+          "line": 8,
+          "overrides": "evaluator=efe evaluator.beta=-50 seed=2",
+          "policy": "cube/lewm",
+          "queue_file": "grid_queue.txt",
+          "renderer": "osmesa",
+          "seed": 2
+        }
+      ],
+      "queue_last_entries": [
+        {
+          "beta": -50,
+          "env": "tworoom",
+          "job": "tworoom_beta-50_s100",
+          "line": 2553,
+          "overrides": "evaluator=efe evaluator.beta=-50 seed=100",
+          "policy": "tworooms/lewm",
+          "queue_file": "queue_n100.txt",
+          "renderer": "osmesa",
+          "seed": 100
+        },
+        {
+          "beta": -50,
+          "env": "pusht",
+          "job": "pusht_beta-50_s100",
+          "line": 2554,
+          "overrides": "evaluator=efe evaluator.beta=-50 seed=100",
+          "policy": "pusht/lewm",
+          "queue_file": "queue_n100.txt",
+          "renderer": "egl",
+          "seed": 100
+        },
+        {
+          "beta": -50,
+          "env": "reacher",
+          "job": "reacher_beta-50_s100",
+          "line": 2555,
+          "overrides": "evaluator=efe evaluator.beta=-50 seed=100",
+          "policy": "reacher/lewm",
+          "queue_file": "queue_n100.txt",
+          "renderer": "osmesa",
+          "seed": 100
+        },
+        {
+          "beta": -50,
+          "env": "cube",
+          "job": "cube_beta-50_s100",
+          "line": 2556,
+          "overrides": "evaluator=efe evaluator.beta=-50 seed=100",
+          "policy": "cube/lewm",
+          "queue_file": "queue_n100.txt",
+          "renderer": "osmesa",
+          "seed": 100
+        },
+        {
+          "beta": 50,
+          "env": "tworoom",
+          "job": "tworoom_beta50_s100",
+          "line": 2557,
+          "overrides": "evaluator=efe evaluator.beta=50 seed=100",
+          "policy": "tworooms/lewm",
+          "queue_file": "queue_n100.txt",
+          "renderer": "osmesa",
+          "seed": 100
+        },
+        {
+          "beta": 50,
+          "env": "pusht",
+          "job": "pusht_beta50_s100",
+          "line": 2558,
+          "overrides": "evaluator=efe evaluator.beta=50 seed=100",
+          "policy": "pusht/lewm",
+          "queue_file": "queue_n100.txt",
+          "renderer": "egl",
+          "seed": 100
+        },
+        {
+          "beta": 50,
+          "env": "reacher",
+          "job": "reacher_beta50_s100",
+          "line": 2559,
+          "overrides": "evaluator=efe evaluator.beta=50 seed=100",
+          "policy": "reacher/lewm",
+          "queue_file": "queue_n100.txt",
+          "renderer": "osmesa",
+          "seed": 100
+        },
+        {
+          "beta": 50,
+          "env": "cube",
+          "job": "cube_beta50_s100",
+          "line": 2560,
+          "overrides": "evaluator=efe evaluator.beta=50 seed=100",
+          "policy": "cube/lewm",
+          "queue_file": "queue_n100.txt",
+          "renderer": "osmesa",
+          "seed": 100
+        }
+      ],
+      "queue_renderer_by_env": {
+        "cube": {
+          "osmesa": 656
+        },
+        "pusht": {
+          "egl": 654
+        },
+        "reacher": {
+          "osmesa": 662
+        },
+        "tworoom": {
+          "osmesa": 662
+        }
+      },
+      "queue_renderer_counts": {
+        "egl": 654,
+        "osmesa": 1980
+      },
+      "queue_renderer_mismatches": [],
+      "status_done_count": 3235,
+      "status_duplicate_start_jobs_count": 42,
+      "status_duplicate_start_jobs_first20": [
+        [
+          "pusht_beta-50_s1",
+          2
+        ],
+        [
+          "pusht_beta-50_s2",
+          2
+        ],
+        [
+          "pusht_beta-50_s3",
+          2
+        ],
+        [
+          "pusht_beta-50_s4",
+          2
+        ],
+        [
+          "pusht_beta-20_s2",
+          2
+        ],
+        [
+          "pusht_beta-20_s3",
+          2
+        ],
+        [
+          "pusht_beta-20_s4",
+          2
+        ],
+        [
+          "pusht_beta-3_s3",
+          2
+        ],
+        [
+          "pusht_beta-3_s4",
+          2
+        ],
+        [
+          "pusht_beta3_s1",
+          2
+        ],
+        [
+          "pusht_beta3_s2",
+          2
+        ],
+        [
+          "pusht_beta3_s3",
+          2
+        ],
+        [
+          "pusht_beta3_s4",
+          2
+        ],
+        [
+          "cube_beta-20_s1",
+          2
+        ],
+        [
+          "cube_beta-20_s2",
+          2
+        ],
+        [
+          "cube_beta-20_s3",
+          2
+        ],
+        [
+          "cube_beta-20_s4",
+          2
+        ],
+        [
+          "cube_beta-20_s5",
+          2
+        ],
+        [
+          "cube_beta-20_s6",
+          2
+        ],
+        [
+          "cube_beta-20_s7",
+          2
+        ]
+      ],
+      "status_lines": 10354,
+      "status_log_path": "/Users/stone/efe-audit-evidence-20260915/tom/grid/status.log",
+      "status_renderer_mismatches": [],
+      "status_start_count": 3278,
+      "status_start_with_renderer_count": 2631,
+      "status_start_without_renderer_count": 645
+    },
+    "tdmpc2_live": {
+      "counts": {
+        "fixed": 304,
+        "halt": 228,
+        "other": 19,
+        "spreadnorm": 76
+      },
+      "exists": true,
+      "parse_errors": [],
+      "root": "/Users/stone/tongLab/efeReasoning/results/tdmpc2_30ep",
+      "tasks_by_arm": {
+        "fixed": 19,
+        "halt": 19,
+        "spreadnorm": 19
+      }
+    },
+    "tdmpc2_origin": {
+      "counts": {
+        "fixed": 304,
+        "halt": 228,
+        "other": 19,
+        "spreadnorm": 76
+      },
+      "exists": true,
+      "parse_errors": [],
+      "root": "/Users/stone/efeReasoning-code-audit-20260915/results/tdmpc2_30ep",
+      "tasks_by_arm": {
+        "fixed": 19,
+        "halt": 19,
+        "spreadnorm": 19
+      }
+    }
+  },
+  "line_references": {
+    "adaptive_cost_called": 142,
+    "adaptive_halt_condition": 262,
+    "efe_cost_return": 99,
+    "efe_epistemic_var": 76,
+    "efe_pragmatic": 70,
+    "eval_dataset_load": 66,
+    "eval_metrics_print": 156,
+    "eval_world_evaluate": 145,
+    "online_adapter_observe": 265,
+    "online_adapter_task_loss": 354,
+    "online_eval_evaluate": 223
+  },
+  "paper_claim_checks": [
+    {
+      "claim_id": "C001",
+      "details": "Current Overleaf configuration table states 100 dose-response seeds, matching the raw live base grid with 100 OK logs per environment/beta cell.",
+      "evidence_value": {
+        "cube": {
+          "-10": 100,
+          "-20": 100,
+          "-3": 100,
+          "-50": 100,
+          "0": 100,
+          "10": 100,
+          "3": 100,
+          "50": 100
+        },
+        "pusht": {
+          "-10": 100,
+          "-20": 100,
+          "-3": 100,
+          "-50": 100,
+          "0": 100,
+          "10": 100,
+          "3": 100,
+          "50": 100
+        },
+        "reacher": {
+          "-10": 100,
+          "-20": 100,
+          "-3": 100,
+          "-50": 100,
+          "0": 100,
+          "10": 100,
+          "3": 100,
+          "50": 100
+        },
+        "tworoom": {
+          "-10": 100,
+          "-20": 100,
+          "-3": 100,
+          "-50": 100,
+          "0": 100,
+          "10": 100,
+          "3": 100,
+          "50": 100
+        }
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:82",
+      "paper_text": "Dose-response seeds per cell & 100",
+      "paper_value": "100 seeds per cell",
+      "status": "exact_match"
+    },
+    {
+      "claim_id": "C002",
+      "details": "The base inventory is exactly 4 envs x 8 betas x 100 seeds = 3200 OK cells. Extra files are replicates/osmesa controls rather than duplicate base cells.",
+      "evidence_value": {
+        "base_cells_ok": 3200,
+        "missing": 0,
+        "other_logs": []
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:169 and /Users/stone/efeReasoning-overleaf-codex-20260915/sections/page_fit_appendix.tex:28",
+      "paper_text": "The dose grid uses 100 paired seeds per cell; audited sweep uses 100 seeds per cell, 50 episodes each",
+      "paper_value": "100 paired seeds per cell, 50 episodes each",
+      "status": "exact_match"
+    },
+    {
+      "claim_id": "C003",
+      "details": "All values match raw recomputation to one decimal; ratio rounds to 10.5x.",
+      "evidence_value": {
+        "beta0": 86.24,
+        "beta10": 31.58,
+        "beta50": 8.18,
+        "ci": [
+          9.647321428571427,
+          11.609625668449198
+        ],
+        "ratio": 10.54278728606357
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:176",
+      "paper_text": "PushT success, beta=0,+10,+50: 86.2%,31.6%,8.2%; pooled collapse ~10.5x",
+      "paper_value": {
+        "beta0": 86.2,
+        "beta10": 31.6,
+        "beta50": 8.2,
+        "ratio": 10.5
+      },
+      "status": "rounding_ok"
+    },
+    {
+      "claim_id": "C004",
+      "details": "The range matches the raw paired deltas rounded to one decimal.",
+      "evidence_value": {
+        "by_env": {
+          "cube": -3.48,
+          "pusht": -54.66,
+          "reacher": -5.74,
+          "tworoom": -20.62
+        },
+        "max": -3.48,
+        "min": -54.66
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:177",
+      "paper_text": "Positive beta=+10, across environments: -3.5 to -54.7 pp",
+      "paper_value": "-3.5 to -54.7 pp",
+      "status": "rounding_ok"
+    },
+    {
+      "claim_id": "C005",
+      "details": "The range matches the raw paired deltas rounded to one decimal.",
+      "evidence_value": {
+        "by_env": {
+          "cube": -12.98,
+          "pusht": -78.06,
+          "reacher": -29.26,
+          "tworoom": -36.1
+        },
+        "max": -12.98,
+        "min": -78.06
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:178",
+      "paper_text": "Positive beta=+50, across environments: -13.0 to -78.1 pp",
+      "paper_value": "-13.0 to -78.1 pp",
+      "status": "rounding_ok"
+    },
+    {
+      "claim_id": "C006",
+      "details": "The point estimates match the raw recomputation. The regenerated Overleaf beta_stats.json reports both contrasts positive after exploratory Holm adjustment.",
+      "evidence_value": {
+        "-20": {
+          "beta": -20,
+          "ci95_boot": [
+            1.06,
+            3.66
+          ],
+          "ci_excludes_zero": true,
+          "delta": 2.38,
+          "env": "reacher",
+          "exceeds_floor": false,
+          "floor": 3.72,
+          "n_pair": 100,
+          "negative_count": 31,
+          "positive_count": 57,
+          "sd_diff": 6.7371726228066136,
+          "verdict": "ci-only(<floor)",
+          "zero_count": 12
+        },
+        "-50": {
+          "beta": -50,
+          "ci95_boot": [
+            1.88,
+            4.8
+          ],
+          "ci_excludes_zero": true,
+          "delta": 3.34,
+          "env": "reacher",
+          "exceeds_floor": false,
+          "floor": 3.72,
+          "n_pair": 100,
+          "negative_count": 25,
+          "positive_count": 65,
+          "sd_diff": 7.601461847712072,
+          "verdict": "ci-only(<floor)",
+          "zero_count": 10
+        }
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:179 and /Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:191",
+      "paper_text": "Reacher beta=-20,-50: +2.38, +3.34 pp; 3--4% relative; Positive after Holm adjustment",
+      "paper_value": {
+        "-20": 2.38,
+        "-50": 3.34
+      },
+      "status": "rounding_ok"
+    },
+    {
+      "claim_id": "C007",
+      "details": "The paper reports the paired t interval from audit/beta_stats.json, not the independent bootstrap sensitivity interval. Values match the current beta audit artifact after displayed rounding.",
+      "evidence_value": {
+        "beta": -10,
+        "bootstrap_ci": [
+          -0.44,
+          2.16
+        ],
+        "delta": 0.86,
+        "env": "reacher",
+        "historical_gate": false,
+        "holm_p_28": 0.7892356695949139,
+        "mean": 79.0,
+        "n": 100,
+        "p": 0.19730891739872847,
+        "s1_20": {
+          "bootstrap_ci": [
+            -0.3,
+            4.9
+          ],
+          "delta": 2.4,
+          "p": 0.09843222291259666,
+          "sd_diff": 6.176355593799035,
+          "t_ci": [
+            -0.4906233970702054,
+            5.290623397070205
+          ]
+        },
+        "s21_100": {
+          "bootstrap_ci": [
+            -0.925,
+            1.95
+          ],
+          "delta": 0.475,
+          "p": 0.5287468524421052,
+          "sd_diff": 6.714757976542736,
+          "t_ci": [
+            -1.0192961887274712,
+            1.9692961887274714
+          ]
+        },
+        "sd": 4.903101471559001,
+        "sd_diff": 6.625661773694302,
+        "t_ci": [
+          -0.45467504068423625,
+          2.174675040684236
+        ]
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:180",
+      "paper_text": "Reacher, beta=-10: +0.86 pp; CI [-0.45,+2.17]; Interval includes zero",
+      "paper_value": {
+        "ci": [
+          -0.45,
+          2.17
+        ],
+        "delta": 0.86
+      },
+      "status": "rounding_ok"
+    },
+    {
+      "claim_id": "C008",
+      "details": "The paper reports the paired t interval from audit/beta_stats.json and the current Holm reading. Values match the current beta audit artifact after displayed rounding.",
+      "evidence_value": {
+        "beta": -3,
+        "bootstrap_ci": [
+          0.64,
+          2.22
+        ],
+        "delta": 1.42,
+        "env": "pusht",
+        "historical_gate": false,
+        "holm_p_28": 0.006894331362849806,
+        "mean": 87.66,
+        "n": 100,
+        "p": 0.000711101233846252,
+        "s1_20": {
+          "bootstrap_ci": [
+            0.4,
+            4.1
+          ],
+          "delta": 2.2,
+          "p": 0.03739250001352777,
+          "sd_diff": 4.396170582390279,
+          "t_ci": [
+            0.14252883436190134,
+            4.2574711656380995
+          ]
+        },
+        "s21_100": {
+          "bootstrap_ci": [
+            0.35,
+            2.1
+          ],
+          "delta": 1.225,
+          "p": 0.0073371482727862545,
+          "sd_diff": 3.9808878851872205,
+          "t_ci": [
+            0.33909679762584277,
+            2.1109032023741574
+          ]
+        },
+        "sd": 4.866334567332185,
+        "sd_diff": 4.063088341235872,
+        "t_ci": [
+          0.6137951237526644,
+          2.226204876247335
+        ]
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:181",
+      "paper_text": "PushT, beta=-3: +1.42 pp; CI [+0.61,+2.23]; Positive after Holm adjustment",
+      "paper_value": {
+        "ci": [
+          0.61,
+          2.23
+        ],
+        "delta": 1.42
+      },
+      "status": "rounding_ok"
+    },
+    {
+      "claim_id": "C009",
+      "details": "Raw paired deltas match after one-decimal rounding.",
+      "evidence_value": {
+        "-20": {
+          "beta": -20,
+          "ci95_boot": [
+            -5.44,
+            -3.9
+          ],
+          "ci_excludes_zero": true,
+          "delta": -4.68,
+          "env": "tworoom",
+          "exceeds_floor": true,
+          "floor": 2.88,
+          "n_pair": 100,
+          "negative_count": 83,
+          "positive_count": 9,
+          "sd_diff": 3.941183742599334,
+          "verdict": "RESOLVED",
+          "zero_count": 8
+        },
+        "-50": {
+          "beta": -50,
+          "ci95_boot": [
+            -14.56,
+            -12.32
+          ],
+          "ci_excludes_zero": true,
+          "delta": -13.44,
+          "env": "tworoom",
+          "exceeds_floor": true,
+          "floor": 2.88,
+          "n_pair": 100,
+          "negative_count": 98,
+          "positive_count": 0,
+          "sd_diff": 5.742487406704661,
+          "verdict": "RESOLVED",
+          "zero_count": 2
+        }
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:182",
+      "paper_text": "TwoRoom beta=-20,-50: -4.7,-13.4 pp",
+      "paper_value": {
+        "-20": -4.7,
+        "-50": -13.4
+      },
+      "status": "rounding_ok"
+    },
+    {
+      "claim_id": "C010",
+      "details": "Raw paired delta matches after one-decimal rounding.",
+      "evidence_value": {
+        "beta": -50,
+        "ci95_boot": [
+          -5.52,
+          -3.5
+        ],
+        "ci_excludes_zero": true,
+        "delta": -4.52,
+        "env": "pusht",
+        "exceeds_floor": true,
+        "floor": 3.22,
+        "n_pair": 100,
+        "negative_count": 75,
+        "positive_count": 16,
+        "sd_diff": 5.17663749528357,
+        "verdict": "RESOLVED",
+        "zero_count": 9
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:183",
+      "paper_text": "PushT beta=-50: -4.5 pp",
+      "paper_value": -4.5,
+      "status": "rounding_ok"
+    },
+    {
+      "claim_id": "C011",
+      "details": "The raw base grid has 100 OK cells per env/beta and each validated base log has 50 episode outcomes.",
+      "evidence_value": {
+        "counts": {
+          "cube": {
+            "-10": 100,
+            "-20": 100,
+            "-3": 100,
+            "-50": 100,
+            "0": 100,
+            "10": 100,
+            "3": 100,
+            "50": 100
+          },
+          "pusht": {
+            "-10": 100,
+            "-20": 100,
+            "-3": 100,
+            "-50": 100,
+            "0": 100,
+            "10": 100,
+            "3": 100,
+            "50": 100
+          },
+          "reacher": {
+            "-10": 100,
+            "-20": 100,
+            "-3": 100,
+            "-50": 100,
+            "0": 100,
+            "10": 100,
+            "3": 100,
+            "50": 100
+          },
+          "tworoom": {
+            "-10": 100,
+            "-20": 100,
+            "-3": 100,
+            "-50": 100,
+            "0": 100,
+            "10": 100,
+            "3": 100,
+            "50": 100
+          }
+        },
+        "episodes_per_run": 50
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/sections/page_fit_appendix.tex:28",
+      "paper_text": "Dose-response figure caption: 100 seeds per cell, 50 episodes each",
+      "paper_value": "100 seeds per cell; 50 episodes each",
+      "status": "exact_match"
+    },
+    {
+      "claim_id": "C012",
+      "details": "Every beta-vs-baseline contrast has 100 paired seeds.",
+      "evidence_value": {
+        "cube|-10": 100,
+        "cube|-20": 100,
+        "cube|-3": 100,
+        "cube|-50": 100,
+        "cube|10": 100,
+        "cube|3": 100,
+        "cube|50": 100,
+        "pusht|-10": 100,
+        "pusht|-20": 100,
+        "pusht|-3": 100,
+        "pusht|-50": 100,
+        "pusht|10": 100,
+        "pusht|3": 100,
+        "pusht|50": 100,
+        "reacher|-10": 100,
+        "reacher|-20": 100,
+        "reacher|-3": 100,
+        "reacher|-50": 100,
+        "reacher|10": 100,
+        "reacher|3": 100,
+        "reacher|50": 100,
+        "tworoom|-10": 100,
+        "tworoom|-20": 100,
+        "tworoom|-3": 100,
+        "tworoom|-50": 100,
+        "tworoom|10": 100,
+        "tworoom|3": 100,
+        "tworoom|50": 100
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:169",
+      "paper_text": "The dose grid uses 100 paired seeds per cell",
+      "paper_value": "100 paired seeds per cell",
+      "status": "exact_match"
+    },
+    {
+      "claim_id": "C013",
+      "details": "The previous Overleaf table conflict is corrected in the current source. The stale copy is not treated as the final paper input.",
+      "evidence_value": {
+        "overleaf_main_table": "100 at line 81",
+        "raw": "100"
+      },
+      "location": "/Users/stone/efeReasoning-codex-audit-20260915/main.tex:84",
+      "paper_text": "Earlier source snapshot and current Overleaf both state 100 beta-grid seeds for headline beta claims",
+      "paper_value": "100 seeds in stale and current copies",
+      "status": "corrected_issue"
+    },
+    {
+      "claim_id": "C014",
+      "details": "This is a paper-source scope caveat rather than a raw-result mismatch. It should be removed or resolved before submission if review comments are not intended to render.",
+      "evidence_value": "source contains reviewcomment macro call",
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:892",
+      "paper_text": "Visible review comment remains in current source",
+      "paper_value": "\\reviewcomment{...}",
+      "status": "scope_limited"
+    }
+  ]
+}

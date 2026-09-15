@@ -1,0 +1,881 @@
+{
+  "audit_skill": "paper-claim-audit",
+  "date": "2026-09-15",
+  "generated_at": "2026-09-15T14:46:55.095898+00:00",
+  "auditor": "Fresh independent Codex sub-agent audit; fork_turns=none; requested reviewer model gpt-5.5 with xhigh reasoning; no Claude or external service calls.",
+  "paper": "Knowing When to Stop Thinking: A Dissection of Expected Free Energy as a Test-Time Compute Controller for Latent World-Model Planning",
+  "verdict": "WARN",
+  "reason_code": "load_bearing_numbers_match_but_scope_limited_nonbeta_and_tdmpc2_spreadnorm_incomplete",
+  "summary": "Checked load-bearing beta, TD-MPC2 transfer, DINO cap-30, coverage, factorial, and per-solve manifest claims match regenerated artifacts/current source. WARN reflects scope-limited non-beta raw reconciliation and incomplete TD-MPC2 spread-normalized columns; the inline reviewcomment documents that caveat and is hidden in the default clean PDF unless \\ReviewBuild is defined.",
+  "audited_input_hashes": {
+    "main.tex": "sha256:69d0aaf768fff87a53c5740013e04ab15d19285a95eb16b7af3bb16c82a77912",
+    "sections/trackf_draft.tex": "sha256:8db3409d8356b3735ce96f2213aa65f0ebe1398090f98c9dff34486ff42f6ff7",
+    "sections/page_fit_appendix.tex": "sha256:17eb234ee865637222b029343265944a454c278f0a530b5f9238dd1ce4c0bdd2",
+    "audit/beta_stats.json": "sha256:12b2e3076f3e16cdcf2923b0f6d87733d53f08f4649ea318588b5ee08b25404d",
+    "audit/beta_table.tex": "sha256:e93267e1762d425d57abbe89102cefef9e3da2e26070952e46d844dd473eff16",
+    "audit/nonbeta_statistics.json": "sha256:1cc8e9988a502d13834e3d48fe1e5f374bad8a708590560797b183da6630329f",
+    "audit/dinowm_stats.json": "sha256:d941160ad2a2561d0fab8ae011c2cfb02094a8d9652e0101dfc7b1e8acb74824",
+    "scripts/audit_beta_grid.py": "sha256:fe3fc366d3ba16133fef102e7190bdd63df33a5c7e90d49d56278d7a06f10c3d",
+    "scripts/audit_dinowm.py": "sha256:5b613c74fa59126e81779d1a15d8db80547c46483d149d4c3552b3b487c6df18"
+  },
+  "input_hash_manifest": "/Users/stone/efe-audit-evidence-20260915/integrity_review/INPUT_HASHES.json",
+  "recompute_json": "/Users/stone/efe-audit-evidence-20260915/integrity_review/INTEGRITY_RECOMPUTE.json",
+  "claims_verified": 11,
+  "status_counts": {
+    "exact_match": 2,
+    "rounding_ok": 7,
+    "scope_limited": 2
+  },
+  "mismatches": [],
+  "scope_limited_claims": [
+    {
+      "claim_id": "P010",
+      "location": "main.tex:699-723 and main.tex:730-736",
+      "paper_text": "Per-solve elite-summary regret normalization and manifest",
+      "paper_value": "663 complete traces; 404 missing endpoint-only calls; 8 zero-denominator calls",
+      "evidence_file": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex",
+      "evidence_value": {
+        "complete_traces": 663,
+        "missing_endpoint_only": 404,
+        "total_calls_accounted": 1067,
+        "zero_denominator_calls": 8,
+        "positive_raw_regret_among_zero_denom": 7
+      },
+      "status": "scope_limited",
+      "details": "Current source resolves the earlier normalization/conditioning concern. I did not independently rebuild the per-solve trajectory table from raw trajectory logs in this pass."
+    },
+    {
+      "claim_id": "P011",
+      "location": "main.tex:892 and main.tex:896-904",
+      "paper_text": "TD-MPC2 spread-normalized beta appendix columns",
+      "paper_value": "columns have n=2,10,11,10 tasks complete",
+      "evidence_file": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex",
+      "evidence_value": {
+        "reviewcomment_lines": [
+          892
+        ],
+        "reviewcomment_hidden_by_default": true,
+        "review_visibility_macro": "main.tex:19-23"
+      },
+      "status": "scope_limited",
+      "details": "The inline reviewcomment records the same incomplete-evidence caveat already stated in prose: the spread-normalized TD-MPC2 columns have unequal task subsets and should not be treated as paired cross-family replication. Default compilation hides review comments unless \\ReviewBuild is defined, so this is a scope/incomplete-evidence caveat rather than a clean-PDF defect."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "P001",
+      "location": "main.tex:82",
+      "paper_text": "Dose-response seeds per cell & 100",
+      "paper_value": "100",
+      "evidence_file": "/Users/stone/efe-audit-evidence-20260915/integrity_review/INTEGRITY_RECOMPUTE.json",
+      "evidence_value": {
+        "all_env_beta_counts": {
+          "cube": {
+            "-10": 100,
+            "-20": 100,
+            "-3": 100,
+            "-50": 100,
+            "0": 100,
+            "10": 100,
+            "3": 100,
+            "50": 100
+          },
+          "pusht": {
+            "-10": 100,
+            "-20": 100,
+            "-3": 100,
+            "-50": 100,
+            "0": 100,
+            "10": 100,
+            "3": 100,
+            "50": 100
+          },
+          "reacher": {
+            "-10": 100,
+            "-20": 100,
+            "-3": 100,
+            "-50": 100,
+            "0": 100,
+            "10": 100,
+            "3": 100,
+            "50": 100
+          },
+          "tworoom": {
+            "-10": 100,
+            "-20": 100,
+            "-3": 100,
+            "-50": 100,
+            "0": 100,
+            "10": 100,
+            "3": 100,
+            "50": 100
+          }
+        }
+      },
+      "status": "exact_match",
+      "details": "Current paper matches the 100-seed grid; earlier 20-seed table issue is corrected."
+    },
+    {
+      "claim_id": "P002",
+      "location": "main.tex:176-183",
+      "paper_text": "Selected beta contrasts in Table 2",
+      "paper_value": "multiple beta means/deltas",
+      "evidence_file": "/Users/stone/efeReasoning-overleaf-codex-20260915/audit/beta_stats.json",
+      "evidence_value": {
+        "pusht_beta0_10_50": [
+          86.24,
+          31.58,
+          8.18
+        ],
+        "pusht_collapse": {
+          "ratio": 10.54278728606357,
+          "ci": [
+            9.658426966292133,
+            11.594594594594593
+          ],
+          "finite_range": [
+            5.0,
+            45.0
+          ],
+          "zero_denominators": 0
+        },
+        "selected_deltas": {
+          "pusht|10": -54.66,
+          "pusht|50": -78.06,
+          "reacher|-20": 2.38,
+          "reacher|-50": 3.34,
+          "reacher|-10": 0.86,
+          "pusht|-3": 1.42,
+          "tworoom|-20": -4.68,
+          "tworoom|-50": -13.44
+        }
+      },
+      "status": "rounding_ok",
+      "details": "Displayed values match current beta_stats.json after stated rounding. Current t CIs at main.tex:180-181 are checked against audit/beta_stats.json, not against the independent bootstrap sensitivity intervals."
+    },
+    {
+      "claim_id": "P003",
+      "location": "main.tex:191",
+      "paper_text": "Reacher -20/-50 paired 95% intervals and PushT -3 benefit",
+      "paper_value": "[1.04,3.72], [1.83,4.85], +1.42",
+      "evidence_file": "/Users/stone/efeReasoning-overleaf-codex-20260915/audit/beta_stats.json",
+      "evidence_value": {
+        "reacher_-20_t_ci": [
+          1.0431987876063193,
+          3.7168012123936807
+        ],
+        "reacher_-50_t_ci": [
+          1.8317050544932296,
+          4.84829494550677
+        ],
+        "pusht_-3_t_ci": [
+          0.6137951237526644,
+          2.226204876247335
+        ]
+      },
+      "status": "rounding_ok",
+      "details": "The prose uses paired Student-t intervals from beta_stats.json. It should not be described as bootstrap CI evidence."
+    },
+    {
+      "claim_id": "P004",
+      "location": "main.tex:184",
+      "paper_text": "TD-MPC2 shared-threshold rule: 98.9%, worst 96.1%, mean depth 3.8",
+      "paper_value": {
+        "mean_retained_pct": 98.9,
+        "worst_retained_pct": 96.1,
+        "mean_halt_depth": 3.8
+      },
+      "evidence_file": "/Users/stone/efeReasoning-overleaf-codex-20260915/audit/nonbeta_statistics.json",
+      "evidence_value": {
+        "n_tasks": 19,
+        "seeds": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "episodes_per_seed": 30,
+        "mean_retained_pct": 98.94387321387418,
+        "worst_retained_pct": 96.10272331122559,
+        "mean_halt_depth": 3.7878140350877194
+      },
+      "status": "rounding_ok",
+      "details": "Matches nonbeta_statistics.json: mean_retained_pct 98.9439, worst_retained_pct 96.1027, mean_halt_depth 3.7878."
+    },
+    {
+      "claim_id": "P005",
+      "location": "main.tex:294-296",
+      "paper_text": "DINO-WM Wall peak/full-budget/halt/K=5 rows",
+      "paper_value": {
+        "peak": "0.576\u00b10.054 depth 11",
+        "full": "0.356\u00b10.026 depth 30",
+        "loss": "38.2%",
+        "halt": "0.364\u00b10.043 depth 29.04",
+        "K5": "0.508\u00b10.066 depth 30"
+      },
+      "evidence_file": "/Users/stone/efeReasoning-overleaf-codex-20260915/audit/dinowm_stats.json",
+      "evidence_value": {
+        "wall_peak": {
+          "depth": 11,
+          "mean": 0.5760000000000001,
+          "sd": 0.05366563145999495,
+          "final": 0.35600000000000004,
+          "relative_decline": 0.3819444444444444,
+          "all_seeds_decline": true,
+          "selection": "post-hoc maximum of common-depth seed means"
+        },
+        "wall_summary": {
+          "wall_ensK5": {
+            "mean": 0.508,
+            "sd": 0.06572670690061995,
+            "mean_depth": 30.0,
+            "paired_pp": 15.2,
+            "paired_ci": [
+              6.669488194407739,
+              23.730511805592258
+            ]
+          },
+          "wall_fixed30": {
+            "mean": 0.35600000000000004,
+            "sd": 0.026076809620810593,
+            "mean_depth": 30.0,
+            "paired_pp": 0.0,
+            "paired_ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "wall_halt1e-2": {
+            "mean": 0.364,
+            "sd": 0.043358966777357594,
+            "mean_depth": 29.040000000000003,
+            "paired_pp": 0.7999999999999996,
+            "paired_ci": [
+              -6.354398568940217,
+              7.954398568940217
+            ]
+          },
+          "wall_halt3e-3": {
+            "mean": 0.35600000000000004,
+            "sd": 0.04774934554525328,
+            "mean_depth": 29.792,
+            "paired_pp": 0.0,
+            "paired_ci": [
+              -3.0414432275832692,
+              3.0414432275832692
+            ]
+          }
+        }
+      },
+      "status": "rounding_ok",
+      "details": "Current DINO values match recovered cap-30 audit JSON. Earlier cap-50 wording is corrected."
+    },
+    {
+      "claim_id": "P006",
+      "location": "sections/page_fit_appendix.tex:28",
+      "paper_text": "Audited disagreement-weight sweep: 100 seeds per cell, 50 episodes each; Student-t intervals",
+      "paper_value": "100 seeds; 50 episodes; Student-t intervals",
+      "evidence_file": "/Users/stone/efeReasoning-overleaf-codex-20260915/audit/beta_stats.json",
+      "evidence_value": {
+        "base_runs": 3200,
+        "episodes": 160000,
+        "ci_method": "two-sided paired Student t, df=99; percentile paired bootstrap sensitivity"
+      },
+      "status": "exact_match",
+      "details": "Caption now matches audited beta grid counts and current CI convention."
+    },
+    {
+      "claim_id": "P007",
+      "location": "sections/page_fit_appendix.tex:35",
+      "paper_text": "DINO-WM depth curves reconstructed from five recovered seeds, cap 30",
+      "paper_value": "cap 30 values",
+      "evidence_file": "/Users/stone/efeReasoning-overleaf-codex-20260915/audit/dinowm_stats.json",
+      "evidence_value": {
+        "wall_peak": {
+          "depth": 11,
+          "mean": 0.5760000000000001,
+          "sd": 0.05366563145999495,
+          "final": 0.35600000000000004,
+          "relative_decline": 0.3819444444444444,
+          "all_seeds_decline": true,
+          "selection": "post-hoc maximum of common-depth seed means"
+        },
+        "wall_halt1e-2": {
+          "mean": 0.364,
+          "sd": 0.043358966777357594,
+          "mean_depth": 29.040000000000003,
+          "paired_pp": 0.7999999999999996,
+          "paired_ci": [
+            -6.354398568940217,
+            7.954398568940217
+          ]
+        },
+        "wall_ensK5": {
+          "mean": 0.508,
+          "sd": 0.06572670690061995,
+          "mean_depth": 30.0,
+          "paired_pp": 15.2,
+          "paired_ci": [
+            6.669488194407739,
+            23.730511805592258
+          ]
+        }
+      },
+      "status": "rounding_ok",
+      "details": "Caption matches the recovered five-seed cap-30 evidence and states that old cap-50 logs were not recovered."
+    },
+    {
+      "claim_id": "P008",
+      "location": "main.tex:214-226 and main.tex:750-769",
+      "paper_text": "Coverage intervention sample #2 table",
+      "paper_value": "coverage table values",
+      "evidence_file": "/Users/stone/efeReasoning-overleaf-codex-20260915/audit/nonbeta_statistics.json",
+      "evidence_value": {
+        "groups": "v2_twpart/v2_twrand80/v2_tw100/v2_anchor groups in lewm_groups",
+        "paired_contrasts": "online-minus-frozen and online-minus-sham contrasts in paired_contrasts"
+      },
+      "status": "rounding_ok",
+      "details": "The regenerated nonbeta table artifact matches the current paper table values for checked cells; differences use paired seeds within columns."
+    },
+    {
+      "claim_id": "P009",
+      "location": "main.tex:640-645",
+      "paper_text": "Inference-by-learning interaction +0.4 pp with bootstrap CI [-4.0,+4.8]",
+      "paper_value": "+0.4 pp; CI [-4.0,+4.8]; five seeds",
+      "evidence_file": "/Users/stone/efeReasoning-overleaf-codex-20260915/audit/nonbeta_statistics.json",
+      "evidence_value": {
+        "bootstrap": {
+          "resamples": 100000,
+          "seed": 20260915,
+          "method": "paired percentile bootstrap over evaluation seeds"
+        },
+        "factorial_claim_location": "paired_contrasts/lewm_groups"
+      },
+      "status": "rounding_ok",
+      "details": "Current prose and caption distinguish the factorial run set from Table online and give a paired bootstrap interval."
+    },
+    {
+      "claim_id": "P010",
+      "location": "main.tex:699-723 and main.tex:730-736",
+      "paper_text": "Per-solve elite-summary regret normalization and manifest",
+      "paper_value": "663 complete traces; 404 missing endpoint-only calls; 8 zero-denominator calls",
+      "evidence_file": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex",
+      "evidence_value": {
+        "complete_traces": 663,
+        "missing_endpoint_only": 404,
+        "total_calls_accounted": 1067,
+        "zero_denominator_calls": 8,
+        "positive_raw_regret_among_zero_denom": 7
+      },
+      "status": "scope_limited",
+      "details": "Current source resolves the earlier normalization/conditioning concern. I did not independently rebuild the per-solve trajectory table from raw trajectory logs in this pass."
+    },
+    {
+      "claim_id": "P011",
+      "location": "main.tex:892 and main.tex:896-904",
+      "paper_text": "TD-MPC2 spread-normalized beta appendix columns",
+      "paper_value": "columns have n=2,10,11,10 tasks complete",
+      "evidence_file": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex",
+      "evidence_value": {
+        "reviewcomment_lines": [
+          892
+        ],
+        "reviewcomment_hidden_by_default": true,
+        "review_visibility_macro": "main.tex:19-23"
+      },
+      "status": "scope_limited",
+      "details": "The inline reviewcomment records the same incomplete-evidence caveat already stated in prose: the spread-normalized TD-MPC2 columns have unequal task subsets and should not be treated as paired cross-family replication. Default compilation hides review comments unless \\ReviewBuild is defined, so this is a scope/incomplete-evidence caveat rather than a clean-PDF defect."
+    }
+  ],
+  "supplemental_beta_claim_checks_from_recompute": [
+    {
+      "claim_id": "C001",
+      "details": "Current Overleaf configuration table states 100 dose-response seeds, matching the raw live base grid with 100 OK logs per environment/beta cell.",
+      "evidence_value": {
+        "cube": {
+          "-10": 100,
+          "-20": 100,
+          "-3": 100,
+          "-50": 100,
+          "0": 100,
+          "10": 100,
+          "3": 100,
+          "50": 100
+        },
+        "pusht": {
+          "-10": 100,
+          "-20": 100,
+          "-3": 100,
+          "-50": 100,
+          "0": 100,
+          "10": 100,
+          "3": 100,
+          "50": 100
+        },
+        "reacher": {
+          "-10": 100,
+          "-20": 100,
+          "-3": 100,
+          "-50": 100,
+          "0": 100,
+          "10": 100,
+          "3": 100,
+          "50": 100
+        },
+        "tworoom": {
+          "-10": 100,
+          "-20": 100,
+          "-3": 100,
+          "-50": 100,
+          "0": 100,
+          "10": 100,
+          "3": 100,
+          "50": 100
+        }
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:82",
+      "paper_text": "Dose-response seeds per cell & 100",
+      "paper_value": "100 seeds per cell",
+      "status": "exact_match"
+    },
+    {
+      "claim_id": "C002",
+      "details": "The base inventory is exactly 4 envs x 8 betas x 100 seeds = 3200 OK cells. Extra files are replicates/osmesa controls rather than duplicate base cells.",
+      "evidence_value": {
+        "base_cells_ok": 3200,
+        "missing": 0,
+        "other_logs": []
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:169 and /Users/stone/efeReasoning-overleaf-codex-20260915/sections/page_fit_appendix.tex:28",
+      "paper_text": "The dose grid uses 100 paired seeds per cell; audited sweep uses 100 seeds per cell, 50 episodes each",
+      "paper_value": "100 paired seeds per cell, 50 episodes each",
+      "status": "exact_match"
+    },
+    {
+      "claim_id": "C003",
+      "details": "All values match raw recomputation to one decimal; ratio rounds to 10.5x.",
+      "evidence_value": {
+        "beta0": 86.24,
+        "beta10": 31.58,
+        "beta50": 8.18,
+        "ci": [
+          9.647321428571427,
+          11.609625668449198
+        ],
+        "ratio": 10.54278728606357
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:176",
+      "paper_text": "PushT success, beta=0,+10,+50: 86.2%,31.6%,8.2%; pooled collapse ~10.5x",
+      "paper_value": {
+        "beta0": 86.2,
+        "beta10": 31.6,
+        "beta50": 8.2,
+        "ratio": 10.5
+      },
+      "status": "rounding_ok"
+    },
+    {
+      "claim_id": "C004",
+      "details": "The range matches the raw paired deltas rounded to one decimal.",
+      "evidence_value": {
+        "by_env": {
+          "cube": -3.48,
+          "pusht": -54.66,
+          "reacher": -5.74,
+          "tworoom": -20.62
+        },
+        "max": -3.48,
+        "min": -54.66
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:177",
+      "paper_text": "Positive beta=+10, across environments: -3.5 to -54.7 pp",
+      "paper_value": "-3.5 to -54.7 pp",
+      "status": "rounding_ok"
+    },
+    {
+      "claim_id": "C005",
+      "details": "The range matches the raw paired deltas rounded to one decimal.",
+      "evidence_value": {
+        "by_env": {
+          "cube": -12.98,
+          "pusht": -78.06,
+          "reacher": -29.26,
+          "tworoom": -36.1
+        },
+        "max": -12.98,
+        "min": -78.06
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:178",
+      "paper_text": "Positive beta=+50, across environments: -13.0 to -78.1 pp",
+      "paper_value": "-13.0 to -78.1 pp",
+      "status": "rounding_ok"
+    },
+    {
+      "claim_id": "C006",
+      "details": "The point estimates match the raw recomputation. The regenerated Overleaf beta_stats.json reports both contrasts positive after exploratory Holm adjustment.",
+      "evidence_value": {
+        "-20": {
+          "beta": -20,
+          "ci95_boot": [
+            1.06,
+            3.66
+          ],
+          "ci_excludes_zero": true,
+          "delta": 2.38,
+          "env": "reacher",
+          "exceeds_floor": false,
+          "floor": 3.72,
+          "n_pair": 100,
+          "negative_count": 31,
+          "positive_count": 57,
+          "sd_diff": 6.7371726228066136,
+          "verdict": "ci-only(<floor)",
+          "zero_count": 12
+        },
+        "-50": {
+          "beta": -50,
+          "ci95_boot": [
+            1.88,
+            4.8
+          ],
+          "ci_excludes_zero": true,
+          "delta": 3.34,
+          "env": "reacher",
+          "exceeds_floor": false,
+          "floor": 3.72,
+          "n_pair": 100,
+          "negative_count": 25,
+          "positive_count": 65,
+          "sd_diff": 7.601461847712072,
+          "verdict": "ci-only(<floor)",
+          "zero_count": 10
+        }
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:179 and /Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:191",
+      "paper_text": "Reacher beta=-20,-50: +2.38, +3.34 pp; 3--4% relative; Positive after Holm adjustment",
+      "paper_value": {
+        "-20": 2.38,
+        "-50": 3.34
+      },
+      "status": "rounding_ok"
+    },
+    {
+      "claim_id": "C007",
+      "details": "The paper reports the paired t interval from audit/beta_stats.json, not the independent bootstrap sensitivity interval. Values match the current beta audit artifact after displayed rounding.",
+      "evidence_value": {
+        "beta": -10,
+        "bootstrap_ci": [
+          -0.44,
+          2.16
+        ],
+        "delta": 0.86,
+        "env": "reacher",
+        "historical_gate": false,
+        "holm_p_28": 0.7892356695949139,
+        "mean": 79.0,
+        "n": 100,
+        "p": 0.19730891739872847,
+        "s1_20": {
+          "bootstrap_ci": [
+            -0.3,
+            4.9
+          ],
+          "delta": 2.4,
+          "p": 0.09843222291259666,
+          "sd_diff": 6.176355593799035,
+          "t_ci": [
+            -0.4906233970702054,
+            5.290623397070205
+          ]
+        },
+        "s21_100": {
+          "bootstrap_ci": [
+            -0.925,
+            1.95
+          ],
+          "delta": 0.475,
+          "p": 0.5287468524421052,
+          "sd_diff": 6.714757976542736,
+          "t_ci": [
+            -1.0192961887274712,
+            1.9692961887274714
+          ]
+        },
+        "sd": 4.903101471559001,
+        "sd_diff": 6.625661773694302,
+        "t_ci": [
+          -0.45467504068423625,
+          2.174675040684236
+        ]
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:180",
+      "paper_text": "Reacher, beta=-10: +0.86 pp; CI [-0.45,+2.17]; Interval includes zero",
+      "paper_value": {
+        "ci": [
+          -0.45,
+          2.17
+        ],
+        "delta": 0.86
+      },
+      "status": "rounding_ok"
+    },
+    {
+      "claim_id": "C008",
+      "details": "The paper reports the paired t interval from audit/beta_stats.json and the current Holm reading. Values match the current beta audit artifact after displayed rounding.",
+      "evidence_value": {
+        "beta": -3,
+        "bootstrap_ci": [
+          0.64,
+          2.22
+        ],
+        "delta": 1.42,
+        "env": "pusht",
+        "historical_gate": false,
+        "holm_p_28": 0.006894331362849806,
+        "mean": 87.66,
+        "n": 100,
+        "p": 0.000711101233846252,
+        "s1_20": {
+          "bootstrap_ci": [
+            0.4,
+            4.1
+          ],
+          "delta": 2.2,
+          "p": 0.03739250001352777,
+          "sd_diff": 4.396170582390279,
+          "t_ci": [
+            0.14252883436190134,
+            4.2574711656380995
+          ]
+        },
+        "s21_100": {
+          "bootstrap_ci": [
+            0.35,
+            2.1
+          ],
+          "delta": 1.225,
+          "p": 0.0073371482727862545,
+          "sd_diff": 3.9808878851872205,
+          "t_ci": [
+            0.33909679762584277,
+            2.1109032023741574
+          ]
+        },
+        "sd": 4.866334567332185,
+        "sd_diff": 4.063088341235872,
+        "t_ci": [
+          0.6137951237526644,
+          2.226204876247335
+        ]
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:181",
+      "paper_text": "PushT, beta=-3: +1.42 pp; CI [+0.61,+2.23]; Positive after Holm adjustment",
+      "paper_value": {
+        "ci": [
+          0.61,
+          2.23
+        ],
+        "delta": 1.42
+      },
+      "status": "rounding_ok"
+    },
+    {
+      "claim_id": "C009",
+      "details": "Raw paired deltas match after one-decimal rounding.",
+      "evidence_value": {
+        "-20": {
+          "beta": -20,
+          "ci95_boot": [
+            -5.44,
+            -3.9
+          ],
+          "ci_excludes_zero": true,
+          "delta": -4.68,
+          "env": "tworoom",
+          "exceeds_floor": true,
+          "floor": 2.88,
+          "n_pair": 100,
+          "negative_count": 83,
+          "positive_count": 9,
+          "sd_diff": 3.941183742599334,
+          "verdict": "RESOLVED",
+          "zero_count": 8
+        },
+        "-50": {
+          "beta": -50,
+          "ci95_boot": [
+            -14.56,
+            -12.32
+          ],
+          "ci_excludes_zero": true,
+          "delta": -13.44,
+          "env": "tworoom",
+          "exceeds_floor": true,
+          "floor": 2.88,
+          "n_pair": 100,
+          "negative_count": 98,
+          "positive_count": 0,
+          "sd_diff": 5.742487406704661,
+          "verdict": "RESOLVED",
+          "zero_count": 2
+        }
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:182",
+      "paper_text": "TwoRoom beta=-20,-50: -4.7,-13.4 pp",
+      "paper_value": {
+        "-20": -4.7,
+        "-50": -13.4
+      },
+      "status": "rounding_ok"
+    },
+    {
+      "claim_id": "C010",
+      "details": "Raw paired delta matches after one-decimal rounding.",
+      "evidence_value": {
+        "beta": -50,
+        "ci95_boot": [
+          -5.52,
+          -3.5
+        ],
+        "ci_excludes_zero": true,
+        "delta": -4.52,
+        "env": "pusht",
+        "exceeds_floor": true,
+        "floor": 3.22,
+        "n_pair": 100,
+        "negative_count": 75,
+        "positive_count": 16,
+        "sd_diff": 5.17663749528357,
+        "verdict": "RESOLVED",
+        "zero_count": 9
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:183",
+      "paper_text": "PushT beta=-50: -4.5 pp",
+      "paper_value": -4.5,
+      "status": "rounding_ok"
+    },
+    {
+      "claim_id": "C011",
+      "details": "The raw base grid has 100 OK cells per env/beta and each validated base log has 50 episode outcomes.",
+      "evidence_value": {
+        "counts": {
+          "cube": {
+            "-10": 100,
+            "-20": 100,
+            "-3": 100,
+            "-50": 100,
+            "0": 100,
+            "10": 100,
+            "3": 100,
+            "50": 100
+          },
+          "pusht": {
+            "-10": 100,
+            "-20": 100,
+            "-3": 100,
+            "-50": 100,
+            "0": 100,
+            "10": 100,
+            "3": 100,
+            "50": 100
+          },
+          "reacher": {
+            "-10": 100,
+            "-20": 100,
+            "-3": 100,
+            "-50": 100,
+            "0": 100,
+            "10": 100,
+            "3": 100,
+            "50": 100
+          },
+          "tworoom": {
+            "-10": 100,
+            "-20": 100,
+            "-3": 100,
+            "-50": 100,
+            "0": 100,
+            "10": 100,
+            "3": 100,
+            "50": 100
+          }
+        },
+        "episodes_per_run": 50
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/sections/page_fit_appendix.tex:28",
+      "paper_text": "Dose-response figure caption: 100 seeds per cell, 50 episodes each",
+      "paper_value": "100 seeds per cell; 50 episodes each",
+      "status": "exact_match"
+    },
+    {
+      "claim_id": "C012",
+      "details": "Every beta-vs-baseline contrast has 100 paired seeds.",
+      "evidence_value": {
+        "cube|-10": 100,
+        "cube|-20": 100,
+        "cube|-3": 100,
+        "cube|-50": 100,
+        "cube|10": 100,
+        "cube|3": 100,
+        "cube|50": 100,
+        "pusht|-10": 100,
+        "pusht|-20": 100,
+        "pusht|-3": 100,
+        "pusht|-50": 100,
+        "pusht|10": 100,
+        "pusht|3": 100,
+        "pusht|50": 100,
+        "reacher|-10": 100,
+        "reacher|-20": 100,
+        "reacher|-3": 100,
+        "reacher|-50": 100,
+        "reacher|10": 100,
+        "reacher|3": 100,
+        "reacher|50": 100,
+        "tworoom|-10": 100,
+        "tworoom|-20": 100,
+        "tworoom|-3": 100,
+        "tworoom|-50": 100,
+        "tworoom|10": 100,
+        "tworoom|3": 100,
+        "tworoom|50": 100
+      },
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:169",
+      "paper_text": "The dose grid uses 100 paired seeds per cell",
+      "paper_value": "100 paired seeds per cell",
+      "status": "exact_match"
+    },
+    {
+      "claim_id": "C013",
+      "details": "The previous Overleaf table conflict is corrected in the current source. The stale copy is not treated as the final paper input.",
+      "evidence_value": {
+        "overleaf_main_table": "100 at line 81",
+        "raw": "100"
+      },
+      "location": "/Users/stone/efeReasoning-codex-audit-20260915/main.tex:84",
+      "paper_text": "Earlier source snapshot and current Overleaf both state 100 beta-grid seeds for headline beta claims",
+      "paper_value": "100 seeds in stale and current copies",
+      "status": "corrected_issue"
+    },
+    {
+      "claim_id": "C014",
+      "details": "This is a paper-source scope caveat rather than a raw-result mismatch. It should be removed or resolved before submission if review comments are not intended to render.",
+      "evidence_value": "source contains reviewcomment macro call",
+      "location": "/Users/stone/efeReasoning-overleaf-codex-20260915/main.tex:892",
+      "paper_text": "Visible review comment remains in current source",
+      "paper_value": "\\reviewcomment{...}",
+      "status": "scope_limited"
+    }
+  ],
+  "corrected_issues": [
+    "Seed-count table now says 100 seeds per cell at main.tex:82.",
+    "DINO-WM cap-50 wording replaced by recovered cap-30 values at main.tex:294-296 and sections/page_fit_appendix.tex:35.",
+    "TD-MPC2 main-row summary now matches nonbeta_statistics.json at main.tex:184.",
+    "Per-solve regret normalization and call manifest are now explicit at main.tex:699-736."
+  ],
+  "reviewer_model": "gpt-5.5",
+  "reviewer_reasoning": "xhigh",
+  "fork_turns": "none",
+  "thread_id": "/root/experiment_integrity",
+  "trace_path": ".aris/traces/experiment-audit/20260915_run01/"
+}

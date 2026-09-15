@@ -1,0 +1,3 @@
+
+# Preserve exact audited CSV bytes for the release hashes.
+audit/*.csv -text

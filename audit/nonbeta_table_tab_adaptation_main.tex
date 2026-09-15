@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Coverage intervention, recovered sample \#2 battery. Success (\%, mean $\pm$ sample s.d., denominator $R-1$); 50 episodes per seed. The first four columns use $\{42,7,123,5,99\}$ ($R=5$); the released anchor uses $\{42,7,123\}$ ($R=3$). Frozen, online, and sham arms share each column's seed set. ``Matched'' is the random-drop e2 checkpoint matched on frozen success. Deficit recovery instead uses the random-drop e3/e5 references (87.2\%/83.2\%).}
+\label{tab:adaptation_main}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Arm & Hole e3 & Hole e5 & Matched & Full e2 & Released \\
+$R$ & 5 & 5 & 5 & 5 & 3 \\
+\midrule
+Frozen & $37.2\pm6.1$ & $44.0\pm4.2$ & $37.2\pm6.9$ & $70.8\pm3.6$ & $75.3\pm8.1$ \\
+Online & $56.0\pm3.2$ & $62.8\pm8.8$ & $34.8\pm7.6$ & $76.4\pm4.8$ & $74.0\pm7.2$ \\
+Sham & $46.4\pm3.6$ & $55.6\pm7.1$ & $38.0\pm6.3$ & $80.8\pm5.6$ & --- \\
+Online $-$ sham (pp) & $+9.6$ & $+7.2$ & $-3.2$ & $-4.4$ & --- \\
+Deficit recovered & $37.6\%$ & $48.0\%$ & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}

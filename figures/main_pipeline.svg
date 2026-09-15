@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="440" viewBox="0 0 1120 440">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#53605c"/></marker></defs>
+<rect width="1120" height="440" fill="white"/>
+<path d="M200,70 L245,70" fill="none" stroke="#53605c" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M425,70 L470,70" fill="none" stroke="#53605c" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M650,70 L695,70" fill="none" stroke="#53605c" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M875,70 L920,70" fill="none" stroke="#53605c" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M1010,99 L1010,136 L785,136 L785,171" fill="none" stroke="#53605c" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M875,200 L920,200" fill="none" stroke="#53605c" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M695,200 L650,200" fill="none" stroke="#53605c" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M560,171 L560,99" fill="none" stroke="#53605c" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M1065,171 L1065,15 L110,15 L110,41" fill="none" stroke="#53605c" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
+<text x="780" y="13" text-anchor="middle" font-family="Arial" font-size="15" fill="#49534e">next observation</text>
+<path d="M1010,229 L1010,265 L785,265 L785,300" fill="none" stroke="#53605c" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M882,335 L912,335" fill="none" stroke="#53605c" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M110,300 L110,265 L470,265 L470,130 L560,130 L560,99" fill="none" stroke="#53605c" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
+<path d="M432,335 L462,335" fill="none" stroke="#53605c" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="447" y="286" text-anchor="middle" font-family="Arial" font-size="15" fill="#49534e">online / sham</text>
+<path d="M1065,229 L1065,405 L560,405 L560,370" fill="none" stroke="#53605c" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
+<text x="790" y="425" text-anchor="middle" font-family="Arial" font-size="15" fill="#49534e">collected transitions</text>
+<path d="M560,300 L560,275 L900,275 L900,115 L785,115 L785,99" fill="none" stroke="#53605c" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="6 4"/>
+<text x="758" y="292" text-anchor="middle" font-family="Arial" font-size="15" fill="#49534e">adaptation branch only</text>
+<rect x="20.0" y="41.0" width="180" height="58" rx="7" fill="#edf5f1" stroke="#6e8b7a" stroke-width="1.4"/>
+<text x="110" y="65.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Pixels + goal</text>
+<text x="110" y="87.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Start / goal pair</text>
+<rect x="245.0" y="41.0" width="180" height="58" rx="7" fill="#edf5f1" stroke="#6e8b7a" stroke-width="1.4"/>
+<text x="335" y="65.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Encode observation</text>
+<text x="335" y="87.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Latent state + goal</text>
+<rect x="470.0" y="41.0" width="180" height="58" rx="7" fill="#edf5f1" stroke="#6e8b7a" stroke-width="1.4"/>
+<text x="560" y="65.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Sample action plans</text>
+<text x="560" y="87.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">CEM distribution</text>
+<rect x="695.0" y="41.0" width="180" height="58" rx="7" fill="#edf5f1" stroke="#6e8b7a" stroke-width="1.4"/>
+<text x="785" y="65.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Imagine futures</text>
+<text x="785" y="87.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Frozen + dropout</text>
+<rect x="920.0" y="41.0" width="180" height="58" rx="7" fill="#edf5f1" stroke="#6e8b7a" stroke-width="1.4"/>
+<text x="1010" y="65.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Goal distance</text>
+<text x="1010" y="87.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">− β × disagreement</text>
+<rect x="470.0" y="171.0" width="180" height="58" rx="7" fill="#edf5f1" stroke="#6e8b7a" stroke-width="1.4"/>
+<text x="560" y="195.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Fit elites</text>
+<text x="560" y="217.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Refit action proposal</text>
+<rect x="695.0" y="171.0" width="180" height="58" rx="7" fill="#edf5f1" stroke="#6e8b7a" stroke-width="1.4"/>
+<text x="785" y="195.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Stall or budget cap?</text>
+<text x="785" y="217.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Yes: act / no: refine</text>
+<rect x="920.0" y="171.0" width="180" height="58" rx="7" fill="#edf5f1" stroke="#6e8b7a" stroke-width="1.4"/>
+<text x="1010" y="195.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Execute action</text>
+<text x="1010" y="217.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Observe transition</text>
+<rect x="12.5" y="300.0" width="195" height="70" rx="7" fill="#f7eee2" stroke="#6e8b7a" stroke-width="1.4"/>
+<text x="110" y="330.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Paired interventions</text>
+<text x="110" y="352.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Depth / β / halt rule</text>
+<rect x="237.5" y="300.0" width="195" height="70" rx="7" fill="#f7eee2" stroke="#6e8b7a" stroke-width="1.4"/>
+<text x="335" y="330.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Coverage intervention</text>
+<text x="335" y="352.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Online / sham / frozen</text>
+<rect x="462.5" y="300.0" width="195" height="70" rx="7" fill="#f7eee2" stroke="#6e8b7a" stroke-width="1.4"/>
+<text x="560" y="330.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Update predictor only</text>
+<text x="560" y="352.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Replay + anchoring</text>
+<rect x="687.5" y="300.0" width="195" height="70" rx="7" fill="#edf1f5" stroke="#6e8b7a" stroke-width="1.4"/>
+<text x="785" y="330.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Held-out evaluation</text>
+<text x="785" y="352.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Success + used depth</text>
+<rect x="912.5" y="300.0" width="195" height="70" rx="7" fill="#edf1f5" stroke="#6e8b7a" stroke-width="1.4"/>
+<text x="1010" y="330.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Paired contrasts</text>
+<text x="1010" y="352.0" text-anchor="middle" font-family="Arial" font-size="20" fill="#283a30">Seed uncertainty</text>
+</svg>

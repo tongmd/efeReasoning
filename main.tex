@@ -1,19 +1,26 @@
 \documentclass{article}
-% ICLR 2027 conference template (interim year-bump from 2026).
+% Official ICLR 2027 conference template; provenance: ICLR2027_TEMPLATE.json.
 % Submission (anonymous) mode: \iclrfinalcopy is intentionally NOT set.
 \usepackage{iclr2027_conference,times}
 \input{math_commands.tex}
 \usepackage{graphicx}
+\usepackage{pdfpages}
 \usepackage{booktabs}
 \usepackage{amsmath,amssymb}
 \usepackage{multirow}
 \usepackage{hyperref}
 \usepackage{url}
+\hypersetup{hidelinks}
 \usepackage{subcaption}
 \usepackage{xcolor}
 
 \newcommand{\efe}{\mathrm{EFE}}
 \newcommand{\deltaefe}{\Delta\mathrm{EFE}}
+% Internal review marker. Remove or disable before anonymous submission.
+\newif\ifreviewvisible
+\ifdefined\ReviewBuild\reviewvisibletrue\else\reviewvisiblefalse\fi
+\newcommand{\reviewcomment}[1]{\ifreviewvisible\textcolor{red}{\textbf{[Review: #1]}}\fi}
+\newcommand{\reviewedit}[1]{\ifreviewvisible\textcolor{red}{#1}\else#1\fi}
 
 \title{Knowing When to Stop Thinking:\\ A Dissection of Expected Free Energy as a\\ Test-Time Compute Controller for\\ Latent World-Model Planning}
 
@@ -24,226 +31,296 @@ Paper under double-blind review}
 \maketitle
 
 \begin{abstract}
-Planning on a learned latent world model spends test-time compute by iteratively refining action candidates against an imagined future. Active inference prescribes a single objective for this process---expected free energy (EFE)---whose pragmatic term pulls plans toward goals and whose epistemic term pulls them toward model uncertainty. We ask: \textbf{at test time, with a frozen world model, what is each EFE signal actually good for?} On a JEPA world model instrumented across four pixel-based control environments, the textbook role is the one role the epistemic signal cannot play in this regime: rewarding disagreement degrades success dose-dependently, down to a ${\sim}10.5\times$ collapse. Reversed, it is a robustness prior: penalizing uncertainty pays precisely on the environment trained from random-policy data, and a model-quality ladder shows the gain is switched on by training-data coverage, not weakness---connecting EFE planning to pessimism in offline RL. As a controller: halting refinement when the free-energy descent stalls matches each environment's best fixed thinking depth without tuning, saves $6$--$27\%$ of planning compute, allocates depth per instance---and transfers, one threshold per family, to two further planner families (TD-MPC2 on 19 DMControl tasks; DINO-WM). A coverage-hole intervention shows the same structure gates test-time learning: online updates recover $37.6$--$48.0\%$ of a hole-induced deficit---about half of it content-specific---yet never help under broad coverage. We also chart the controller's limit: when longer optimization exploits model errors, the cost keeps improving while success degrades by nearly half, and no cost-internal stopping rule detects it; the epistemic signal exposes the slide only in aggregate. Code and all run logs are released.
+Iterative planning on a learned world model needs a direction of refinement and a rule for deciding when to stop. We study an expected-free-energy-inspired objective that combines goal distance with a stochastic disagreement signal, while distinguishing this practical surrogate from posterior information gain. In matched evaluations of latent world-model planners, monitoring elite-cost descent reduces refinement effort on plateau-shaped tasks. The disagreement bonus degrades success in the evaluated frozen-model setting; reversing its sign gives a small, coverage-associated benefit on the random-policy Reacher model. A controlled coverage-hole intervention gives a different result: online predictor updates improve planning where missing dynamics are needed to reach the goal, with weaker or absent content-specific gains in the reported controls. Cost descent also has a clear limit. On tasks where optimization exploits model error, internal cost keeps improving as real success declines, and the tested stopping rules fail to detect the failure reliably. Together, the results separate compute allocation, uncertainty penalties, and continued model learning as deployment decisions with different evidence and different limits.
+
 \end{abstract}
 
 \section{Introduction}
+Test-time compute is a resource in both reasoning and control. Additional recurrent refinement can improve a language model's answer \citep{geiping2025recurrent,wang2025hrm,jolicoeur2025trm}; additional trajectory optimization can improve actions selected through a learned dynamics model \citep{hafner2023dreamerv3,assran2025vjepa2}. Yet further optimization need not remain useful. A planner may reach a plateau, or it may discover trajectories that look good only because its world model is wrong. Deciding how long to think therefore requires understanding what the refinement signal measures.
 
-Test-time compute has become a first-class resource. In language models, more chain-of-thought or recurrent-depth iterations buy accuracy \citep{geiping2025recurrent,wang2025hrm,jolicoeur2025trm}; in model-based control, more iterations of trajectory optimization against a learned world model buy success \citep{hafner2023dreamerv3,assran2025vjepa2}. Both face the same pair of questions: how long should the system think, and in which direction?
-
-Active inference offers an unusually clean candidate answer. In its account, perception and action minimize variational free energy, and planning selects actions that minimize expected free energy (EFE)---a single objective that decomposes into a pragmatic (goal-seeking) and an epistemic (information-seeking) term \citep{friston2010fep,parr2022active}. The framework is attractive precisely because it prescribes both the direction of thought (descend EFE) and, implicitly, its duration (stop when there is nothing left to descend). Yet its empirical track record on modern learned world models is thin, and its theoretical foundations for the epistemic term are contested \citep{millidge2021whence}.
+Active inference provides a useful starting point. Expected free energy (EFE) combines pragmatic preferences with an epistemic component that values information \citep{friston2010fep,parr2022active}. These components suggest different deployment roles: goal-directed optimization, uncertainty-aware action selection, and stopping when refinement ceases to improve its objective. Their usefulness need not coincide. In particular, uncertainty that guides data collection during learning may have a different value when the model is frozen and the selected action must immediately serve the task.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.64\linewidth]{figures/teaser_v4.pdf}
-\caption{\textbf{EFE as a test-time compute controller.} A frozen latent world model imagines candidate futures; candidates are scored by a pragmatic goal term and a $\beta$-weighted epistemic (uncertainty) term (Eq.~\ref{eq:efe}); a halting controller watches the elite-EFE descent and decides between another refinement iteration (``think more'') and acting. This paper measures what each signal is actually good for.}
+\includegraphics[width=0.92\linewidth]{output/imagegen/teaser_v4_gptimg2_final.png}
+\caption{A latent world model imagines action-conditioned futures. The planner scores goal distance and disagreement, then uses elite-cost descent to decide whether to refine again or act. The disagreement term changes which futures are preferred; the halting rule changes how much refinement is spent.}
 \label{fig:teaser}
 \end{figure}
 
-This paper is a controlled dissection. We take a small, reproducible latent world model (LeWM, an 18M-parameter JEPA trained from pixels; \citealp{maes2026lewm}), keep it frozen, and instrument a standard sampling-based planner (CEM) so that every EFE quantity is measurable at every refinement step. We then vary, with matched seeds across four environments: thinking depth, the sign and weight $\beta$ of the epistemic term, the number of dropout-sampled rollouts $K$, and the rule for terminating refinement.
+We test these roles in a controlled dissection. LeWM \citep{maes2026lewm} supplies a compact JEPA world model and a sampling-based planner whose candidates, costs, and uncertainty signals can be inspected at every iteration. Matched start--goal evaluations vary refinement depth, disagreement weight, stochastic rollout count, and the stopping statistic. Additional planner families test the reach of the stopping principle, while checkpoint ladders and a training-coverage intervention probe when uncertainty penalties and online learning help.
 
-\textbf{Findings.} Our results reorganize the textbook story into three findings:
+The central finding is a separation of functions. Elite-cost stalling is useful for allocating computation when the success--depth curve has a plateau, although a competitive best-elite baseline often stops earlier. Rewarding disagreement harms the evaluated frozen-model planners. Penalizing it yields a smaller and less general benefit, associated with the random-policy Reacher model rather than reproduced simply by lowering checkpoint quality. Online learning helps in the explicit coverage-hole intervention, where avoiding the missing region cannot solve the task.
 
-\begin{enumerate}
-\item \textbf{EFE descent is a robust compute controller; its epistemic signal is not an exploration bonus.} Success--depth curves rise steeply and plateau at environment-specific depths (Fig.~\ref{fig:depth}). A single $\deltaefe$ halting rule---halt when elite-EFE descent stalls---matches the best fixed depth everywhere at $6$--$27\%$ fewer iterations, with flat sensitivity across an order of magnitude of its own threshold, and allocates per instance so that trivial cases exit early while hard ones think to the cap (Fig.~\ref{fig:descent}). Meanwhile $+\beta$-weighted information seeking degrades success dose-dependently in all four environments (resolved at both tested weights in every environment; monotone from the smallest weight in three), down to a ${\sim}10.5\times$ collapse on PushT (100 seeds; Fig.~\ref{fig:beta}): with a frozen model there is no learner to pay back curiosity; the bonus only drags plans into regions of least model reliability (Secs.~\ref{sec:controller},~\ref{sec:beta}). The controller transfers, one threshold per family, to two further planner families---TD-MPC2 on 19 DMControl tasks and DINO-WM---within a few percent of each family's best fixed depth on every healthy environment (Sec.~\ref{sec:crossfamily}).
-\item \textbf{Reversed, the epistemic signal is a coverage-conditioned robustness prior---and over-optimization is a structural blind spot it partially exposes.} Uncertainty-penalizing planning ($\beta{<}0$) is null-to-harmful under expert data---large penalties cost up to $13$ points---but pays a small premium on the one model trained from random-policy data: $+2.4$ to $+3.3$ points at the two largest penalties ($3$--$4\%$ relative), with CIs excluding zero yet magnitudes near or below the environment's noise floor, the whole negative range trending positive; a controlled model-quality ladder shows the gain switches on by coverage, not weakness---connecting EFE planning to pessimism in offline RL (Secs.~\ref{sec:reversed},~\ref{sec:ladder}). On the hardest environments, however, the planner exploits world-model errors: the planning cost improves while real success declines, and no cost-internal stopping rule can detect it. The epistemic signal marks the exploitation as measurable population-level drift into uncertainty---a diagnostic, not yet a per-instance alarm (Secs.~\ref{sec:blindspot},~\ref{sec:wall}).
-\item \textbf{Test-time learning is gated by the same coverage structure as the robustness prior.} A coverage-hole intervention---replicated across two independently trained models, with success-matched, sham-update, and data-volume controls flat---recovers $37.6$--$48.0\%$ of the deficit caused by a spatial training gap, yet never helps under broad coverage (Sec.~\ref{sec:online}).
-\end{enumerate}
-
-Together these give a usable answer to the title question. At test time, expected free energy is not an exploration objective; it is a compute controller: its descent tells you how long to think, its epistemic component where not to think---and, in aggregate, when thinking has started to cheat. Where the data leaves a gap the task forces you through, what fills it is not caution but learning.
+A second finding limits the first. On the Cube and DINO-WM Wall tasks, longer refinement can lower planning cost while lowering real success. The tested cost-internal rules follow that misleading improvement. Aggregate disagreement drifts upward, but the inexpensive per-instance alarms we evaluate do not reliably distinguish exploitation from healthy refinement. This distinction matters in practice: a signal that allocates compute on a plateau is not thereby a certificate that the selected plan is sound.
 
 \section{Related Work}
+Active inference casts perception and action through free-energy objectives \citep{friston2010fep,parr2022active}; deep implementations introduce learned representations and approximate inference \citep{ueltzhoffer2018daif,fountas2020daif,mazzaglia2021contrastive,mazzaglia2022fep}. The epistemic component requires assumptions beyond free-energy minimization alone \citep{millidge2021whence}, and Bellman-optimality results concern specified conditions \citep{dacosta2023reward}. Our study evaluates a measurable deployment surrogate. It does not equate stochastic disagreement with Bayesian information gain or test all active-inference formulations.
 
-\textbf{Active inference and EFE.} Active inference casts perception and control as free-energy minimization \citep{friston2010fep,parr2022active}; deep instantiations scale it with amortized variational inference \citep{ueltzhoffer2018daif,fountas2020daif,mazzaglia2021contrastive,mazzaglia2022fep}. The equivalence of world-model ELBOs and variational free energy makes Dreamer-family agents implicit active-inference systems \citep{hafner2023dreamerv3}, and Plan2Explore's ensemble-disagreement exploration implements the epistemic term of EFE during learning \citep{sekar2020plan2explore}. \citet{millidge2021whence} showed the epistemic term is not derivable from free-energy minimization alone; \citet{dacosta2023reward} characterize when active inference is Bellman-optimal. Our contribution is orthogonal: a frozen-model, matched-protocol measurement of what each EFE signal contributes at deployment.
+Latent world models support prediction and planning from high-dimensional observations \citep{hafner2019planet,hansen2022tdmpc,assran2025vjepa2}. Dreamer optimizes imagined returns \citep{hafner2023dreamerv3}, which alone does not make its policy objective an EFE objective. Plan2Explore uses disagreement for data collection during learning \citep{sekar2020plan2explore}. Our frozen-model intervention addresses a different question: whether preferring uncertain imagined trajectories improves task execution when their information cannot update the predictor.
 
-\textbf{Latent world models and planning.} We build on LeWM \citep{maes2026lewm}, a stable end-to-end JEPA from pixels with a standard shooting planner, in the JEPA/V-JEPA line \citep{assran2025vjepa2} and the broader model-based control literature \citep{hafner2019planet,hansen2022tdmpc}. Model exploitation by strong optimizers is a known MPC failure mode; we connect it to stopping rules and to the measurable drift of an uncertainty signal.
+Adaptive computation \citep{graves2016act} and iterative latent reasoning motivate per-instance compute allocation \citep{geiping2025recurrent,wang2025hrm,jolicoeur2025trm}. We study this decision inside shooting-based model predictive control. Uncertainty penalties also connect to pessimistic offline model-based reinforcement learning \citep{yu2020mopo,kumar2020cql}. The connection motivates the reversed-weight experiment, while the matched comparisons determine its observed scope.
 
-\textbf{Test-time compute and halting.} Adaptive computation has a long lineage \citep{graves2016act}; recurrent-depth and recursive-refinement reasoning scale test-time compute in latent space \citep{geiping2025recurrent,wang2025hrm,jolicoeur2025trm}. Our stopping rule transfers the idea to world-model planning with an interpretable signal (elite expected free energy) and documents both its value and its limits.
-
-\textbf{Pessimism and risk-sensitivity.} Uncertainty penalties are foundational in offline model-based RL \citep{yu2020mopo,kumar2020cql} and robust MPC. Our reversed-$\beta$ result recovers this principle inside the EFE framework and localizes its benefit to poor-coverage world models.
-
-\section{Setup: Measurable EFE Planning on a Frozen World Model}
+\section{Planning Signals and Experimental Protocol}
 \label{sec:method}
+\subsection{A measurable surrogate on frozen latent dynamics}
+Let $o_t$ denote the current image, $z_t$ its encoded latent state, and $z^g$ the encoded goal. The predictor $f_\theta$ advances the latent history under a candidate action sequence $a$. At each environment step, the cross-entropy method (CEM; \citealp{rubinstein1999cem}) samples candidates, retains low-cost elites, and refits its action distribution. After refinement, the first action block is executed and the next observed image starts a new solve. Thus iteration depth is computation within a solve, distinct from the number of environment interactions.
 
-\textbf{World model and planner.} LeWM encodes $224{\times}224$ observations into $z_t \in \mathbb{R}^{192}$ with a ViT-tiny encoder and predicts $\hat z_{t+1} = f_\theta(z_{\le t}, a_{\le t})$ autoregressively (18M parameters total). Planning is goal-conditioned shooting: CEM \citep{rubinstein1999cem} maintains a Gaussian over action sequences ($S{=}300$ samples, top-$k{=}30$ elites, horizon 5, action block 5) and refines it for up to $N$ iterations; each iteration scores candidates by imagining their latent futures.
+\begin{table}[t]
+\centering
+\caption{Primary LeWM configuration and evidence scales. Counts describe the recorded protocol; later batteries retain their own denominators in the appendix.}
+\label{tab:configuration}
+\small
+\begin{tabular}{ll@{\qquad}ll}
+\toprule
+Quantity & Setting & Quantity & Setting \\
+\midrule
+Model parameters & 18M & Image resolution & $224\times224$ \\
+Latent dimension & 192 & CEM samples / elites & 300 / 30 \\
+Horizon / action block & 5 / 5 & Refinement cap & 30 \\
+Stall threshold & $10^{-2}$ & Patience / minimum depth & 2 / 3 \\
+EMA coefficient & 0.5 & Episodes per run & 50 \\
+Initial controller seeds & 3--6 & Dose-response seeds per cell & 100 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\textbf{EFE cost.} We score candidates with $K$ stochastic imagination rollouts obtained by MC dropout in the predictor \citep{fountas2020daif}:
+For $K$ stochastic predictions of a candidate's terminal state, define the ensemble mean $\bar z_T(a)=K^{-1}\sum_{k=1}^{K}z_T^{(k)}(a)$. Our operational cost is
 \begin{equation}
-\mathcal{C}_\beta(a) \;=\; \underbrace{\big\lVert \bar z_T(a) - z^{\mathrm{goal}} \big\rVert^2}_{\text{pragmatic}} \;-\; \beta \, \underbrace{\operatorname{Var}_{k=1..K}\!\big[z^{(k)}_T(a)\big]}_{\text{epistemic}},
-\label{eq:efe}
+ \mathcal C_\beta(a)=P(a)-\beta U(a),\qquad
+ P(a)=\|\bar z_T(a)-z^g\|^2,
+ \label{eq:efe}
 \end{equation}
-where $\bar z_T$ is the ensemble-mean terminal latent. $\beta{>}0$ is the textbook information-seeking reading of EFE; $\beta{<}0$ penalizes uncertainty; $\beta{=}0$ with $K{=}1$ and dropout off reproduces the original LeWM planner bit-for-bit (verified). Both components are logged per candidate at every iteration. Their raw magnitudes differ by roughly $50$--$130\times$ on PushT; Appendix~\ref{app:scale} reports a dimensionless-$\beta$ sweep that controls for this imbalance.
+where $U(a)=K^{-1}\sum_{k=1}^{K}\|z_T^{(k)}(a)-\bar z_T(a)\|^2$ for $K>1$, and $U(a)=0$ for $K=1$. The evaluator sums coordinatewise terminal variance with divisor $K$; the pragmatic term likewise sums squared terminal-coordinate errors. Positive $\beta$ rewards disagreement and negative $\beta$ penalizes it. This is an EFE-inspired cost: $P$ measures goal distance, while $U$ is an uncalibrated proxy, not a posterior information-gain estimate. With $\beta=0$, $K=1$, and dropout disabled, the cost reduces to deterministic terminal GoalMSE scoring.
 
-\textbf{$\deltaefe$ halting.} Let $E_n$ be the mean elite cost after iteration $n$ (optionally EMA-smoothed). Refinement stops at the first $n \ge n_{\min}$ with
-\begin{equation}
-\frac{E_{n-1}-E_n}{|E_{n-1}|} < \varepsilon \quad \text{for $p$ consecutive iterations},
-\label{eq:halt}
-\end{equation}
-i.e., when a marginal iteration no longer buys free-energy descent. Every instance halts independently. An epistemic-aware variant additionally requires the elite epistemic term to settle. Setting $p \ge N$ recovers fixed-depth CEM exactly, an exact degenerate-equivalence anchor. Throughout, the \textbf{primary controller} is the cost-signal rule with one fixed configuration ($\varepsilon{=}10^{-2}$, $p{=}2$, $n_{\min}{=}3$, EMA $\alpha{=}0.5$) shared across all environments; the epistemic-aware and no-EMA variants are ablations, not selected per environment.
 
-\textbf{Protocol.} Four environments spanning navigation and manipulation: TwoRoom, PushT, OGBench-Cube, and DMC-Reacher; the first three world models are trained on expert data, Reacher's on random-policy data---an accidental but valuable quality gradient. Evaluation replays held-out start/goal pairs (50 episodes per run). Headline $\beta$-grid claims use 100 seeds; other experiments 3--6 seeds ($\pm$ denotes s.d.).
+The raw dose grid uses $K=4$ and predictor dropout at every weight, including $\beta=0$; its baseline therefore differs from the deterministic $K=1$ equivalence check. Changing the variance divisor or summing rather than averaging coordinates changes the units of $\beta$. Appendix~\ref{app:scale} reports magnitude-matched weights, but neither rescaling nor a larger ensemble calibrates information gain.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.82\linewidth]{figures/fig1_depth_curves.png}
-\caption{\textbf{Thinking-depth curves and the $\deltaefe$ controller across four environments.} Lines: success of fixed refinement depths. Stars: adaptive halting, plotted at its actually used mean depth. The controller lands on each environment's plateau without depth tuning: $22$ of 30 iterations on TwoRoom, $28$ on PushT, $22$ on Reacher.}
-\label{fig:depth}
+\includegraphics[width=\linewidth]{figures/main_pipeline.pdf}
+\caption{The complete evaluation flow. Observations and goals enter a receding-horizon planner; sampled futures are scored, elites update the action proposal, and a stall or budget decision ends refinement. Matched interventions change depth, uncertainty weight, or the stopping rule. In the separate coverage experiment, collected transitions feed the predictor-only online or sham update branch. Dataset-sampled success and used depth support the paired comparisons.}
+\label{fig:pipeline}
 \end{figure}
 
-\section{Results I: EFE Descent as a Compute Controller}
+\subsection{Stopping, pairing, and what is observable}
+Let $\mathcal E_n$ be the elite set at refinement iteration $n$, and let its mean cost be $e_n=|\mathcal E_n|^{-1}\sum_{a\in\mathcal E_n}\mathcal C_\beta(a)$. Write $E_n$ for the controller's monitored version, optionally smoothed by an exponential moving average. With the implementation's denominator guard, the relative descent statistic is
+\begin{equation}
+ q_n=\frac{E_{n-1}-E_n}{\max(|E_{n-1}|,10^{-8})},\qquad
+ \hat n=\min\{n\ge n_{\min}:q_{n-j}<\varepsilon\ \text{for }j=0,\ldots,p-1\},
+ \label{eq:halt}
+\end{equation}
+with the solve capped at $N$ if no eligible stall occurs. The predicate requires a full patience window; insufficient history cannot itself trigger stopping. With evaluation batch size one, every solve has its own stopping time. Setting patience beyond the available stall window recovers fixed-depth refinement, the degenerate-equivalence anchor checked before sweeps.
+
+
+The primary controller uses the shared configuration in Table~\ref{tab:configuration}. Epistemic-aware and unsmoothed variants are ablations. The environments span navigation and manipulation: TwoRoom, PushT, OGBench-Cube, and DMC-Reacher. The first group uses expert-data models; Reacher uses random-policy data. This contrast changes the environment as well as the data source, so it cannot independently identify coverage as a causal factor.
+
+Each contrast reuses dataset-sampled start--goal pairs and matched evaluation seeds. The behavioral evaluator does not enforce a training-disjoint split; these are task-execution evaluations, not a held-out generalization test. Tables distinguish seed standard deviations from paired confidence intervals. Rerun standard deviation describes single-run variability, not a lower bound on an estimable mean effect. Controller comparisons against seed dispersion remain descriptive: overlapping standard deviations do not establish equivalence.
+
+
+\subsection{Estimating success and compute without conflating their scales}
+The unit of pairing is a protocol-matched evaluation seed, with its sampled start--goal set reused across the compared arms. If $S_{r,A}$ and $S_{r,B}$ are success rates for seed $r$ under arms $A$ and $B$, the paired estimate is
+\begin{equation}
+ \widehat\Delta_{A-B}=\frac{1}{R}\sum_{r=1}^{R}(S_{r,A}-S_{r,B}).
+ \label{eq:paired_main}
+\end{equation}
+Its uncertainty depends on the distribution of paired differences, not just on the separate standard deviations of the two arms. Common starts, goals, and seeds can induce strong correlation between outcomes. Conversely, additional episodes under one seed do not automatically provide the same independent evidence as additional seeds. The replicate battery calibrates rerun variability but does not identify how uncertainty divides between training, evaluation seeds, and individual episodes. These distinctions motivate retaining each battery's evidence scale rather than pooling every run into one large denominator.
+
+Depth has a similarly specific interpretation. If each refinement iteration evaluates $S$ action candidates with $K$ stochastic rollouts over horizon $H$, a simple count of imagined transition evaluations is proportional to
+\begin{equation}
+ B_{\mathrm{imag}}(x)=S K H\,\hat n(x),\qquad
+ \eta_{\mathrm{iter}}=1-\frac{\mathbb E_x[\hat n(x)]}{N}.
+ \label{eq:compute_main}
+\end{equation}
+The second expression is the iteration saving relative to a fixed cap with the same per-iteration configuration. It is not an end-to-end runtime measurement. Encoding, action execution, batched stopping, and any uncertainty or online-update overhead contribute additional cost. Increasing the rollout count can consume more computation even if the chosen depth falls. Our principal compute comparison therefore reports used iterations alongside success and keeps ensemble-size changes in the ablations.
+
+\section{Cost Descent Allocates Compute on Plateau-Shaped Tasks}
 \label{sec:controller}
+The fixed-depth curves rise and saturate at environment-dependent rates (Appendix Figure~\ref{fig:depth}). A shallow common budget truncates useful optimization; a large common budget spends iterations after success has saturated. Table~\ref{tab:controller_main} places the primary controller beside the best fixed-depth reference and the competitive best-elite alternative. The primary estimates lie near the fixed references relative to the reported seed dispersion on plateau-shaped tasks, while using fewer iterations than the cap. This supports practical compute allocation in the evaluated regime, without a formal noninferiority conclusion.
 
-\textbf{Depth has an environment-specific optimum.} Success--depth curves (Fig.~\ref{fig:depth}) rise steeply and saturate at different depths: TwoRoom within the first third of the cap after a ${\sim}10\%$ relative gain, PushT similarly with a $44\%$ gain, Reacher climbing gently, Cube peaking early at its low ceiling. A fixed depth must be tuned per environment; too shallow forfeits up to a third of achievable success, too deep wastes compute ($3\times$ at $N{=}30$ vs.\ $N{=}10$ on TwoRoom).
-
-\textbf{The controller finds the plateau without being told where it is.} With one hyperparameter setting shared across environments, $\deltaefe$ halting matches the multi-seed success of the best fixed depth everywhere within seed noise, at $6$--$27\%$ less compute than the cap (Table~\ref{tab:stopping}); on Cube it inherits the over-optimization regime that no cost-internal rule can detect (Sec.~\ref{sec:blindspot}). It is conservative where the plateau starts early---on TwoRoom it thinks roughly $2\times$ past saturation---but dropping the EMA smoothing stops earlier at matched success (a $45\%$ saving), and a looser threshold roughly halves used depth (Fig.~\ref{fig:pareto-stop}); no setting we tested loses success.
-
-\textbf{Robust to its own knobs.} Sweeping the stall threshold across an order of magnitude and patience $p \in \{1,2,3\}$ varies mean used depth over a ${\sim}1.4\times$ range while success stays within the seed-noise band (Fig.~\ref{fig:pareto-stop}); the stopping decision is easy because most instances collapse their EFE within the first third of the budget---the stall is unambiguous (Fig.~\ref{fig:descent}).
-
-\textbf{Is the free-energy signal special? Partly.} We ran four competing stopping rules under the identical protocol---elite-variance stall, relative mean-change, best-elite cost stall, and elite-set stability---one shared threshold, tuned to favor the alternatives (App.~\ref{app:stopping}). The verdict is two-sided. The stall principle is generic: best-elite stall and mean-change both match the primary controller at $1.5$--$2.4\times$ lower depth. But seed-robustness separates the families: variance-stall collapses on PushT, mean-change carries nearly $3\times$ the dispersion on Reacher, and elite-geometry rules fire on a knife-edge threshold losing up to ${\sim}38\%$ of success---the two cost-internal statistics are the reliable carriers (Table~\ref{tab:stopping}). And every rule rides Cube's over-optimization down: the blind spot of Sec.~\ref{sec:blindspot} is a property of cost-internal stopping as a class. EFE's contribution is thus not the stall principle but what surrounds it: the most seed-robust descent signal, an epistemic-aware variant that pays where uncertainty is informative, and a drift diagnostic no geometric signal offers.
-
-\textbf{Depth goes where difficulty is.} Per-instance halting is bimodal: trivial instances (start on goal) exit at the 3-iteration floor, hard ones run to the cap. Where difficulty varies widely (PushT) the difficulty--depth correlation is moderate and positive across seeds; where it does not (TwoRoom) it vanishes, as it should (Fig.~\ref{fig:descent}). One slow-descending outlier---still improving at the cap---is exactly the instance a fixed budget would truncate.
-
-\begin{figure}[t]
+\begin{table}[t]
 \centering
-\begin{subfigure}[t]{0.58\linewidth}
-\includegraphics[width=0.76\linewidth]{figures/fig7_efe_descent.png}
-\end{subfigure}\hfill
-\begin{subfigure}[t]{0.39\linewidth}
-\includegraphics[width=0.76\linewidth]{figures/fig5_difficulty_corr.png}
-\end{subfigure}
-\caption{\textbf{Left: free-energy descent with per-instance halting points (red).} Most instances collapse within 5--10 iterations; the controller keeps thinking on the slow-descent outlier. \textbf{Right: harder instances think longer} where difficulty varies (PushT, $r{\approx}0.3$).}
-\label{fig:descent}
-\end{figure}
+\caption{Success (\%, mean $\pm$ sample s.d., denominator $R-1$) and mean refinement depth; 50 episodes per seed. Seed counts (fixed, primary, best-elite) are TwoRoom $(3,5,3)$, PushT $(5,5,3)$, and Cube/Reacher $(3,3,3)$. The fixed depth is selected from the evaluated grid. Unequal seed sets make these marginal means descriptive; exact sets are in Appendix Table~\ref{tab:stopping}.}
+\label{tab:controller_main}
+\small
+\begin{tabular}{lccc}
+\toprule
+Environment & Best fixed & Primary & Best-elite \\
+ & success @ depth & success @ depth & success @ depth \\
+\midrule
+TwoRoom & $90.0\pm3.5$ @ $30$ & $88.0\pm5.1$ @ $22.0$ & $89.3\pm5.8$ @ $9.3$ \\
+PushT & $88.4\pm5.5$ @ $30$ & $87.2\pm6.4$ @ $28.3$ & $87.3\pm3.1$ @ $15.3$ \\
+Cube & $67.3\pm9.0$ @ $10$ & $63.3\pm6.1$ @ $28.1$ & $63.3\pm4.6$ @ $15.8$ \\
+Reacher & $72.0\pm7.2$ @ $30$ & $74.7\pm3.1$ @ $22.3$ & $74.0\pm2.0$ @ $9.3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\section{Results II: What the Epistemic Term Is (Not) For}
+The primary rule is conservative when the plateau begins early. Removing smoothing or relaxing the threshold stops sooner in the reported sweeps without a resolved success loss. The same sweeps show that the useful region is not a single finely tuned threshold (Appendix Figure~\ref{fig:pareto-stop}). Per-instance traces explain this behavior: quickly solved cases stall early, whereas slowly improving cases continue toward the cap. The observed difficulty--depth association is stronger where task difficulty varies substantially (Appendix Figure~\ref{fig:descent}). This is an allocation pattern, not evidence that the controller directly measures difficulty.
+
+The comparison to other stopping statistics qualifies EFE's contribution. Best-elite cost stall is competitive and often uses much less depth. Mean-change has a mixed depth advantage and larger dispersion in a reported Reacher comparison; variance stall is unstable on PushT. Elite-set geometry either fails to trigger or triggers abruptly when its threshold changes (Appendix~\ref{app:stopping}). The evidence supports cost-stalling as a useful principle. It does not establish that mean EFE descent is uniquely suited to that role, and all evaluated rules retain the exploitation failure discussed below.
+
+\section{The Epistemic Signal Has Different Deployment Roles}
 \label{sec:beta}
+\subsection{Rewarding and penalizing disagreement}
+Positive disagreement weights degrade success across the uniform dose-response grid (Appendix Figure~\ref{fig:beta}). Larger rewards increasingly prefer uncertain trajectories; the most severe decline occurs on PushT. Table~\ref{tab:signals_main} retains the main numerical contrasts. A plausible interpretation is that uncertain futures offer no learning benefit to a frozen predictor while changing the selected action distribution. The experiment establishes the observed failure of this surrogate bonus in the tested regime, not a universal claim against information seeking under partial observability or continued learning.
 
-\begin{figure}[t]
+\begin{table}[t]
 \centering
-\includegraphics[width=0.62\linewidth]{figures/roles_v4.pdf}
-\caption{\textbf{Three test-time uses of the same uncertainty signal.} Seeking uncertainty (the textbook exploration reading) fails on a frozen model; avoiding it is robust planning and pays where the model's training data has gaps; feeding it to the halting controller governs how long to think.}
-\label{fig:roles}
-\end{figure}
+\caption{Selected signal contrasts from the uniform dose-response grid and transfer analyses. Percentage-point (pp) differences and relative changes are explicitly distinguished. The dose grid uses 100 paired seeds per cell. Intervals are paired $t$ intervals; multiplicity-adjusted results for all 28 contrasts appear in Appendix Table~\ref{tab:beta_audited}. Other rows retain the distinct protocols of the cited appendices.}
+\label{tab:signals_main}
+\small
+\begin{tabular}{p{0.34\linewidth}p{0.35\linewidth}p{0.22\linewidth}}
+\toprule
+Comparison & Recorded result & Scope \\
+\midrule
+PushT success, $\beta=0,+10,+50$ & $86.2\%,31.6\%,8.2\%$; pooled collapse $\sim10.5\times$ & Appendix~\ref{app:scale} \\
+Positive $\beta=+10$, across environments & $-3.5$ to $-54.7$ pp & Paired intervals exclude zero \\
+Positive $\beta=+50$, across environments & $-13.0$ to $-78.1$ pp & Paired intervals exclude zero \\
+Reacher, $\beta=-20,-50$ & $+2.38$, $+3.34$ pp; $3$--$4\%$ relative & Positive after Holm adjustment \\
+Reacher, $\beta=-10$ & $+0.86$ pp; CI $[-0.45,+2.17]$ & Interval includes zero \\
+PushT, $\beta=-3$ & $+1.42$ pp; CI $[+0.61,+2.23]$ & Positive after Holm adjustment \\
+TwoRoom, $\beta=-20,-50$ & $-4.7,-13.4$ pp & Paired intervals exclude zero \\
+PushT, $\beta=-50$ & $-4.5$ pp & Paired interval excludes zero \\
+TD-MPC2 shared-threshold rule & $98.9\%$ of best tuned return; worst $96.1\%$; mean depth $3.8$ & 19 tasks; Appendix~\ref{app:tdmpc2} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/dose_response_main.pdf}
-\caption{\textbf{Dose--response of the epistemic weight $\beta$ (100 seeds per cell, 50 episodes each).} (a) Success vs.\ $\beta$ (symlog); dashed lines mark each environment's own $\beta{=}0$ baseline, shaded bands the per-environment replicate noise floor ($2.1$--$3.7$ points). Positive $\beta$ degrades success in every environment; negative $\beta$ is null-to-harmful on the expert-data environments and yields a small gain only on Reacher (random-policy data), trending positive with CIs excluding zero at the two largest penalties yet magnitudes near the noise floor. (b) Seed-paired contrasts against $\beta{=}0$ with $95\%$ CIs. Replicate-noise calibration and per-seed collapse ratios in App.~\ref{app:scale} (Fig.~\ref{fig:dosefull}).}
-\label{fig:beta}
-\end{figure}
-
-\textbf{Information seeking is a test-time toxin.} Fig.~\ref{fig:beta} shows dose-dependent degradation with $+\beta$ in every environment at 100 seeds per cell: every environment's deficit at $\beta{=}{+}10$ and $\beta{=}{+}50$ excludes zero under a seed-paired test (from $-5.7$ points on Reacher to $-54.7$ on PushT at $\beta{=}{+}10$; $-13.0$ to $-78.1$ at $\beta{=}{+}50$), and the decline is monotone from $\beta{=}{+}3$ on in three environments, with Reacher's onset at $\beta{=}{+}10$. Severity tracks precision requirements: success falls ${\sim}1.7\times$ on TwoRoom and ${\sim}10.5\times$ on PushT over the dose range ($86.2 \to 31.6 \to 8.2$ at $\beta{=}0/{+}10/{+}50$). The mechanism is plain: with a frozen model, information gain has no learner to pay it back, so the bonus only relocates plans into the model's least reliable regions. This is, to our knowledge, the first multi-environment dose--response confirmation that EFE's epistemic drive is not intrinsically beneficial \citep{millidge2021whence} in the deployment regime. The asymmetry is not a units artifact: it survives a dimensionless, magnitude-matched weight (App.~\ref{app:scale}).
-
-\subsection{Reversed: the epistemic term as a robustness prior}
+\subsection{Penalties and their evidence boundary}
 \label{sec:reversed}
+Reversing the sign changes the question from seeking uncertainty to avoiding it. Reacher improves by $2.38$ and $3.34$ points at $\beta=-20,-50$, with paired $95\%$ intervals $[1.04,3.72]$ and $[1.83,4.85]$. PushT also has a smaller positive contrast at $\beta=-3$ ($1.42$ points). All three survive an exploratory Holm adjustment over the 28 contrasts; the benefit is therefore not exclusive to random-policy Reacher. Strong penalties harm TwoRoom and PushT. These are modest average effects, with substantial run variability, and do not establish a coverage mechanism. The earlier rule requiring an effect to exceed rerun s.d. is retained as a historical robustness heuristic in Appendix~\ref{app:scale}, separately from inference on the mean.
 
-Penalizing uncertainty ($\beta{<}0$) turns Eq.~\ref{eq:efe} into risk-averse planning, and its value tracks the world model's training data. At 100 seeds per cell the picture is sharp (Fig.~\ref{fig:beta}b). On the expert-data environments the penalty never helps beyond noise---the one contrast whose CI clears zero (PushT $\beta{=}{-}3$: $+1.4$) sits below that environment's $3.2$-point replicate floor---and at larger weights it harms: TwoRoom loses $4.7$ points at $\beta{=}{-}20$ and $13.4$ at $\beta{=}{-}50$, PushT $4.5$ at $\beta{=}{-}50$, all seed-paired CIs excluding zero. On Reacher---the one model trained on random data---the whole negative range trends positive, and the trend shows CIs excluding zero at the two largest penalties: $+2.4$ points at $\beta{=}{-}20$ and $+3.3$ at $\beta{=}{-}50$ ($3$--$4\%$ relative), yet magnitudes near or below the environment's $3.7$-point replicate floor, with $+0.9$ at $\beta{=}{-}10$ unresolved. The effect is directionally consistent but smaller than the initial 20-seed estimate suggested, and it is the only positive cell block in the grid, sitting exactly where the coverage account predicts. This is the offline-RL pessimism principle \citep{yu2020mopo,kumar2020cql} operating inside the EFE framework: the reversed epistemic signal pays where the model has coverage gaps to avoid, and costs where it has none. Reacher differs in more than data quality, so coverage is a hypothesis here; Sec.~\ref{sec:ladder}'s controlled sweep establishes it---degrading quality alone never reproduces the gain. The gain is robust to the proxy's knobs---stable across ensemble size and moderate dropout rates (App.~\ref{app:scale}).
-
-Consistently, the epistemic-aware stopping rule (halt only when pragmatic descent stalls and the epistemic signal settles) is the best-performing variant on Reacher (a ${\sim}5\%$ relative gain over cost-only halting; Table~\ref{tab:stopping}) and indistinguishable elsewhere---the uncertainty signal helps exactly where it is informative.
-
-\subsection{A causal test: the model-quality ladder}
+\subsection{What the checkpoint ladder identifies}
 \label{sec:ladder}
+A cross-environment comparison cannot separate training coverage from all other task differences. We therefore vary checkpoints while holding each environment and planner protocol fixed, grading checkpoints by held-out one-step prediction error. TwoRoom does not reproduce a penalty benefit across its quality ladder; Reacher benefits at several weak-to-intermediate rungs and less consistently near its ceiling. This weakens an account based solely on scalar prediction quality. It remains associational because training time and model state change with the checkpoint, while coverage itself is not independently manipulated.
 
-Cross-environment contrasts conflate data quality with other differences. The controlled test is to hold the environment, planner, and protocol fixed and vary only the world model: we evaluate per-epoch checkpoints from LeWM's own training trajectory on TwoRoom and Reacher---a within-environment quality ladder---grading each by held-out one-step probe error and re-running the $\beta$ contrast and both adaptive controllers at every rung (App.~\ref{app:ladder}; Fig.~\ref{fig:ladder}).
+The epistemic-aware controller is also mixed across ladder rungs. Its favorable result on the released Reacher setting does not justify selecting it as a universal default. A weak predictor can provide a weak uncertainty estimate, and neither a lower prediction error nor a larger disagreement value guarantees a more useful control signal. Appendix~\ref{app:ladder_diagnostic} retains the diagnostic and Appendix~\ref{app:ladder} its numerical grid.
 
-\textbf{Coverage, not quality, switches the penalty on.} On TwoRoom, whose expert data fully covers the task, checkpoints spanning nearly three orders of magnitude in probe error show no negative-$\beta$ gain at any rung---even where success roughly halves (Fig.~\ref{fig:ladder}, left). On random-policy Reacher the penalty pays across the weak-to-mid ladder, compressing but staying positive as the model strengthens, intermittent only near the success ceiling (Fig.~\ref{fig:ladder}, right). A detail sharpens the causal reading: one Reacher checkpoint regresses in probe error and the largest gain sits on that regression, so the gain tracks probe error, not training time. The revised principle: the penalty pays where the training data leaves gaps to avoid; a weak model with complete coverage has nothing to avoid.
-
-\textbf{Halting across the ladder.} The cost-stall controller matches or exceeds fixed depth within seed noise at every rung but one---a strong Reacher rung where it gives up roughly a tenth of baseline success (App.~\ref{app:ladder}). The epistemic-aware variant is mixed: indistinguishable from cost-only halting on TwoRoom, below it at the weakest rungs of both ladders, and seed-replicated in opposite directions at two adjacent strong Reacher rungs---the epistemic estimate of a badly-trained model is itself untrustworthy. We therefore treat it as an option rather than a default.
-
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.82\linewidth]{figures/fig13_ladder.png}
-\caption{\textbf{Coverage gates the uncertainty penalty; quality modulates it.} Success at $\beta{=}0$ vs.\ $\beta{=}{-}10$ per ladder checkpoint vs.\ held-out probe MSE (log scale; error bars: s.d.; App.~\ref{app:ladder}). TwoRoom (full coverage): the curves coincide at every rung, including the weakest. Reacher (random-policy data): $\beta{=}{-}10$ sits above $\beta{=}0$ across the weak-to-mid rungs, intermittent at the strongest and never reversed. Stars: released-model anchors (Reacher $81.0{\pm}1.0$ vs.\ $72.0{\pm}5.9$; TwoRoom $88$ vs.\ $90$).}
-\label{fig:ladder}
-\end{figure}
-
-\subsection{The blind spot: over-optimization is invisible from inside the cost}
+\subsection{Over-optimization remains a blind spot}
 \label{sec:blindspot}
+Cube departs from the plateau pattern. Its success peaks before the cap, while the optimized cost continues to improve. The primary controller runs late and inherits degraded success; alternative cost and geometry statistics do not reliably recover the earlier peak. Over the same solves, average elite disagreement rises as pragmatic cost falls. This aggregate drift is consistent with the optimizer moving into less reliable regions of the model, but its per-solve behavior is too variable to supply a dependable alarm.
 
-Cube provides the cautionary case study. Its depth curve peaks shallow and declines by ${\sim}6$--$9\%$ relative at the cap: the optimizer over-fits the world model's errors, a planning analogue of reward hacking. The $\deltaefe$ controller does not stop it---it runs to ${\sim}95\%$ of the cap and inherits the degraded success, because on every instrumented solve the planning cost is still improving while real success falls. \textbf{No stopping rule that watches only the optimized objective can see this failure}---the objective is the thing being exploited. The battery confirms it: no alternative signal detects it either, cost-based and geometric rules alike landing at or below the early-depth peak (Table~\ref{tab:stopping}).
-
-The epistemic signal offers a partial exit. Over the same solves, while the pragmatic term falls by ${\sim}70\%$, the elite epistemic term rises by $1.38\times$ on average (Fig.~\ref{fig:blindspot}): late-stage optimization measurably drifts candidates into higher-uncertainty regions. The drift is population-level (per-solve it rises monotonically in under a third of solves)---a diagnostic, not yet a per-instance alarm; arming it directly returns a negative (App.~\ref{app:guard}).
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.42\linewidth]{figures/blindspot_v4.pdf}
-\caption{\textbf{The blind spot's signature.} Past the useful depth (dashed), the optimized cost keeps improving while true success degrades---invisible to any cost-internal stopping rule---and the epistemic signal drifts upward, marking the slide into model exploitation.}
-\label{fig:blindspot}
-\end{figure}
-
-\subsection{A second, larger blind spot}
+\subsection{Failure on a released planner}
 \label{sec:wall}
+The recovered DINO-WM battery uses five seeds, 50 starts per seed, and a cap of 30. On Wall, mean success peaks at iteration 11 and then falls by $38\%$ by the cap while internal cost continues to fall (Appendix Figure~\ref{fig:wall}). This peak is selected retrospectively from the common-depth mean curve. Cost-only halting uses $97\%$ of the cap and has almost the same final success as fixed depth. A fixed-depth $K=5$ ensemble scores higher, but it has no halting events: this is an ensemble-cost comparison, not evidence for epistemic-aware stopping. It also spends five stochastic rollouts per candidate, so the comparison is not compute-matched. These recovered runs replace the earlier three-seed, cap-50 summaries.
 
-Cube's decline could be dismissed as a quirk of our own pipeline: a modest drop, one environment, one family. DINO-WM's Wall removes both outs. On a released, third-party checkpoint the fixed-depth curve rises to an early peak and then collapses: success falls by nearly half between peak and full budget, in every seed---several times Cube's and still declining at the cap (Fig.~\ref{fig:wall}). This is the signature of Sec.~\ref{sec:blindspot}---the optimizer keeps descending a cost the model is happy to misprice---at a severity that turns a compute-allocation question into a correctness question.
+The guard battery directly tests whether the aggregate drift can become a stopping signal. Tight guards sometimes recover part of Cube's lost success but also halt prematurely on healthy tasks. Further cheap detectors built from disagreement and prediction--realization traces fail to separate the regimes reliably (Appendix~\ref{app:guard}). We therefore report disagreement as a population diagnostic, not as an operational detector of failure on the next instance.
 
-The cost-internal rules behave as the class-property claim predicts. The transferred $\deltaefe$ rule finds no stall to act on: the internal cost keeps improving to the end of the halting budget, so it lands at the success of its budget---recovering only ${\sim}70\%$ of the peak, indistinguishable from fixed depth. The epistemic-aware variant rides to the cap like the rest---as a stopping rule it is no better---but lands above the cost-only rule in 4 of 5 seeds, recovering over nine-tenths of peak success: its ensemble-mean objective is harder to exploit, so the same depth does less damage. The mitigation comes from averaging, not stopping (Fig.~\ref{fig:wall}). Wall thus upgrades the blind spot to a cross-family failure mode: wherever refinement starts exploiting model error, every rule that watches only cost-internal signals---ours included---follows the cost over the cliff, and we found no cheap per-instance detector (App.~\ref{app:guard}).
+\section{Learning Through a Coverage Hole}
+\label{sec:online}
+Avoidance cannot repair every coverage gap. If the goal requires entering an unfamiliar region, the planner needs usable dynamics there. We intervene directly by removing training episodes that enter a corner of TwoRoom, while retaining random-drop and full-data controls. All are evaluated on goals inside the held-out region. The online adapter changes only the latent predictor, using the original training objective on collected transitions together with replay and a parameter anchor. Frozen controls follow the same sequential protocol; zero updates reproduce standard evaluation.
 
-\begin{figure}[t]
+\begin{table}[t]
 \centering
-\includegraphics[width=0.74\linewidth]{figures/fig12_wall_collapse.png}
-\caption{\textbf{DINO-WM: PushT plateaus, Wall collapses (released checkpoints, 3 seeds; gray: per-seed, red: mean).} Wall's fixed-depth success peaks at $0.56{\pm}0.02$ (depth 15) and declines in every seed to $0.31{\pm}0.07$ at the 50-iteration cap---a ${\sim}44\%$ peak-to-cap drop. Cost-internal halting finds no stall during the collapse: the $\deltaefe$ rule runs to its 30-iteration cap on nearly every episode, landing at $0.39$--$0.41{\pm}0.05$ (fixed depth 30: $0.39{\pm}0.04$---not the peak); the epistemic-aware variant also rides to the cap yet lands at $0.52{\pm}0.08$, above the cost-only rule in 4 of 5 seeds. Full grids: App.~\ref{app:tables}.}
-\label{fig:wall}
-\end{figure}
+\caption{Coverage intervention, recovered sample \#2 battery. Success (\%, mean $\pm$ sample s.d., denominator $R-1$); 50 episodes per seed. The first four columns use $\{42,7,123,5,99\}$ ($R=5$); the released anchor uses $\{42,7,123\}$ ($R=3$). Frozen, online, and sham arms share each column's seed set. ``Matched'' is the random-drop e2 checkpoint matched on frozen success. Deficit recovery instead uses the random-drop e3/e5 references (87.2\%/83.2\%).}
+\label{tab:adaptation_main}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Arm & Hole e3 & Hole e5 & Matched & Full e2 & Released \\
+$R$ & 5 & 5 & 5 & 5 & 3 \\
+\midrule
+Frozen & $37.2\pm6.1$ & $44.0\pm4.2$ & $37.2\pm6.9$ & $70.8\pm3.6$ & $75.3\pm8.1$ \\
+Online & $56.0\pm3.2$ & $62.8\pm8.8$ & $34.8\pm7.6$ & $76.4\pm4.8$ & $74.0\pm7.2$ \\
+Sham & $46.4\pm3.6$ & $55.6\pm7.1$ & $38.0\pm6.3$ & $80.8\pm5.6$ & --- \\
+Online $-$ sham (pp) & $+9.6$ & $+7.2$ & $-3.2$ & $-4.4$ & --- \\
+Deficit recovered & $37.6\%$ & $48.0\%$ & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\input{sections/trackf_draft}
+The controls answer different questions. The volume-matched reference removes the same amount of data at random, isolating spatial removal from data volume. The success-matched checkpoint instead matches the early hole model's frozen success; it is the ``matched'' column in Table~\ref{tab:adaptation_main}. The recovered fraction uses the volume-matched reference (Eq.~\ref{eq:coverage_main}). Full-data and released checkpoints have different training histories. Region-goal evaluation targets the removed dynamics; it does not establish an average benefit over arbitrary goals or coverage gaps.
 
-\section{Results III: One Rule, Three Families}
+Online updates recover part of the hole-induced deficit at each reported checkpoint, and the learning benefit replicates across independently trained samples. Sham updates with shuffled targets recover part of that benefit. The online-minus-sham increment is positive in the tested hole cells and lacks the same positive pattern in the controls. This supports a contribution from the correct target pairing, with a material limitation: shuffling may change gradient norms and can retain state-distribution information. The contrast cannot by itself isolate all semantic content from all nonspecific update effects.
+
+
+Prediction loss improves on collected transitions even in conditions where planning does not improve, while sham updates can improve hole-task success. Predictor loss is therefore not a sufficient operational measure of adaptation value. On broad-coverage Reacher the recipe has no replicated benefit across the tested rungs. Conversely, the frozen uncertainty penalty helps at some Reacher rungs but its coverage-hole benefit does not replicate across training samples. A hypothesis consistent with these results is that caution helps when a planner can route around a gap, whereas learning helps when the task forces it through one.
+
+\section{Other Planner Families and the Limits of Internal Progress}
 \label{sec:crossfamily}
-
-If free-energy-descent stalling is a principle rather than an artifact of LeWM's cost landscape, the same rule---same statistic, same stall test, one threshold per family---should transfer to planners it has never seen. We test two further families with released, third-party checkpoints.
-
-\textbf{TD-MPC2: nineteen tasks, one threshold.} TD-MPC2 \citep{hansen2024tdmpc2} refines action distributions by iterated MPPI against a learned latent value; we treat MPPI iterations as depth, apply Eq.~\ref{eq:halt} to the elite planning cost, and evaluate released single-task checkpoints on 19 DMControl tasks. The transferred rule at its tightest threshold matches the best tuned fixed depth to within $98.7\%$ on average ($95\%$ worst-case) at roughly a third of the budget (App.~\ref{app:tdmpc2}).
+The same relative stall statistic is evaluated in additional planner families, using a shared threshold within each family. TD-MPC2 \citep{hansen2024tdmpc2} refines action distributions through MPPI against learned latent values; DINO-WM \citep{zhou2024dinowm} uses CEM over dynamics on frozen visual features. Table~\ref{tab:signals_main} reports TD-MPC2 return relative to its best tuned depth and its used iterations. In the recovered five-seed battery, DINO-WM PushT has equal mean success at the fixed cap and the shared-threshold controller, with $12\%$ fewer iterations (Appendix~\ref{app:dino}), whereas Wall loses success under continued refinement (Section~\ref{sec:wall}). These are evaluations of a shared statistic across families. The task/seed split used to choose each family threshold is not yet established; untouched threshold transfer is therefore not claimed.
 
 
-\textbf{DINO-WM: a third family, pre-trained features.} DINO-WM \citep{zhou2024dinowm} plans by CEM over a dynamics model on frozen DINOv2 features. On PushT the fixed-depth curve mirrors LeWM's healthy environments: the transferred rule halts on the plateau at just over half the budget, matching each seed's full-budget success within noise (App.~\ref{app:dino}; second environment: Sec.~\ref{sec:wall}).
-
-
-Taken together: one stall rule, three families, one threshold each---within a few percent of each family's best tuned fixed depth wherever the curve is healthy (Sec.~\ref{sec:wall}).
-
-\section{Test-Time Learning and a Coverage Decomposition}
+\subsection{Stopping regret and coverage gap}
 \label{sec:regret}
+The following success-curve formalism covers the success-rate tasks, not unnormalized TD-MPC2 returns. Let $x$ denote a sampled start--goal instance and $\omega$ planner randomness. Fixed-depth episode curves use the same depth at every control step. For the following idealization, let $\tilde d(x,\omega)\in\{n_{\min},\ldots,N\}$ select a uniform depth for an episode, and let $s(d,x)\in[0,1]$ be success probability after integer depth $d$, and define the allowed-depth oracle $d^*(x)\in\arg\max_{d\in\{n_{\min},\ldots,N\}}s(d,x)$. The adaptive stopping regret is
+\begin{equation}
+ r_{\mathrm{stop}}(x,\omega)=s(d^*(x),x)-s(\tilde d(x,\omega),x),\quad
+ \mathcal R_{\mathrm{stop}}=\mathbb E_{x,\omega}[r_{\mathrm{stop}}(x,\omega)].
+ \label{eq:stopmain}
+\end{equation}
+This oracle ranges over uniform-depth episode policies. Our actual controller instead chooses a sequence of per-step depths; the scalar analysis is explanatory and does not measure its episode-policy regret. Even for the hypothetical uniform-depth policy, identifying the curve-adaptive term with measured success requires conditional independence of selected depth and rollout outcomes given the instance. The common-fixed-depth population gap lower-bounds curve-based oracle regret whenever both use the same adaptive term, without that identification assumption. Post-hoc depth selection can bias the tabulated fixed reference upward against adaptation; its finite-sample gap is not a confidence bound.
 
-Across the preceding results, two axes of improvement emerge that
-do not interact in a $2{\times}2$ factorial (Table~\ref{tab:regret}; interaction
-$+0.4$\,pts against $3.7$--$5.9$\,pts cell dispersion, App.~\ref{app:regret}).
-Stopping regret---success lost to a suboptimal depth choice---is
-reduced to within seed noise by the controller across the three families
-(Sec.~\ref{sec:crossfamily}).
-Model regret---success forfeited to coverage gaps in a frozen model---is
-irreducible by any allocation of depth and instead opens onto test-time
-learning: on a controlled TwoRoom coverage hole, a lightweight online adapter
-recovers $37.6$--$48.0\%$ of the hole-induced deficit at two checkpoints, every seed
-positive, and is a no-op on the full-data and released models
-(Sec.~\ref{sec:online}; App.~\ref{app:online}). Where refinement exploits
-world-model error, the blind spot is structural: no halting rule
-reading only the optimized objective can reliably detect it
-(App.~\ref{app:regret}, Prop.~2; Secs.~\ref{sec:blindspot},~\ref{sec:wall}).
+A separate descriptive gap concerns training coverage (Section~\ref{sec:online}, including the distinct matched controls). Let $S_{\mathrm{match}}$ be success of the volume-matched frozen reference, $S_{\mathrm{hole}}$ success of the hole model, and $S_{\mathrm{online}}$ success after adaptation under the same region-goal protocol. Then
+\begin{equation}
+ G_{\mathrm{hole}}=S_{\mathrm{match}}-S_{\mathrm{hole}},\qquad
+ \rho_{\mathrm{recovered}}=\frac{S_{\mathrm{online}}-S_{\mathrm{hole}}}{G_{\mathrm{hole}}}.
+ \label{eq:coverage_main}
+\end{equation}
+The ratio depends on the executed adaptation budget. The fraction is descriptive and unclipped: it may be negative or exceed unity. A stable inferential interpretation requires a reference gap separated from zero and a paired interval on the ratio, which are not established by point estimates alone. This is a reference-based decomposition, not a bound on all model error. The factorial and coverage tables use distinct recovered online-run sets, with means $55.2$ and $56.0$ under the same labeled condition. Their per-seed outcomes differ, so they are retained as separate runs rather than assigned an unverified protocol explanation.
 
-\section{Ablations and Robustness}
-Ensemble size $K \in \{1,2,4,8\}$ leaves success flat on PushT, so the mean-imagination smoothing in Eq.~\ref{eq:efe} is not load-bearing; single-rollout baselines confirm the null on TwoRoom. Extending fixed depth $1.7\times$ past the plateau moves PushT within noise---degradation is real only where the model is weakest (Cube). Full per-run tables: App.~\ref{app:tables} and the released logs.
+Appendix~\ref{app:regret} states the formal obstruction behind the blind spot. The appendix constructs success curves with exactly identical deterministic cost traces (hence identical observable trace distributions) but incompatible optimal depths, yielding a positive worst-case regret lower bound for every deterministic trace-only rule and a separate expected bound for randomized rules. Exact trace equality is a construction assumption, not an established property of Cube or Wall. Exploitation here means that optimizing model cost lowers real task success. The stall node in Figure~\ref{fig:pipeline} has no external success signal to disambiguate the constructed cases. The finite detector battery illustrates this limitation; it does not prove that every uncertainty-based or externally informed detector must fail.
 
-\section{Discussion and Limitations}
+\subsection{Late-stopping loss tracks the post-peak decline}
+The success curve supplies a precise distinction between harmless extra computation and damaging over-optimization. Under the appendix's weakly unimodal shape assumption (nondecreasing before the earliest peak and nonincreasing afterward), let $d_p(x)$ be the earliest maximizing depth. Define the pre-peak shortfall and post-peak decline by
+\begin{equation}
+ G(x)=s(d_p(x),x)-s(n_{\min},x),\qquad
+ D(x)=s(d_p(x),x)-s(N,x).
+ \label{eq:shape_main}
+\end{equation}
+Both are nonnegative, but they describe different errors. An early stop can forfeit progress before the optimum; a late stop can hurt only to the extent that success declines afterward. Monotonicity on each side of the earliest peak gives the pointwise inequality
+\begin{equation}
+ r_{\mathrm{stop}}(x,\omega)\le
+ G(x)\mathbf1[\tilde d(x,\omega)<d_p(x)]
+ +D(x)\mathbf1[\tilde d(x,\omega)>d_p(x)].
+ \label{eq:shape_bound_main}
+\end{equation}
+Taking expectations gives Appendix~\ref{app:regret}'s early/late bound. A conservative rule can waste iterations on a plateau yet preserve success; it can incur loss on a declining curve. This is an explanation under an assumed per-instance success curve, not an estimate of our per-step controller's episode regret or a consequence of decreasing model cost.
+
+\begin{table}[t]
+\centering
+\caption{Compute allocation and exploitation diagnostics. The DINO-WM values are re-aggregated from five seeds at cap 30 with sample standard deviations; the factorial is a separate five-seed paired experiment. Other trace diagnostics retain their stated evidence scale.}
+\label{tab:failure_main}
+\small
+\begin{tabular}{p{0.46\linewidth}p{0.45\linewidth}}
+\toprule
+Diagnostic & Recorded result \\
+\midrule
+Primary iteration savings on plateau tasks & $6$--$27\%$ relative to the cap \\
+No-EMA TwoRoom iteration saving & $45\%$; mean depth $16.4$ \\
+Best-elite versus primary mean depth & $1.5$--$2.4\times$ lower, with similar success estimates \\
+Cube pragmatic cost / elite disagreement & Cost falls $\sim70\%$; disagreement rises $1.38\times$ \\
+Cube monotone per-solve disagreement rise & Fewer than one third of solves \\
+DINO-WM Wall common-depth mean peak & $0.576\pm0.054$ success at depth 11 \\
+DINO-WM Wall fixed-depth full budget & $0.356\pm0.026$ at depth 30; $38.2\%$ relative loss \\
+DINO-WM Wall halt / fixed $K=5$ & $0.364\pm0.043$ / $0.508\pm0.066$; depth $29.04$ / $30$ \\
+Inference-by-learning interaction & $+0.4$ pp; paired bootstrap CI $[-4.0,+4.8]$; 5 seeds \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The factorial interaction in Table~\ref{tab:failure_main} has a wide paired interval that includes zero. It does not establish additivity or independent causal effects. The recovered DINO-WM comparison has matched seeds and a common cap, but its $K=5$ arm changes per-iteration compute; its success cannot be credited to earlier stopping.
+
+\section{Ablations, Scope, and Limitations}
 \label{sec:limits}
-Our claims are scoped to test-time planning on frozen models in near-fully-observed, short receding-horizon control, with an uncalibrated MC-dropout proxy for the epistemic term; one world-model family at moderate scale anchors the dissection (Sec.~\ref{sec:crossfamily} adds two), and the $2{\times}2$ of Sec.~\ref{sec:regret} resolves interactions only at the seed-dispersion scale. Partially observed settings, where belief updates matter, are where the epistemic term should recover its classical role \citep{sekar2020plan2explore}. The blind spot, stated structurally (App.~\ref{app:regret}), is invisible to any cost-internal detector, ours included---the clearest opening for extending the halting principle to other iterative latent reasoners.
+Ensemble-size and single-rollout ablations do not make mean-imagination smoothing load-bearing for the reported healthy LeWM tasks. Extending depth beyond a plateau leaves PushT within the measured noise, whereas Cube and Wall degrade. Appendix~\ref{app:scale} also shows why normalization across families requires care: a large common value offset can make magnitude matching overweight uncertainty. Candidate-value spread is more relevant to ranking plans, but the incomplete TD-MPC2 dose columns are not a paired cross-family replication.
+
+Our evidence concerns near-fully-observed, short receding-horizon control, with a moderate-scale world model anchoring the dissection. In partially observed tasks, information can improve a belief state even without updating predictor parameters; that benefit is outside this experiment. Online adaptation is tested with a particular update recipe and coverage manipulation. The behavior-evaluation split, sham controls, threshold-selection history, and remaining run-manifest gaps limit stronger mechanistic or generalization claims. The variance convention and near-zero stopping behavior are specified from the evaluator and solver code. Small-seed controller comparisons remain descriptive, and the factorial interval does not establish independent causal effects of stopping and learning.
 
 \section{Conclusion}
-Test-time planning with expected free energy separates into two regret axes
-with no detected interaction: stopping regret, which the $\deltaefe$
-controller reduces to within seed noise across three planner families wherever
-the depth curve is healthy; and model regret, partly recoverable by
-test-time learning but only where coverage is genuinely missing. Where the
-curve is not healthy, no rule reading only its own cost detects the
-exploitation. For deployed world-model planning, the controller view---not the
-exploration view---is the productive reading of active inference.
+Cost-descent monitoring allocates planning effort on plateau-shaped success curves. Its role differs from uncertainty-weighted candidate selection and online model updates. In the evaluated frozen planners, disagreement seeking harms control, reversed weights have a limited coverage-associated benefit, and predictor updates recover part of an explicit coverage-hole deficit. When optimization exploits model error, improving cost no longer certifies useful thought. A stopping signal must therefore be evaluated together with the model regime in which it operates.
 
+\clearpage
 \bibliographystyle{iclr2027_conference}
 \bibliography{references}
 
+\ifreviewvisible\input{writing_review_gates}\fi
+\clearpage
 \appendix
+\input{sections/page_fit_appendix}
 \section{Full Results Tables}
 \label{app:tables}
-All 229 runs with per-seed success rates, mean allocated depths, and JSONL step traces are in \texttt{results/results.csv} and \texttt{results/figs/} of the code release. Additional figures: per-variant depth histograms (fig4), compute--success Pareto (fig6), seed dispersion (fig8), $K$ ablation (fig9).
+The initial controller grid contains 229 summarized runs. The present audit identifies the exact source runs for each rebuilt table and retains separate manifests for the later dose, transfer, and adaptation batteries. Trace diagnostics and older checkpoint sweeps have different evidence scales and are not pooled into the 100-seed dose grid.
 
 \begin{table}[h]
 \centering
@@ -280,42 +357,53 @@ Reacher & e1  & $0.137$ & $35.2{\pm}6.5$ & $39.6{\pm}4.1$ & $44.0{\pm}7.1$ & $38
 
 \begin{table}[h]
 \centering
-\caption{\textbf{TD-MPC2 transfer (Sec.~\ref{sec:crossfamily}).} Per-task best fixed depth vs.\ transferred $\deltaefe$ halting, 19 DMControl tasks, 30 episodes per task.}
+\caption{\textbf{TD-MPC2 transfer: recovered replication battery.} Nineteen DMControl tasks, four evaluation seeds $\{2,3,4,5\}$ and 30 episodes per seed (120 episodes per task and configuration), one released checkpoint per task. Returns are mean $\pm$ sample s.d. across seeds (denominator $R-1$). The fixed reference maximizes the mean over $N\in\{3,6,9,12\}$ on these same seeds; halting uses $\varepsilon=3\times10^{-3}$ and cap 8. Retained return is the ratio of the two means, and depth is averaged over seeds. Calibration runs are excluded. Summary rows average tasks equally; the fixed-depth selection is descriptive, not a separate held-out tuning comparison.}
 \label{app:tdmpc2}
 \footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{lcc@{\hskip 7pt}lcc}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrcccc}
 \toprule
-Task & Best fixed & Halt $\varepsilon{=}3{\times}10^{-3}$ & Task & Best fixed & Halt $\varepsilon{=}3{\times}10^{-3}$ \\
- & return @ $N$ & \%-of-best @ depth & & return @ $N$ & \%-of-best @ depth \\
+Task & $N^*$ & Fixed return & Halt return & Retained & Depth \\
 \midrule
-acrobot          & $669$ @ $3$  & $100\%$ @ $3.1$ & pendulum        & $856$ @ $3$  & $100\%$ @ $3.0$ \\
-cheetah-run      & $870$ @ $12$ & $96\%$ @ $3.6$  & quadruped-run   & $957$ @ $12$ & $99\%$ @ $3.8$  \\
-cup-catch        & $983$ @ $6$  & $100\%$ @ $3.0$ & quadruped-walk  & $974$ @ $9$  & $99\%$ @ $3.2$  \\
-dog-walk         & $801$ @ $12$ & $99\%$ @ $5.6$  & reacher-easy    & $983$ @ $3$  & $100\%$ @ $3.0$ \\
-finger-spin      & $988$ @ $6$  & $100\%$ @ $3.8$ & reacher-hard    & $980$ @ $9$  & $100\%$ @ $3.0$ \\
-finger-turn-hard & $976$ @ $3$  & $98\%$ @ $3.1$  & walker-run      & $891$ @ $9$  & $97\%$ @ $3.6$  \\
-fish-swim        & $738$ @ $9$  & $95\%$ @ $3.7$  & walker-stand    & $993$ @ $12$ & $100\%$ @ $3.0$ \\
-hopper-hop       & $513$ @ $9$  & $99\%$ @ $7.0$  & walker-walk     & $984$ @ $9$  & $100\%$ @ $3.0$ \\
-hopper-stand     & $867$ @ $12$ & $99\%$ @ $3.4$  & humanoid-walk   & $915$ @ $12$ & $98\%$ @ $5.3$  \\
-humanoid-run     & $682$ @ $12$ & $97\%$ @ $7.5$  & & & \\
+acrobot-swingup & 6 & $661.2\pm39.8$ & $661.8\pm42.0$ & $100.1\%$ & $3.1$ \\
+cheetah-run & 9 & $861.1\pm5.5$ & $828.1\pm8.4$ & $96.2\%$ & $3.5$ \\
+cup-catch & 9 & $981.1\pm1.4$ & $979.1\pm2.7$ & $99.8\%$ & $3.0$ \\
+dog-walk & 9 & $799.2\pm8.0$ & $783.8\pm7.9$ & $98.1\%$ & $5.3$ \\
+finger-spin & 6 & $988.3\pm0.8$ & $985.7\pm0.7$ & $99.7\%$ & $3.8$ \\
+finger-turn-hard & 3 & $972.7\pm8.4$ & $967.0\pm14.1$ & $99.4\%$ & $3.0$ \\
+fish-swim & 12 & $787.5\pm25.4$ & $775.7\pm14.3$ & $98.5\%$ & $3.2$ \\
+hopper-hop & 12 & $570.1\pm0.7$ & $568.0\pm1.9$ & $99.6\%$ & $5.9$ \\
+hopper-stand & 6 & $961.3\pm1.9$ & $952.9\pm3.4$ & $99.1\%$ & $3.0$ \\
+humanoid-run & 12 & $680.9\pm1.9$ & $659.6\pm6.4$ & $96.9\%$ & $7.4$ \\
+humanoid-walk & 12 & $926.5\pm4.4$ & $890.4\pm6.7$ & $96.1\%$ & $5.3$ \\
+pendulum-swingup & 12 & $846.1\pm25.3$ & $846.0\pm25.3$ & $100.0\%$ & $3.0$ \\
+quadruped-run & 6 & $957.8\pm3.4$ & $953.3\pm6.7$ & $99.5\%$ & $3.7$ \\
+quadruped-walk & 9 & $979.8\pm3.4$ & $976.0\pm5.2$ & $99.6\%$ & $3.1$ \\
+reacher-easy & 3 & $977.9\pm4.8$ & $978.7\pm3.6$ & $100.1\%$ & $3.0$ \\
+reacher-hard & 6 & $981.9\pm1.3$ & $981.8\pm1.4$ & $100.0\%$ & $3.0$ \\
+walker-run & 9 & $891.2\pm0.7$ & $867.9\pm0.8$ & $97.4\%$ & $3.6$ \\
+walker-stand & 6 & $994.8\pm1.3$ & $994.3\pm1.2$ & $99.9\%$ & $3.0$ \\
+walker-walk & 9 & $985.3\pm0.9$ & $984.1\pm1.0$ & $99.9\%$ & $3.0$ \\
 \midrule
-\multicolumn{3}{l}{Mean over 19 tasks} & & & $98.7\%$ @ $3.9$ (worst $95\%$) \\
+\multicolumn{4}{l}{Mean over 19 tasks} & $98.9\%$ & $3.8$ \\
+\multicolumn{4}{l}{Worst retained return} & $96.1\%$ & --- \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{table}[h]
 \centering
-\caption{\textbf{DINO-WM PushT (Sec.~\ref{sec:crossfamily}).} Transferred halting vs.\ full budget, released checkpoint, 3 seeds, budget 50 CEM iterations.}
+\caption{Recovered DINO-WM battery: five seeds (1--5), 50 starts per seed, cap 30. Success is mean $\pm$ sample s.d. Used depth is from per-trajectory halt records, not the batch-loop count. The $K=5$ arm is fixed-depth ensemble scoring, not an epistemic-aware halting rule.}
 \label{app:dino}
-\footnotesize
-\begin{tabular}{lccc}
+\small
+\begin{tabular}{lcc}
 \toprule
- & seed 42 & seed 7 & seed 123 \\
+Arm & PushT: success @ depth & Wall: success @ depth \\
 \midrule
-fixed-50 final success & $0.76$ & $0.82$ & $0.92$ \\
-halt $\varepsilon{=}10^{-2}$: success @ depth & $0.82$ @ $27.5$ & $0.86$ @ $25.8$ & $0.92$ @ $27.4$ \\
+Fixed $K=1$ & $0.852\pm0.039$ @ $30$ & $0.356\pm0.026$ @ $30$ \\
+Halt $\varepsilon=10^{-2}$ & $0.852\pm0.027$ @ $26.44$ & $0.364\pm0.043$ @ $29.04$ \\
+Halt $\varepsilon=3\times10^{-3}$ & $0.852\pm0.027$ @ $28.71$ & $0.356\pm0.048$ @ $29.79$ \\
+Fixed $K=5$ & --- & $0.508\pm0.066$ @ $30$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -325,9 +413,12 @@ halt $\varepsilon{=}10^{-2}$: success @ depth & $0.82$ @ $27.5$ & $0.86$ @ $25.8
 
 \subsection{Formal setup}
 
-Fix a budget $N$ on planning iterations (CEM refinement steps). A
-fixed-depth policy spends $d$ iterations on every instance; an
-adaptive policy spends $\hat{d}(x)$ on instance $x$, with
+The scalar-depth analysis concerns the uniform-depth episode idealization of Section~\ref{sec:regret}. The actual receding-horizon controller chooses a sequence of depths across control steps, so these bounds do not measure its episode-policy regret. The conditional-independence caveat below addresses outcome selection within the scalar idealization; it does not remove that difference in policy granularity.
+
+
+\reviewedit{All depths below are integer-valued.} Fix a budget $N$ on planning iterations (CEM refinement steps). A
+\emph{fixed-depth policy} spends $d$ iterations on every instance; an
+\emph{adaptive policy} spends $\hat{d}(x)$ on instance $x$, with
 $n_{\min} \le \hat{d}(x) \le N$. Write $s(d,x) \in [0,1]$ for the
 probability of solving instance $x$ with $d$ iterations, and $c_t(x)$ for the
 elite planning cost at iteration $t$. The controller observes only
@@ -354,19 +445,19 @@ of the run given $x$. The propositions below are stated under that
 independence; the selection effect it ignores is precisely what lets an
 adaptive rule beat every fixed depth, as Reacher does. Second, this per-instance
 $r_{\mathrm{stop}} \ge 0$ by construction, whereas the $\Delta$ column of
-Table~\ref{tab:regret} compares against the best fixed depth and can be
+Table~\ref{tab:regret} compares against the best \emph{fixed} depth and can be
 negative. They are different quantities; we keep the notation distinct and do
 not use the bound below to predict the table's sign.
 
-\paragraph{Unimodal depth structure.} Say $s(\cdot,x)$ is plateau-shaped
+\paragraph{Unimodal depth structure.} Say $s(\cdot,x)$ is \emph{plateau-shaped}
 with onset
-$d_p(x) = \min\{d \in [n_{\min},N] : s(d,x) = \max_{d'} s(d',x)\}$
+$d_p(x) = \min\{d \in [n_{\min},N] : s(d,x) = \max_{d'\in[n_{\min},N]\cap\mathbb{Z}} s(d',x)\}$
 if it is non-decreasing on $[n_{\min}, d_p(x)]$ and non-increasing on
 $[d_p(x), N]$. Taking the smallest maximizer makes $d_p$ well defined when the
 plateau is flat, where the shape condition alone would admit any point in it;
 this matters for $q_e, q_\ell$ below, which are not invariant to the choice.
 Then $d^*(x) = d_p(x)$. Define the
-pre-plateau shortfall and post-plateau decline
+\emph{pre-plateau shortfall} and \emph{post-plateau decline}
 \[
   G(x) = s(d_p(x),x) - s(n_{\min},x) \ge 0,
   \qquad
@@ -386,21 +477,21 @@ is plateau-shaped for every $x$, then
   \label{eq:prop1}
 \end{equation}
 
-Proof. Condition on the halt event. If $\hat{d}(x) = d_p(x)$ the regret
+\emph{Proof.} Condition on the halt event. If $\hat{d}(x) = d_p(x)$ the regret
 is zero. If $\hat{d}(x) < d_p(x)$, monotonicity on $[n_{\min}, d_p]$ gives
 $s(\hat{d},x) \ge s(n_{\min},x)$, so
 $r_{\mathrm{stop}}(x) \le s(d_p,x) - s(n_{\min},x) = G(x)$. If
 $\hat{d}(x) > d_p(x)$, monotonicity on $[d_p, N]$ gives
 $s(\hat{d},x) \ge s(N,x)$, so $r_{\mathrm{stop}}(x) \le D(x)$.
 Taking expectations and applying the law of total expectation yields
-Eq.~\ref{eq:prop1}. $\square$
+Eq.~\ref{eq:prop1}, with a zero-probability event contributing zero (equivalently use expectations of $G$ and $D$ times their event indicators). $\square$
 
 The bound is elementary---two applications of monotonicity plus the law of
 total expectation---and we do not claim otherwise. It is an upper bound, not a
 decomposition, and it is not distribution-free: it depends on $\mathcal{D}$
 through $q_e$, $q_\ell$, and both conditional expectations. Its value is
 bookkeeping. It isolates $D$, the post-plateau decline, as the single quantity
-deciding whether a conservative rule is safe, because a rule that rarely
+deciding whether a \emph{conservative} rule is safe, because a rule that rarely
 halts early pays only the second term, and that term is proportional to $D$.
 
 We do not report $q_e, q_\ell$---recovering them needs per-instance oracle
@@ -413,7 +504,7 @@ pays is near-zero regardless of $q_\ell$. On Cube $D = 4.0$\,pts and that
 protection disappears. Conservatism is the right design only where $D \approx
 0$; Sec.~\ref{sec:wall} is what happens when it is not.
 
-Scope of the premise. Plateau shape is an assumption about $s(\cdot,x)$,
+\emph{Scope of the premise.} Plateau shape is an assumption about $s(\cdot,x)$,
 not something we prove. We can only check it at the resolution of our depth
 grids, which are coarse ($4$--$7$ points per environment, several at a single
 seed), and we check it in aggregate rather than per instance---the bound is
@@ -428,8 +519,8 @@ the assumption can be audited rather than taken on faith.
 
 Proposition 1 bounds regret in terms of $q_e, q_\ell$, which depend on the
 rule's ability to locate $d_p(x)$. But the rule sees only the cost trajectory.
-Call a halting rule cost-internal if $\hat{d}(x)$ is a measurable
-function of $\{c_t(x)\}_{t \le N}$ alone, where $c_t$ is the pragmatic
+Call a halting rule \emph{cost-internal} if $\hat{d}(x)$ is a measurable
+function of $\{c_t(x)\}_{t \le N}$ alone, where $c_t$ is the \emph{pragmatic}
 elite cost---the quantity the planner minimizes ($\beta{=}0$ for the primary
 controller, Sec.~\ref{sec:controller}). Our $\deltaefe$ rule and its patience
 and threshold variants are cost-internal in this sense; the epistemic guards of
@@ -441,23 +532,23 @@ Write $x \sim x'$ when $c_t(x) = c_t(x')$ for all $t \le N$: the two instances
 are indistinguishable to any cost-internal rule.
 
 \textbf{Proposition 2 (Cost-internal halting is minimax-bounded away from
-zero).} Fix $\delta, \delta' > 0$ and depths $n_{\min} \le a < b \le N$. There
+zero).} \reviewedit{Fix $\delta, \delta^{\prime} \in (0,1]$ and choose $v\in[0,1-\max\{\delta,\delta^{\prime}\}]$. Fix depths} $n_{\min} \le a < b \le N$. There
 exists a pair $x \sim x'$ of plateau-shaped instances with
 \[
   s(d,x) = \begin{cases} v & d < a \\ v{+}\delta & a \le d < b \\ v{+}\delta{-}\delta_0 & d \ge b \end{cases}
   \qquad
   s(d,x') = \begin{cases} v & d < b \\ v{+}\delta' & d \ge b \end{cases}
 \]
-(any $0 < \delta_0 \le \delta$) such that every cost-internal rule
+(any $0 < \delta_0 \le \delta$) such that \emph{every deterministic} cost-internal rule
 satisfies
 \begin{equation}
   \max\{\, r_{\mathrm{stop}}(x),\; r_{\mathrm{stop}}(x') \,\} \;\ge\; \min\{\delta_0,\, \delta'\} \;>\; 0 .
   \label{eq:prop2}
 \end{equation}
 
-Proof. A cost-internal rule reads only $\{c_t\}$, which is identical on
+\emph{Proof.} A cost-internal rule reads only $\{c_t\}$, which is identical on
 $x$ and $x'$; hence it commits to a single depth $\hat{d}$ on both. The oracle
-depths differ: $d^*(x) \in [a,b)$ and $d^*(x') = b$. If $\hat{d} < b$ then on
+depths differ: $d^*(x)=a$ (smallest maximizer) and $d^*(x^{\prime}) = b$. If $\hat{d} < b$ then on
 $x'$ the rule attains $v$ against an oracle value $v + \delta'$, so
 $r_{\mathrm{stop}}(x') \ge \delta'$. If $\hat{d} \ge b$ then on $x$ it attains
 $v + \delta - \delta_0$ against oracle $v + \delta$, so
@@ -465,7 +556,7 @@ $r_{\mathrm{stop}}(x) \ge \delta_0$. No $\hat{d}$ avoids both. $\square$
 
 We state the bound on the $\max$ rather than the sum, and construct the two
 curves explicitly, because the quantities $G$ and $D$ of Prop.~1 are
-upper bounds on regret and cannot be reused as lower bounds---and
+\emph{upper} bounds on regret and cannot be reused as lower bounds---and
 because instances that are trivial in the sense of Sec.~\ref{sec:controller}
 (start on goal, flat depth response) have $G = D = 0$ and would make any
 unconditional strict claim false.
@@ -475,11 +566,8 @@ is not a deficiency of the particular rules we tried but a property of the
 information they are allowed to see. Where the model misprices a region of its
 own latent space, the cost trajectory is by construction uninformative about
 that mispricing---the cost is exactly the thing being exploited. Two caveats
-keep this from proving more than it does. The hypothesis is exact trajectory
-equality, a measure-zero event under a stochastic solver; the honest reading is
-that near-indistinguishable trajectories force near-identical halts, and we do
-not exhibit such a pair in the Cube or Wall logs. And the proposition covers
-cost-internal rules only. It is therefore consistent with, not a
+keep this from proving more than it does. \reviewedit{The construction assumes exact equality of the observable cost trajectories and does not establish that such a pair occurs in Cube or Wall. Near-equality alone does not force near-identical stopping decisions: threshold rules can be discontinuous. A quantitative extension would require a bound on observational distinguishability. For randomized rules, the corresponding expected worst-case regret is at least $\delta_0\delta^{\prime}/(\delta_0+\delta^{\prime})$, obtained by balancing the probabilities of stopping before and after $b$; the deterministic bound in Proposition 2 should not be applied unchanged.} And the proposition covers
+cost-internal rules only. It is therefore \emph{consistent with}, not a
 prediction of, our empirical negative---the guard battery of
 App.~\ref{app:guard} tests epistemic signals that lie outside its scope and
 fails for its own reasons.
@@ -488,8 +576,7 @@ That scope boundary is itself informative. The epistemic term is not a function
 of the pragmatic cost---it is computed from ensemble disagreement---so
 Eq.~\ref{eq:prop2} does not apply to it, and a detector that escapes the
 obstruction must read something other than the cost it optimizes. Empirically
-the epistemic-aware variant does not fix stopping (it rides to the cap like the
-rest) but lands above the cost-only rule in 4 of 5 seeds on Wall, and its
+the recovered fixed-depth ensemble arm exceeds cost-only halting in four of five Wall seeds, but does not test an epistemic-aware stopping rule, and its
 aggregate drift is the one signal that moves when refinement starts to cheat
 (Sec.~\ref{sec:wall}). Turning that into a per-instance detector is the open
 problem this analysis sharpens rather than solves; App.~\ref{app:guard} reports
@@ -497,22 +584,21 @@ our failed attempt.
 
 \subsection{Model regret and the coverage decomposition}
 
-Model regret is the complementary axis: the success unavailable to any
+Model regret is the complementary axis: the success unavailable to \emph{any}
 depth allocation because the frozen model lacks the relevant dynamics. Let
 $\theta_{\mathcal{H}}$ be a model trained with a spatial coverage hole.
 
 \paragraph{Two distinct controls.} The coverage intervention admits two
 different matched baselines, and they answer different questions. The
-volume-matched control $\theta_{\mathcal{V}}$ (\texttt{rand80} at the
+\emph{volume-matched} control $\theta_{\mathcal{V}}$ (\texttt{rand80} at the
 same epoch) removes the same number of transitions at random rather than from
-one region: it holds dataset size fixed and varies dataset
-geometry, which is the contrast that defines coverage. The
-success-matched control (Table~\ref{tab:online}, ``matched'' column) is a
+one region: it holds dataset \emph{size} fixed and varies dataset
+\emph{geometry}, which is the contrast that defines coverage. The
+\emph{success-matched} control (Table~\ref{tab:online}, ``matched'' column) is a
 random-drop checkpoint selected at an earlier epoch so that its frozen region
-success equals the hole model's: it holds the starting point fixed and
+success \emph{equals} the hole model's: it holds the starting point fixed and
 asks whether test-time training helps a model that is equally bad for reasons
-unrelated to coverage. It does not ($-2.4$\,pts), which is the control that
-rules out ``TTT just helps weak models.'' Model regret below uses the
+unrelated to coverage. The observed change is $-2.4$\,pts, which challenges a general ``TTT helps weak models explanation in this particular control.'' Model regret below uses the
 volume-matched reference; the success-matched checkpoint is not an upper bound
 and is never used as one.
 
@@ -530,7 +616,7 @@ $\mathcal{R}^{\mathrm{post}}_{\mathrm{model}} = 31.2$\,pts that test-time
 training does not recover; at e5, $39.2$ and $18.8$, leaving $20.4$
 (Table~\ref{tab:regret}).
 
-A caution on the upper bound. $s^{\mathrm{fz}}(\theta_{\mathcal{V}})$ is
+\emph{A caution on the upper bound.} $s^{\mathrm{fz}}(\theta_{\mathcal{V}})$ is
 a control, not an oracle: it is the success of one volume-matched model, not
 the supremum over all models. On region goals it exceeds even the full-data
 checkpoint ($87.2$ vs.\ $78.4$), so Eq.~\ref{eq:modelregret} should be read as
@@ -542,7 +628,7 @@ We report it this way because it is measurable; the true oracle gap is not.
 It is tempting to state additivity as a corollary, but the conditional
 ``if inference and training do not interact, then regret decomposes
 additively'' is a tautology---it assumes what it concludes. The substantive
-question is empirical: does the interaction vanish? Write the cell means
+question is empirical: \emph{does} the interaction vanish? Write the cell means
 of the $2\times2$ factorial as $\mu_{a\theta}$ for allocation
 $a \in \{\text{fixed}, \text{adaptive}\}$ and training
 $\theta \in \{\text{frozen}, \text{TTT}\}$. The interaction contrast is
@@ -551,24 +637,12 @@ $\theta \in \{\text{frozen}, \text{TTT}\}$. The interaction contrast is
         - (\mu_{\mathrm{ada},\mathrm{fz}} - \mu_{\mathrm{fix},\mathrm{fz}}),
 \]
 and additivity of the two regret axes is the hypothesis $\iota = 0$. We measure
-$\iota = +0.4$\,pts against within-cell dispersion of $3.7$--$5.9$\,pts
-(Table~\ref{tab:regret}, right), i.e.\ well inside seed noise. This is a failure to
-reject, not a proof of exact orthogonality: with 5 seeds per cell the design
-has power only against interactions of roughly the dispersion scale, so
-interactions smaller than a few points would be invisible. What we can say is
-that on this test bed the two investments neither substitute for nor amplify
-each other at any magnitude our seeds could resolve.
+$\iota = +0.4$\,points. Recomputing within-seed interactions gives $\{-6,-4,+4,0,+8\}$ points and a paired bootstrap $95\%$ interval of $[-4.0,+4.8]$. This small five-seed experiment is compatible with both positive and negative interactions of several points. It does not establish that the two mechanisms act independently. Both controller settings here lose success relative to their fixed-depth counterparts; the online gain is positive in each arm.
 
 \begin{table}[t]
 \centering
 \footnotesize
-\caption{\textbf{Regret decomposition and the inference $\times$ training
-interaction.} Left: stopping regret is best well-seeded ($n{\ge}3$)
-fixed depth $-$ adaptive at the primary controller setting, plus model
-regret: the hole-model deficit, its TTT-recovered component, and the
-irreducible remainder. Volume-matched frozen minus hole frozen. Right:
-$2{\times}2$ factorial on the TwoRoom hole model, region-goal evaluation,
-seeds $\{42,7,123,5,99\}$; interaction $+0.4$\,pts, within cell dispersion. All cells 5 seeds.}
+\caption{Stopping and online adaptation: separate controller references (left) and the recovered five-seed TwoRoom hole-e3 factorial (right). The factorial seeds are $\{42,7,123,5,99\}$, each with 50 episodes; $\pm$ is sample s.d. The paired interaction is $+0.4$ pp, percentile bootstrap CI $[-4.0,+4.8]$ (100,000 resamples, RNG seed 0). Its online logs are a different run set from Table~\ref{tab:online}; the shared condition label does not make their outcomes identical.}
 \label{tab:regret}
 \begin{minipage}[t]{0.60\linewidth}
 \centering
@@ -578,10 +652,10 @@ seeds $\{42,7,123,5,99\}$; interaction $+0.4$\,pts, within cell dispersion. All 
  & \multicolumn{3}{c}{Stopping regret (pts)} & Model \\
 Env. & Best $d$ & $\deltaefe$ & $\Delta$ & $\mathcal{R}^{\mathrm{post}}_{\mathrm{model}}$ \\
 \midrule
-TwoRoom  & $90.0$@$30$ & $88.0{\pm}4.6$ & $+2.0$ & --- \\
-PushT    & $88.4$@$30$ & $87.2{\pm}5.7$ & $+1.2$ & --- \\
-Reacher  & $72.0$@$30$ & $74.7{\pm}2.5$ & $-2.7$ & --- \\
-Cube     & $67.3$@$10$ & $63.3{\pm}5.0$ & $+4.0$ & --- \\
+TwoRoom  & $90.0$@$30$ & $88.0{\pm}5.1$ & $+2.0$ & --- \\
+PushT    & $88.4$@$30$ & $87.2{\pm}6.4$ & $+1.2$ & --- \\
+Reacher  & $72.0$@$30$ & $74.7{\pm}3.1$ & $-2.7$ & --- \\
+Cube     & $67.3$@$10$ & $63.3{\pm}6.1$ & $+4.0$ & --- \\
 \midrule
 hole (e3) & \multicolumn{3}{r}{$50.0 \to 31.2$ (TTT $+18.8$, $38\%$)} & $31.2$ \\
 hole (e5) & \multicolumn{3}{r}{$39.2 \to 20.4$ (TTT $+18.8$, $48\%$)} & $20.4$ \\
@@ -595,8 +669,8 @@ hole (e5) & \multicolumn{3}{r}{$39.2 \to 20.4$ (TTT $+18.8$, $48\%$)} & $20.4$ \
 \toprule
  & Fixed & Adaptive \\
 \midrule
-Frozen       & $37.2{\pm}5.5$ & $33.2{\pm}3.7$ \\
-Online (TTT) & $55.2{\pm}3.7$ & $51.6{\pm}5.9$ \\
+Frozen       & $37.2{\pm}6.1$ & $33.2{\pm}4.1$ \\
+Online (TTT) & $55.2{\pm}4.1$ & $51.6{\pm}6.5$ \\
 \midrule
 TTT effect      & \multicolumn{2}{c}{$+18.2$} \\
 Adaptive effect & \multicolumn{2}{c}{$-3.8$} \\
@@ -608,59 +682,71 @@ Interaction     & \multicolumn{2}{c}{$+0.4$} \\
 
 \subsection{Per-solve cost regret}
 
-The propositions above concern success regret, which is unobservable online.
-The solver's own trajectory gives a measurable proxy. Instrumenting the
-adaptive solver to log $\{c_t\}_{t=1}^{\hat{d}}$, define the per-solve
-cost regret
+The logged elite-cost trajectory provides an internal convergence diagnostic.
+For one optimizer call with halt iteration $\hat n$, define
 \[
-  r_{\mathrm{ps}}(x) = c_{\hat{d}}(x) - \min_{t \le \hat{d}} c_t(x) \;\ge\; 0,
+ r_{\mathrm{ps}} = c_{\hat n}-\min_{1\le t\le\hat n}c_t \ge 0,
 \]
-the amount by which the halt iterate is worse, in the solver's own
-currency, than the best iterate the solver visited. Proposition 2 is precisely
-the statement that $r_{\mathrm{ps}}$ does not bound $r_{\mathrm{stop}}$: a rule
-can achieve $r_{\mathrm{ps}} = 0$---halting exactly at the solver's best cost
-iterate---while incurring large success regret, if the cost is mispriced.
-Table~\ref{tab:per_solve} shows both quantities are small on the healthy
-environments and that Cube has near-zero cost regret ($0.09$) alongside
-the battery's largest success regret ($+4.0$\,pts, Table~\ref{tab:regret}).
-That dissociation is the blind spot measured on a single scale.
+where $c_t$ is the recorded elite-mean cost. This measures deterioration of
+that summary after its best recorded value. It is neither episode-success
+regret nor the evaluated cost of the returned mean action sequence. A
+monotonically decreasing cost trace has $r_{\mathrm{ps}}=0$, even when external
+success decreases; the indistinguishable-curve construction of Proposition 2
+permits this case.
+
+We reconstruct this diagnostic for the primary \texttt{adaCost} groups in the
+audited run manifest, excluding threshold, patience, and other controller
+variants. Every logged optimizer call with a complete trajectory is included,
+without conditioning on episode success. Several earlier runs record only
+endpoints, from which a trajectory minimum cannot be recovered. Their calls
+are counted as missing rather than imputed (Table~\ref{tab:per_solve}).
+
+For scale context we also compute
+\[
+ \widetilde r_{\mathrm{ps}}=
+ \frac{r_{\mathrm{ps}}}{c_3-\min_{1\le t\le\hat n}c_t}
+ \quad\text{when the denominator is positive},
+\]
+using iteration 3, the controller's minimum allowed depth. Calls with zero
+denominator remain in the raw average and are excluded from the normalized
+average. Seven of the eight excluded calls have positive raw regret; thus the
+normalized average describes a different subset and cannot represent all
+calls. The ratio can exceed one. Calculations use the logger's four-decimal
+cost records and give equal weight to each eligible optimizer call.
 
 \begin{table}[h]
 \centering
-\caption{\textbf{Per-solve cost regret} (elite cost at halt $-$ best elite cost
-over the trajectory, over all solved instances in the full halting battery).
-Measured in the solver's cost units, not in success; $0$ means the rule always
-halts at the solver's own best iterate. Raw values are not comparable across
-environments---goal-distance scales differ by up to two orders of magnitude
-(Sec.~\ref{sec:method})---so we also report
-$\tilde{r}_{\mathrm{ps}} = r_{\mathrm{ps}} / (c_{n_{\min}} - \min_t c_t)$, the
-regret as a fraction of that solve's own descent. The dissociation holds under
-both: Cube's cost regret is near-zero on either scale while its success regret
-is the battery's largest (Table~\ref{tab:regret}).}
+\caption{\textbf{Reconstructed primary-controller elite-summary regret.}
+Only complete trajectories in the listed seed subsets contribute to the
+cost averages; all calls are counted regardless of episode outcome. The
+normalized row excludes zero denominators. This partial trace population
+is distinct from the full-seed episode-success comparison.}
 \label{tab:per_solve}
-\footnotesize
+\small
 \begin{tabular}{lcccc}
 \toprule
  & TwoRoom & Reacher & PushT & Cube \\
 \midrule
-$n$ solves & $1{,}765$ & $2{,}162$ & $1{,}918$ & $1{,}701$ \\
-Mean $r_{\mathrm{ps}}$ (raw) & $3.78$ & $1.29$ & $0.12$ & $0.09$ \\
-Mean $\tilde{r}_{\mathrm{ps}}$ (normalized) & $0.060$ & $0.064$ & $0.002$ & $0.002$ \\
+Seeds with full traces & $1,2,3,4$ & $1,2$ & $3,4$ & $1,2$ \\
+Calls with full traces & $241$ & $156$ & $124$ & $142$ \\
+Calls without full traces & $62$ & $81$ & $196$ & $65$ \\
+Mean $r_{\mathrm{ps}}$ & $6.395$ & $2.723$ & $0.075$ & $0.042$ \\
+Calls with positive denominator & $239$ & $151$ & $124$ & $141$ \\
+Mean $\widetilde r_{\mathrm{ps}}$ & $0.178$ & $0.247$ & $0.007$ & $0.015$ \\
+Zero-denominator calls & $2$ & $5$ & $0$ & $1$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-TwoRoom's larger cost regret reflects the rule's deliberate conservatism---it
-runs roughly twice past saturation (Sec.~\ref{sec:controller})---and costs
-essentially nothing in success because the plateau there is flat ($D \approx
-0$, so the term it pays in Eq.~\ref{eq:prop1} is near-zero). Cube inverts the
-pattern, and that inversion is the point: the rule halts almost exactly at the
-solver's best cost iterate, on both the raw and normalized scale, and still
-gives up the most success in the battery---on Cube the cost being minimized is
-not the quantity that determines success. One caveat: averaging over
-solved instances conditions on the outcome and selects the easier
-instances, where $r_{\mathrm{ps}}$ is smallest; the comparison across
-environments is like-for-like but the absolute level is optimistic.
+These descriptive values replace the earlier pooled-battery table, whose
+configuration mix differed from the primary controller and whose normalized
+row could not be reproduced from its cited script. The reconstruction is
+recorded in \texttt{audit/cost\_regret.json} and generated by
+\texttt{scripts/audit\_cost\_regret.py}, including per-file hashes and missing
+trajectory counts. Cost scales, available seed subsets, and the number of
+calls per run differ across environments. Consequently this table does not
+establish a causal effect of conservatism or a matched per-episode relationship
+between cost regret and success regret.
 
 \section{Test-Time Learning: Replication and Reacher Grids}
 \label{app:online}
@@ -670,32 +756,25 @@ environments is like-for-like but the absolute level is optimistic.
 \begin{tabular}{lccccc}
 \toprule
  & \multicolumn{2}{c}{hole (corner removed)} & matched & full & released \\
- & e3 & e5 & (fz-matched) & (e2) & anchor \\
+ & e3 & e5 & (fz-matched, e2) & (e2) & anchor \\
+$R$ & 5 & 5 & 5 & 5 & 3 \\
 \midrule
-frozen          & $37.2{\pm}5.5$ & $44.0{\pm}3.9$ & $37.2{\pm}6.1$ & $70.8{\pm}3.4$ & $75.3{\pm}6.6$ \\
-online          & $56.0{\pm}2.8$ & $62.8{\pm}7.8$ & $34.8{\pm}6.6$ & $76.4{\pm}4.3$ & $74.0{\pm}5.9$ \\
-sham updates    & $46.4{\pm}3.2$ & $55.6{\pm}6.4$ & $38.0{\pm}5.7$ & $80.8{\pm}5.2$ & --- \\
+frozen & $37.2\pm6.1$ & $44.0\pm4.2$ & $37.2\pm6.9$ & $70.8\pm3.6$ & $75.3\pm8.1$ \\
+online & $56.0\pm3.2$ & $62.8\pm8.8$ & $34.8\pm7.6$ & $76.4\pm4.8$ & $74.0\pm7.2$ \\
+sham updates & $46.4\pm3.6$ & $55.6\pm7.1$ & $38.0\pm6.3$ & $80.8\pm5.6$ & --- \\
 \midrule
-online $-$ frozen & $+18.8$ & $+18.8$ & $-2.4$ & $+5.6$ & $-1.3$ \\
-online $-$ sham   & $+9.6$  & $+7.2$  & $-3.2$ & $-4.4$ & --- \\
+online $-$ frozen (pp) & $+18.8$ & $+18.8$ & $-2.4$ & $+5.6$ & $-1.3$ \\
+online $-$ sham (pp) & $+9.6$ & $+7.2$ & $-3.2$ & $-4.4$ & --- \\
 \bottomrule
 \end{tabular}
-\caption{\textbf{Test-time learning pays only at coverage holes.} Success
-(\%) on goals inside the held-out region (mean$\pm$s.d., 5 seeds; paired
-episodes across arms). ``Matched'' is the random-drop checkpoint whose frozen
-success equals the hole model's e3 cell. Region-restricted held-out
-prediction error: hole model $1.9\times$ its own global error; matched and
-full $1.0\times$. Reacher (broad coverage, both model samples): online $-$
-frozen at $\beta{=}0$ between $-6.8$ and $+2.4$ at every rung tested; the
-seek-rescue interaction is null. Replication sample \#1 (independently
-trained models): hole $+14.7{\pm}2.7$ (3 seeds), controls null (App.~\ref{app:online}).}
+\caption{\textbf{Coverage-intervention sample \#2.} Success (\%, mean $\pm$ sample s.d., denominator $R-1$), 50 episodes per seed. The first four columns use seeds $\{42,7,123,5,99\}$; the released anchor uses $\{42,7,123\}$. Differences pair seeds within each column. The matched checkpoint is random-drop e2, chosen to match the hole e3 frozen success. The volume-matched e3/e5 frozen references used for deficit recovery are separate cells, with success 87.2\%/83.2\%. This table does not pool the independently reported first sample or the separate factorial reruns.}
 \label{tab:online}
 \end{table}
-\textbf{Replication sample.} The coverage intervention of Sec.~\ref{sec:online} was run end-to-end twice: dataset filtering, model training, and evaluation grids on two machines with independently trained models. Sample \#1 (3 seeds per cell): hole $54.7{\pm}4.9 \to 69.3{\pm}1.9$ online ($+14.7{\pm}2.7$, 3/3 seeds); volume control $66.0{\pm}5.9 \to 70.7{\pm}0.9$ ($+4.7$); full data $74.0{\pm}5.9 \to 75.3{\pm}4.7$ ($+1.3$). Sample \#2 is Table~\ref{tab:online}. Plan-time avoidance on the hole model did not replicate across samples ($\beta{<}0$ frozen: $+20.0{\pm}3.1$ in \#1, $-4.0{\pm}3.5$ in \#2), while the learning gain did.
+\textbf{Replication sample.} The coverage intervention of Sec.~\ref{sec:online} was run end-to-end twice: dataset filtering, model training, and evaluation grids on two machines with independently trained models. Sample \#1 (3 seeds per cell): hole $54.7{\pm}4.9 \to 69.3{\pm}1.9$ online ($+14.7{\pm}2.7$, 3/3 seeds); volume control $66.0{\pm}5.9 \to 70.7{\pm}0.9$ ($+4.7$); full data $74.0{\pm}5.9 \to 75.3{\pm}4.7$ ($+1.3$). Sample \#2 is Table~\ref{tab:online}. Plan-time avoidance on the hole model did \emph{not} replicate across samples ($\beta{<}0$ frozen: $+20.0{\pm}3.1$ in \#1, $-4.0{\pm}3.5$ in \#2), while the learning gain did.
 
 \textbf{Reacher (broad coverage), both samples, paired seeds.} Sample \#1: e3 (probe regression rung) online$-$frozen at $\beta{=}0$: $-6.8{\pm}3.7$ (4/5 seeds negative); e5: $+2.4{\pm}3.3$; seek-rescue interaction $+3.2{\pm}6.6$ and $-3.2{\pm}3.4$ (null). Sample \#2: e3 $-4.0$; e5 $+0.3$; interaction null. The manipulation check (pre-update prediction error on collected transitions) passes in every online run of both samples ($\approx\!1.1\to0.63$; anchor error flat).
 
-\textbf{Weak-model update floor.} At low-baseline no-hole cells (early checkpoints of the full-data and random-drop models, frozen success $25$--$37$), online updates yield $+5.6$ to $+9.6$---about half of it also present under sham updates---setting the nonspecific floor against which the hole cells' $+18.8$ and content increments of $+7.2$/$+9.6$ (Table~\ref{tab:online}) should be read.
+\textbf{No-hole update controls.} Early full-data and random-drop checkpoints also show positive online changes: $+9.6$ points for full-data e1 and $+6.8$ for random-drop e1, while the success-matched random-drop e2 changes by $-2.4$. The full-data e2 gain of $+5.6$ begins from $70.8\%$ success, so it is not a low-baseline control. These outcomes rule out the claim that adaptation helps only hole models. Online-minus-sham comparisons, rather than a universal update ``floor,'' qualify the stronger gains in the hole cells.
 
 \textbf{Probe-tracking of avoidance gains (suggestive).} Within Reacher, each sample's frozen $\beta{<}0$ gain sits at its own probe-error regression rung (\#1: e3, probe $0.194$, $+6.8$; \#2: e5, probe $0.122$, $+8.0{\pm}6.1$), with strong rungs null ($+2.0{\pm}2.7$ at e8, probe $0.035$). A forward test at e2 (probe $0.131$) gave $+3.2{\pm}4.2$ (2/5 seeds positive)---directionally consistent but short of its pre-registered criterion, so we report the pattern as suggestive only.
 
@@ -705,7 +784,7 @@ trained models): hole $+14.7{\pm}2.7$ (3 seeds), controls null (App.~\ref{app:on
 
 \begin{table}[h]
 \centering
-\caption{\textbf{Stopping-rule battery, replicated.} Success $\pm$ s.d.\ @ mean used depth (cap 30). One shared threshold per rule across all environments (cost/best $\varepsilon{=}10^{-2}$, variance $\varepsilon{=}3{\times}10^{-2}$, mean-change $\varepsilon{=}10^{-1}$), chosen as each signal's best-transferring grid point at one seed and then replicated with two further seeds; the primary $\deltaefe$ configuration was fixed before the battery. 3 seeds per alternative cell; 3--5 seeds for the primary and fixed rows. The no-EMA variant of the primary rule was run on TwoRoom only (3 seeds); the epistemic-aware variant has 4 seeds on Reacher and a single seed elsewhere; ``---'' = not run. The self-calibrated elite-stability row is single-seed; its $t{\in}\{0.8, 1.2\}$ neighbors are inert or fire at the floor ($t{=}1.2$: PushT $56$, Reacher $60$ at the $3$-iteration floor; see text).}
+\caption{\textbf{Stopping-rule battery.} Success (\%, mean $\pm$ sample s.d., denominator $R-1$) @ mean depth; 50 episodes per seed, cap 30. Primary seeds are $\{42,1,2,3,4\}$ on TwoRoom/PushT and $\{42,1,2\}$ on Cube/Reacher. Fixed-reference seeds are $\{1,2,3\}$ on TwoRoom, $\{42,1,2,3,4\}$ on PushT, and $\{42,1,2\}$ on Cube/Reacher. Best-elite, variance, and mean-change each use $\{42,1,2\}$; shared thresholds are $10^{-2}$, $3\times10^{-2}$, and $10^{-1}$. No-EMA uses $\{42,1,2\}$ on TwoRoom. Epistemic-aware uses $\{42,1,2,3\}$ on Reacher and seed 42 elsewhere. Elite-stability is single-seed. Thus some rows use different seed sets and their mean differences are not fully paired effects; ``---'' denotes an unrun cell.}
 \label{tab:stopping}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -714,16 +793,16 @@ trained models): hole $+14.7{\pm}2.7$ (3 seeds), controls null (App.~\ref{app:on
 \toprule
 Halting signal & TwoRoom & PushT & Cube & Reacher \\
 \midrule
-$\deltaefe$ EMA-mean (primary) & $88.0{\pm}4.6$ @ $22.0$ & $87.2{\pm}5.7$ @ $28.3$ & $63.3{\pm}5.0$ @ $28.1$ & $74.7{\pm}2.5$ @ $22.3$ \\
-no-EMA (v1) & $87.3{\pm}5.0$ @ $16.4$ & --- & --- & --- \\
-epistemic-aware (adaEFE) & $90.0$ @ $24.9$ & $96.0$ @ $29.8$ & $72.0$ @ $29.2$ & $78.5{\pm}3.6$ @ $26.7$ \\
-best-elite cost stall & $89.3{\pm}4.7$ @ $9.3$ & $87.3{\pm}2.5$ @ $15.3$ & $63.3{\pm}3.8$ @ $15.8$ & $74.0{\pm}1.6$ @ $9.3$ \\
-elite-variance stall & $88.0{\pm}4.3$ @ $8.5$ & $77.3{\pm}10.5$ @ $20.9$ & $66.0{\pm}5.9$ @ $10.3$ & $76.7{\pm}4.1$ @ $19.0$ \\
-mean-change stall & $88.7{\pm}3.4$ @ $22.5$ & $89.3{\pm}0.9$ @ $17.9$ & $65.3{\pm}5.0$ @ $24.7$ & $76.0{\pm}7.1$ @ $26.2$ \\
-elite-stability (fixed radius) & \multicolumn{4}{c}{never fires at thresholds $\{0.6, 0.8, 0.9\}$ --- depth $30.0$ everywhere $=$ fixed cap} \\
-elite-stability (self-cal.\ $t{=}1.0$) & $86.0$ @ $14.8$ & $90.0$ @ $23.7$ & $70.0$ @ $21.1$ & $64.0$ @ $21.2$ \\
+$\deltaefe$ EMA-mean (primary) & $88.0\pm5.1$ @ $22.0$ & $87.2\pm6.4$ @ $28.3$ & $63.3\pm6.1$ @ $28.1$ & $74.7\pm3.1$ @ $22.3$ \\
+no-EMA (v1) & $87.3\pm6.1$ @ $16.4$ & --- & --- & --- \\
+epistemic-aware (adaEFE) & $90.0$ @ $24.9$ & $96.0$ @ $29.8$ & $72.0$ @ $29.2$ & $78.5\pm4.1$ @ $26.7$ \\
+best-elite cost stall & $89.3\pm5.8$ @ $9.3$ & $87.3\pm3.1$ @ $15.3$ & $63.3\pm4.6$ @ $15.8$ & $74.0\pm2.0$ @ $9.3$ \\
+elite-variance stall & $88.0\pm5.3$ @ $8.5$ & $77.3\pm12.9$ @ $20.9$ & $66.0\pm7.2$ @ $10.3$ & $76.7\pm5.0$ @ $19.0$ \\
+mean-change stall & $88.7\pm4.2$ @ $22.5$ & $89.3\pm1.2$ @ $17.9$ & $65.3\pm6.1$ @ $24.7$ & $76.0\pm8.7$ @ $26.2$ \\
+elite-stability (fixed radius) & \multicolumn{4}{c}{depth $30.0$ at thresholds $\{0.6,0.8,0.9\}$ (seed 42)} \\
+elite-stability (self-cal.\ $t=1.0$) & $86.0$ @ $14.8$ & $90.0$ @ $23.7$ & $70.0$ @ $21.1$ & $64.0$ @ $21.2$ \\
 \midrule
-best fixed depth & $90.0{\pm}2.8$ ($N{=}30$) & $88.4{\pm}5.0$ ($N{=}30$) & $67.3{\pm}7.4$ ($N{=}10$) & $72.0{\pm}5.9$ ($N{=}30$) \\
+best fixed depth & $90.0\pm3.5$ ($N=30$) & $88.4\pm5.5$ ($N=30$) & $67.3\pm9.0$ ($N=10$) & $72.0\pm7.2$ ($N=30$) \\
 \bottomrule
 \end{tabular}%
 }
@@ -736,7 +815,7 @@ best fixed depth & $90.0{\pm}2.8$ ($N{=}30$) & $88.4{\pm}5.0$ ($N{=}30$) & $67.3
 \label{fig:pareto-stop}
 \end{figure}
 
-All rules run inside the identical adaptive solver (same patience $p{=}2$, floor $n_{\min}{=}3$, generator, and sample counts), differing only in the statistic tested for stalling. The elite-variance and mean-change rules monitor the geometry of the CEM sampling distribution; best-elite monitors the minimum rather than the mean of the elite free energies; elite-stability measures the fraction of current elites within a fixed action-space radius ($0.5\bar\sigma\sqrt{d}$) of the previous elite set. The fixed-radius rule is inert---nearest-neighbor distances between fresh elite populations concentrate well above the radius in high-dimensional action space, so the criterion never triggers and the rule degenerates to the fixed cap at every threshold tested. A self-calibrated variant---halt when the median cross-set nearest-neighbor distance falls below $t\times$ the median within-set spacing, removing the absolute radius---confirms that the signal, not the scale, is the problem (single-seed grid cells): $t{=}0.8$ is again inert (never fires; degenerates to the cap everywhere; Table~\ref{tab:stopping}); $t{=}1.2$ fires at the $3$-iteration floor everywhere, costing up to ${\sim}38\%$ of success relative on PushT and ${\sim}17\%$ on Reacher (Table~\ref{tab:stopping}, caption); and the knife-edge $t{=}1.0$ lands between the regimes at intermediate depths, yet still loses ${\sim}11\%$ relative on Reacher (Table~\ref{tab:stopping}). Elite-set geometry under fresh resampling switches abruptly from never overlapping to overlapping by chance, so no threshold tracks the plateau---in contrast to the cost rules, whose thresholds tolerate an order of magnitude (Sec.~\ref{sec:controller}). Takeaways mirror Sec.~\ref{sec:controller}: stalling descent is a generic and transferable principle; the free energy is its most seed-robust carrier; the statistic within the cost family trades margin for compute (best-elite stops $1.5$--$2.4\times$ earlier than the EMA mean at matched success); and no cost-internal rule, cost-based or geometric, detects the Cube over-optimization regime.
+All rules run inside the identical adaptive solver (same patience $p{=}2$, floor $n_{\min}{=}3$, generator, and sample counts), differing only in the statistic tested for stalling. The elite-variance and mean-change rules monitor the geometry of the CEM sampling distribution; best-elite monitors the minimum rather than the mean of the elite free energies; elite-stability measures the fraction of current elites within a fixed action-space radius ($0.5\bar\sigma\sqrt{d}$) of the previous elite set. The fixed-radius rule is inert---nearest-neighbor distances between fresh elite populations concentrate well above the radius in high-dimensional action space, so the criterion never triggers and the rule degenerates to the fixed cap at every threshold tested. A self-calibrated variant---halt when the median cross-set nearest-neighbor distance falls below $t\times$ the median within-set spacing, removing the absolute radius---confirms that the signal, not the scale, is the problem (single-seed grid cells): $t{=}0.8$ is again inert (never fires; degenerates to the cap everywhere; Table~\ref{tab:stopping}); $t{=}1.2$ fires at the $3$-iteration floor everywhere, costing up to ${\sim}38\%$ of success relative on PushT and ${\sim}17\%$ on Reacher (Table~\ref{tab:stopping}, caption); and the knife-edge $t{=}1.0$ lands between the regimes at intermediate depths, yet still loses ${\sim}11\%$ relative on Reacher (Table~\ref{tab:stopping}). Elite-set geometry under fresh resampling switches abruptly from never overlapping to overlapping by chance, so no threshold tracks the plateau---in contrast to the cost rules, whose thresholds tolerate an order of magnitude (Sec.~\ref{sec:controller}). Takeaways mirror Sec.~\ref{sec:controller}: stalling descent is a generic and transferable principle; the reported cost-based rules are competitive in this battery; the statistic within the cost family trades margin for compute (best-elite stops $1.5$--$2.4\times$ earlier than the EMA mean at matched success); and none of the tested rules reliably detects the Cube over-optimization regime.
 
 \subsection*{Arming the drift diagnostic: guard battery and detector negatives}
 \label{app:guard}
@@ -768,25 +847,33 @@ guard $\gamma{=}1.5$        & $66.7{\pm}6.4$ @ $22.3$ & --- & --- & --- \\
 \section{Dimensionless-$\beta$ and Sensitivity Sweeps}
 \label{app:scale}
 
-\textbf{The uniform $n{=}100$ grid.} All $\beta$ cells in Fig.~\ref{fig:beta} were extended to 100 seeds per cell (50 episodes each, identical CEM/MC-dropout protocol and software renderer) after the initial 20-seed grid showed the Reacher premium at the boundary of resolution. A replicate battery (re-running identical env/$\beta$/seed cells five to six times) puts the within-cell noise floor at $2.1$--$3.7$ points depending on environment; the observed rerun spread is $0.56\times$ the binomial expectation at 50 episodes, i.e.\ roughly two-thirds of episode outcomes are pinned by the seed, so resolving sub-noise-floor effects requires more episodes rather than more seeds. Headline estimates use exactly one base run per (environment, $\beta$, seed) cell; the replicate battery enters only this noise calibration. We call a contrast resolved when its seed-paired $95\%$ CI excludes zero and its magnitude exceeds the environment's replicate floor; contrasts whose CIs clear zero yet sit at or below the floor are reported as directional trends rather than resolved findings. The 20-to-100 seed extension changed 11 verdicts: the Reacher premium at $\beta{=}{-}20$ and $\beta{=}{-}50$, initially resolved at $n{=}20$ ($+4.4$ points each), contracted at $n{=}100$ to $+2.4$ and $+3.3$ points respectively---CIs still excluding zero but magnitudes now at or below Reacher's $3.7$-point floor, so the final claim is directional rather than resolved. Baselines at $n{=}100$: TwoRoom $84.5{\pm}5.3$, PushT $86.2{\pm}4.5$, Reacher $78.1{\pm}5.6$, Cube $67.6{\pm}6.6$. Earlier, smaller versions of these contrasts were unstable in instructive ways: the Reacher $\beta{=}{-}10$ contrast read $-2.5$ at $n{=}4$, $+0.8$ at $n{=}12$, $+2.4$ at $n{=}20$, and $+0.9$ at $n{=}100$; the first two seeds of the TwoRoom contrast both read $+4.0$ before seeds 3--4 reversed the sign. Point estimates from $n{\le}4$ cells in this pipeline should not be trusted. Fig.~\ref{fig:dosefull} reproduces the main-text dose--response panels together with the replicate-noise calibration and the per-seed collapse ratios.
+\textbf{The uniform $n{=}100$ grid.} We independently re-parsed all 3,200 base logs: four environments, eight weights $\{-50,-20,-10,-3,0,3,10,50\}$, and seeds 1--100. Every log contains 50 Boolean outcomes whose mean agrees with the reported success rate, giving 160,000 episode evaluations. Replicate files are excluded from headline means. Evaluation uses 30 CEM iterations and $K=4$ stochastic rollouts at every weight. Recorded launch settings use EGL for PushT and OSMesa for the other environments; comparisons remain within environment and protocol. Seeds match sampled starts and goals, but the frozen evaluator does not explicitly seed PyTorch's dropout generator, so equal seed labels do not imply identical stochastic imagination.
+
+\textbf{Inference and the earlier decision rule.} Appendix Table~\ref{tab:beta_audited} reports paired Student-$t$ intervals (99 degrees of freedom) and an exploratory Holm correction across all 28 contrasts. The archived analysis instead used 10,000 paired bootstrap resamples and called an effect ``resolved'' only if its interval excluded zero and its magnitude exceeded a per-environment rerun-s.d. threshold. That second criterion is a historical robustness heuristic, not an inferential resolution limit; it is not silently substituted by the present analysis. Under that heuristic, the two large Reacher penalties fail the magnitude gate even though both intervals exclude zero. The archived ``kill'' text conflated these two conditions. The reproducible analysis retains the old gate alongside the new intervals and the disjoint seed subsets 1--20 and 21--100.
+
+The Reacher $\beta=-20,-50$ means shrink from $+4.4$ points each at 20 seeds to $+2.38,+3.34$ at 100. Reacher $\beta=-10$ remains uncertain ($+0.86$, CI $[-0.45,+2.17]$), and $\beta=-3$ is slightly negative ($-0.52$, CI $[-1.83,+0.79]$); the negative range is not uniformly positive. PushT's $\beta=-3$ mean gain is $+1.42$ points. All positive $\beta=+10,+50$ contrasts remain negative after Holm adjustment. Baselines are TwoRoom $84.50\pm5.32$, PushT $86.24\pm4.51$, Reacher $78.14\pm5.59$, and Cube $67.64\pm6.60$.
+
+\textbf{What the reruns measure.} Six fixed-cell groups contain a base run and five reruns each. Their sample s.d.s range from $1.03$ to $4.73$ points; the earlier $2.10$--$3.72$ environment summaries average over unequal numbers of groups. Reacher's estimate is sensitive to the original run: $90\%$ versus $80$--$82\%$ in its five reruns. These sparse, seed-1 groups do not establish a universal noise floor, a fraction of deterministic outcomes, or whether more seeds or episodes would be more efficient. Figure~\ref{fig:dosefull} reports the individual groups instead.
+
+\input{audit/beta_table}
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=\linewidth]{figures/dose_response_n100.pdf}
-\caption{\textbf{The uniform $n{=}100$ dose--response grid, with noise calibration.} (a,b) As in Fig.~\ref{fig:beta}. (c) Rerun spread at fixed seed and config (replicate battery) against the binomial expectation at 50 episodes: the observed spread is $0.56\times$ binomial, i.e.\ roughly two-thirds of episode outcomes are pinned by the seed. (d) Collapse ratio at $\beta{=}{+}50$: annotated values are pooled ratios of means (PushT $86.2/8.2 \approx 10.5\times$, bootstrap $95\%$ CI $[9.6,11.6]$); dots are per-seed ratios, right-skewed on PushT (range $5$--$45\times$), so their mean exceeds the pooled value.}
+\caption{\textbf{The audited $n=100$ grid.} (a) Mean success with one SEM across seeds. (b) Same-seed differences from $\beta=0$, with unadjusted paired $t$ intervals. (c) Six fixed-cell rerun s.d.s and their binomial references; these measure individual-run spread, not uncertainty of the 100-seed mean. (d) Ratio of mean successes at $\beta=0$ and $+50$, with a paired percentile bootstrap interval (100,000 resamples, fixed RNG seed). PushT is $10.54\times$ with interval $[9.66,11.59]$. All panels are regenerated from the same episode-verified base logs.}
 \label{fig:dosefull}
 \end{figure}
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.65\linewidth]{figures/fig11_nbeta.png}
-\caption{\textbf{Scale-matched dose--response.} Success under a dimensionless epistemic weight $\hat\beta$ (epistemic term rescaled to the pragmatic term's running magnitude). The asymmetry of Fig.~\ref{fig:beta} survives scale-matching: the positive direction collapses by $\hat\beta{=}{+}0.3$ while the negative direction is benign, and $\hat\beta{=}{-}0.3$ reproduces the Reacher gain.}
+\caption{\textbf{Scale-matched dose--response.} Success under a dimensionless epistemic weight $\hat\beta$ (epistemic term rescaled to the pragmatic term's current candidate-batch magnitude). The asymmetry of Appendix Fig.~\ref{fig:beta} survives scale-matching: the positive direction collapses by $\hat\beta{=}{+}0.3$ while the negative direction is benign, and $\hat\beta{=}{-}0.3$ reproduces the Reacher gain.}
 \label{fig:nbeta}
 \end{figure}
 
-\textbf{Scale-matched dose--response.} The raw-$\beta$ sweep of Fig.~\ref{fig:beta} leaves open the objection that positive and negative weights are not magnitude-matched, since the pragmatic and epistemic terms live on different scales. We therefore repeat the sweep with a dimensionless weight $\hat\beta$, rescaling the epistemic term by the running pragmatic/epistemic magnitude ratio inside the evaluator, on the grid $\hat\beta \in \{\pm0.1, \pm0.3, \pm1\}$ (Fig.~\ref{fig:nbeta}). The asymmetry survives: the intermediate positive grid point already costs $20$--$52\%$ of success relative on three environments (Fig.~\ref{fig:nbeta}; Cube, whose floor is model-error-dominated, moves within its seed-noise band until $\hat\beta{=}{+}1$) and the largest positive weight is catastrophic (complete collapse on PushT), while the entire negative range is benign on expert-data environments and the intermediate negative weight reproduces the Reacher gain (${\sim}11\%$ relative). The $+\beta$ failure of Sec.~\ref{sec:beta} is therefore not a units artifact.
+\textbf{Scale-matched dose--response.} The raw-$\beta$ sweep of Appendix Fig.~\ref{fig:beta} leaves open the objection that positive and negative weights are not magnitude-matched, since the pragmatic and epistemic terms live on different scales. We therefore repeat the sweep with a dimensionless weight $\hat\beta$, rescaling the epistemic term by the current candidate-batch pragmatic/epistemic magnitude ratio inside the evaluator, on the grid $\hat\beta \in \{\pm0.1, \pm0.3, \pm1\}$ (Fig.~\ref{fig:nbeta}). The asymmetry survives: the intermediate positive grid point already costs $20$--$52\%$ of success relative on three environments (Fig.~\ref{fig:nbeta}; Cube, whose floor is model-error-dominated, moves within its seed-noise band until $\hat\beta{=}{+}1$) and the largest positive weight yields zero observed success on PushT, while the entire negative range is benign on expert-data environments and the intermediate negative weight reproduces the Reacher gain (${\sim}11\%$ relative). The $+\beta$ failure of Sec.~\ref{sec:beta} is therefore not a units artifact.
 
-\textbf{Proxy sensitivity.} At the Reacher operating point (the intermediate negative weight of Fig.~\ref{fig:nbeta}), the gain is stable across a $4\times$ range of ensemble size (within noise) and survives halving the dropout rate (gain reduced to ${\sim}6\%$ relative, still positive), but disappears and reverses at quadrupled dropout (${\sim}11\%$ relative below baseline)---consistent with high-rate dropout turning the disagreement proxy into noise rather than with a fragile underlying effect (Table~\ref{tab:proxysens}). These cells are single-seed grid points; every headline claim in the main text retains its multi-seed dispersion.
+\textbf{Proxy sensitivity.} At $\hat\beta=-0.3$, the recorded single-seed Reacher success is $80$--$82\%$ across $K=2,4,8$, $76\%$ at dropout $p=0.05$, and $64\%$ at $p=0.2$ (Table~\ref{tab:proxysens}). These cells describe sensitivity at seed 42. Comparing them with a multi-seed baseline does not estimate a paired gain or establish robustness across seeds; high dropout changes the imagined dynamics as well as disagreement.
 
 \begin{table}[h]
 \centering
@@ -802,11 +889,11 @@ Success & $80$ & $80$ & $82$ & $76$ & $80$ & $64$ \\
 \end{tabular}
 \end{table}
 
-\textbf{Normalizing across planner families: spread, not magnitude.} Porting the dimensionless-$\hat\beta$ protocol to TD-MPC2 (Sec.~\ref{sec:crossfamily}) exposed a latent assumption in the original definition. In LeWM the pragmatic cost is a goal distance with a near-zero floor, so the term's magnitude and the spread it induces across candidates coincide; TD-MPC2's candidate values instead share a large common baseline---the magnitude exceeds the across-candidate spread by nearly two orders of magnitude, and that spread itself contracts by well over an order of magnitude as MPPI converges (Table~\ref{tab:spreadnorm}, caption). Magnitude-matched $\hat\beta$ therefore overweights the epistemic term by roughly the baseline-to-spread ratio and is catastrophic in both signs, telling us nothing about the epistemic term and everything about the normalizer. Renormalizing per task by the across-candidate value spread---the quantity the optimizer actually discriminates on---restores the familiar picture: the negative direction is benign at both doses, the positive direction is dose-dependently destructive (Table~\ref{tab:spreadnorm}), reproducing the LeWM asymmetry of Fig.~\ref{fig:nbeta} in a third planner family. The methodological lesson for transporting $\hat\beta$ across families: normalize by candidate-value spread, never by value magnitude.
+\textbf{Normalizing across planner families: spread, not magnitude.} Porting the dimensionless-$\hat\beta$ protocol to TD-MPC2 (Sec.~\ref{sec:crossfamily}) exposed a latent assumption in the original definition. A near-zero lower bound on LeWM's goal-distance cost does not imply that its magnitude equals its across-candidate spread. TD-MPC2's candidate values can share a large common baseline---the magnitude exceeds the across-candidate spread by nearly two orders of magnitude, and that spread itself contracts by well over an order of magnitude as MPPI converges (Table~\ref{tab:spreadnorm}, caption). Magnitude-matched $\hat\beta$ therefore overweights the epistemic term by roughly the baseline-to-spread ratio and is catastrophic in \emph{both} signs, telling us nothing about the epistemic term and everything about the normalizer. Renormalizing per task by the across-candidate value spread---the quantity the optimizer actually discriminates on---restores the familiar picture: the incomplete cells suggest a smaller cost for negative than positive weights (Table~\ref{tab:spreadnorm}), but unequal task subsets prevent a direct dose--response comparison across columns.\reviewcomment{Finish the same 19 tasks at every dose and aggregate paired per-task contrasts before treating this table as cross-family replication. Current columns contain 2, 10, 11, and 10 tasks.} The methodological lesson for transporting $\hat\beta$ across families: consider candidate-value \emph{spread} when a large common value offset makes magnitude matching uninformative.
 
 \begin{table}[h]
 \centering
-\caption{\textbf{Spread-normalized $\hat\beta$ on TD-MPC2} (raw $\beta = \hat\beta \times$ per-task candidate-value spread / epistemic scale), fixed depth 6, mean return as \% of the $\beta{=}0$ baseline; $n$ = tasks complete of 19 (grid still filling). Scale facts driving the renormalization: value magnitude $\approx 90\times$ candidate spread; the spread contracts $\approx 70\times$ over 6 MPPI iterations. Magnitude-normalized $\hat\beta$ at $0.3$--$1\times$ is catastrophic in both signs (not tabulated). One task (dog-walk) shows a weak-model-regime gain at $\hat\beta{=}{-}1$: $117.2\%$ (single arm, 10 episodes), consistent with Sec.~\ref{sec:ladder}.}
+\caption{\textbf{Spread-normalized $\hat\beta$ on TD-MPC2} (raw $\beta = \hat\beta \times$ per-task candidate-value spread / epistemic scale), fixed depth 6, mean return as \% of the $\beta{=}0$ baseline; $n$ = tasks complete of 19 (available archived cells). Scale facts driving the renormalization: value magnitude $\approx 90\times$ candidate spread; the spread contracts $\approx 70\times$ over 6 MPPI iterations. Magnitude-normalized $\hat\beta$ at $0.3$--$1\times$ is catastrophic in both signs (not tabulated). One task (dog-walk) shows a weak-model-regime gain at $\hat\beta{=}{-}1$: $117.2\%$ (single arm, 10 episodes), consistent with Sec.~\ref{sec:ladder}.}
 \label{tab:spreadnorm}
 \footnotesize
 \begin{tabular}{lcccc}
@@ -821,4 +908,5 @@ $n$ tasks complete & $2$ & $10$ & $11$ & $10$ \\
 
 \section{Reproducibility}
 Checkpoint key remapping for transformers-5.x, mirror configuration, exact solver/evaluator configs, and the resumable run-queue system are documented in \texttt{scripts/}. The degenerate-equivalence anchor (adaptive with $p{\ge}N$ $\equiv$ fixed CEM) was verified bit-for-bit before every sweep.
+\ifdefined\IncludeComparison\clearpage\includepdf[pages=-]{figure_comparison.pdf}\fi
 \end{document}

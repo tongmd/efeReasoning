@@ -1,0 +1,437 @@
+{
+  "runs": [
+    {
+      "env": "pusht",
+      "arm": "fixed30",
+      "seed": 1,
+      "success": 0.9,
+      "depth": 30.0,
+      "n_episodes": 50,
+      "source": "pusht_fixed30_s1/logs.json"
+    },
+    {
+      "env": "pusht",
+      "arm": "fixed30",
+      "seed": 2,
+      "success": 0.84,
+      "depth": 30.0,
+      "n_episodes": 50,
+      "source": "pusht_fixed30_s2/logs.json"
+    },
+    {
+      "env": "pusht",
+      "arm": "fixed30",
+      "seed": 3,
+      "success": 0.88,
+      "depth": 30.0,
+      "n_episodes": 50,
+      "source": "pusht_fixed30_s3/logs.json"
+    },
+    {
+      "env": "pusht",
+      "arm": "fixed30",
+      "seed": 4,
+      "success": 0.8,
+      "depth": 30.0,
+      "n_episodes": 50,
+      "source": "pusht_fixed30_s4/logs.json"
+    },
+    {
+      "env": "pusht",
+      "arm": "fixed30",
+      "seed": 5,
+      "success": 0.84,
+      "depth": 30.0,
+      "n_episodes": 50,
+      "source": "pusht_fixed30_s5/logs.json"
+    },
+    {
+      "env": "pusht",
+      "arm": "halt1e-2",
+      "seed": 1,
+      "success": 0.88,
+      "depth": 26.9,
+      "n_episodes": 50,
+      "source": "pusht_halt1e-2_s1/logs.json"
+    },
+    {
+      "env": "pusht",
+      "arm": "halt1e-2",
+      "seed": 2,
+      "success": 0.82,
+      "depth": 25.28,
+      "n_episodes": 50,
+      "source": "pusht_halt1e-2_s2/logs.json"
+    },
+    {
+      "env": "pusht",
+      "arm": "halt1e-2",
+      "seed": 3,
+      "success": 0.88,
+      "depth": 25.7,
+      "n_episodes": 50,
+      "source": "pusht_halt1e-2_s3/logs.json"
+    },
+    {
+      "env": "pusht",
+      "arm": "halt1e-2",
+      "seed": 4,
+      "success": 0.84,
+      "depth": 27.26,
+      "n_episodes": 50,
+      "source": "pusht_halt1e-2_s4/logs.json"
+    },
+    {
+      "env": "pusht",
+      "arm": "halt1e-2",
+      "seed": 5,
+      "success": 0.84,
+      "depth": 27.04,
+      "n_episodes": 50,
+      "source": "pusht_halt1e-2_s5/logs.json"
+    },
+    {
+      "env": "pusht",
+      "arm": "halt3e-3",
+      "seed": 1,
+      "success": 0.88,
+      "depth": 29.28,
+      "n_episodes": 50,
+      "source": "pusht_halt3e-3_s1/logs.json"
+    },
+    {
+      "env": "pusht",
+      "arm": "halt3e-3",
+      "seed": 2,
+      "success": 0.82,
+      "depth": 28.1,
+      "n_episodes": 50,
+      "source": "pusht_halt3e-3_s2/logs.json"
+    },
+    {
+      "env": "pusht",
+      "arm": "halt3e-3",
+      "seed": 3,
+      "success": 0.88,
+      "depth": 28.14,
+      "n_episodes": 50,
+      "source": "pusht_halt3e-3_s3/logs.json"
+    },
+    {
+      "env": "pusht",
+      "arm": "halt3e-3",
+      "seed": 4,
+      "success": 0.84,
+      "depth": 29.06,
+      "n_episodes": 50,
+      "source": "pusht_halt3e-3_s4/logs.json"
+    },
+    {
+      "env": "pusht",
+      "arm": "halt3e-3",
+      "seed": 5,
+      "success": 0.84,
+      "depth": 28.98,
+      "n_episodes": 50,
+      "source": "pusht_halt3e-3_s5/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "ensK5",
+      "seed": 1,
+      "success": 0.56,
+      "depth": 30.0,
+      "n_episodes": 50,
+      "source": "wall_ensK5_s1/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "ensK5",
+      "seed": 2,
+      "success": 0.5,
+      "depth": 30.0,
+      "n_episodes": 50,
+      "source": "wall_ensK5_s2/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "ensK5",
+      "seed": 3,
+      "success": 0.56,
+      "depth": 30.0,
+      "n_episodes": 50,
+      "source": "wall_ensK5_s3/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "ensK5",
+      "seed": 4,
+      "success": 0.4,
+      "depth": 30.0,
+      "n_episodes": 50,
+      "source": "wall_ensK5_s4/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "ensK5",
+      "seed": 5,
+      "success": 0.52,
+      "depth": 30.0,
+      "n_episodes": 50,
+      "source": "wall_ensK5_s5/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "fixed30",
+      "seed": 1,
+      "success": 0.34,
+      "depth": 30.0,
+      "n_episodes": 50,
+      "source": "wall_fixed30_s1/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "fixed30",
+      "seed": 2,
+      "success": 0.4,
+      "depth": 30.0,
+      "n_episodes": 50,
+      "source": "wall_fixed30_s2/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "fixed30",
+      "seed": 3,
+      "success": 0.36,
+      "depth": 30.0,
+      "n_episodes": 50,
+      "source": "wall_fixed30_s3/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "fixed30",
+      "seed": 4,
+      "success": 0.34,
+      "depth": 30.0,
+      "n_episodes": 50,
+      "source": "wall_fixed30_s4/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "fixed30",
+      "seed": 5,
+      "success": 0.34,
+      "depth": 30.0,
+      "n_episodes": 50,
+      "source": "wall_fixed30_s5/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "halt1e-2",
+      "seed": 1,
+      "success": 0.34,
+      "depth": 28.6,
+      "n_episodes": 50,
+      "source": "wall_halt1e-2_s1/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "halt1e-2",
+      "seed": 2,
+      "success": 0.34,
+      "depth": 28.78,
+      "n_episodes": 50,
+      "source": "wall_halt1e-2_s2/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "halt1e-2",
+      "seed": 3,
+      "success": 0.36,
+      "depth": 29.6,
+      "n_episodes": 50,
+      "source": "wall_halt1e-2_s3/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "halt1e-2",
+      "seed": 4,
+      "success": 0.44,
+      "depth": 29.04,
+      "n_episodes": 50,
+      "source": "wall_halt1e-2_s4/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "halt1e-2",
+      "seed": 5,
+      "success": 0.34,
+      "depth": 29.18,
+      "n_episodes": 50,
+      "source": "wall_halt1e-2_s5/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "halt3e-3",
+      "seed": 1,
+      "success": 0.34,
+      "depth": 29.7,
+      "n_episodes": 50,
+      "source": "wall_halt3e-3_s1/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "halt3e-3",
+      "seed": 2,
+      "success": 0.44,
+      "depth": 29.46,
+      "n_episodes": 50,
+      "source": "wall_halt3e-3_s2/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "halt3e-3",
+      "seed": 3,
+      "success": 0.34,
+      "depth": 29.96,
+      "n_episodes": 50,
+      "source": "wall_halt3e-3_s3/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "halt3e-3",
+      "seed": 4,
+      "success": 0.34,
+      "depth": 29.88,
+      "n_episodes": 50,
+      "source": "wall_halt3e-3_s4/logs.json"
+    },
+    {
+      "env": "wall",
+      "arm": "halt3e-3",
+      "seed": 5,
+      "success": 0.32,
+      "depth": 29.96,
+      "n_episodes": 50,
+      "source": "wall_halt3e-3_s5/logs.json"
+    }
+  ],
+  "summary": {
+    "wall_ensK5": {
+      "mean": 0.508,
+      "sd": 0.06572670690061995,
+      "mean_depth": 30.0,
+      "paired_pp": 15.2,
+      "paired_ci": [
+        6.669488194407739,
+        23.730511805592258
+      ]
+    },
+    "wall_fixed30": {
+      "mean": 0.35600000000000004,
+      "sd": 0.026076809620810593,
+      "mean_depth": 30.0,
+      "paired_pp": 0.0,
+      "paired_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "wall_halt1e-2": {
+      "mean": 0.364,
+      "sd": 0.043358966777357594,
+      "mean_depth": 29.040000000000003,
+      "paired_pp": 0.7999999999999996,
+      "paired_ci": [
+        -6.354398568940217,
+        7.954398568940217
+      ]
+    },
+    "wall_halt3e-3": {
+      "mean": 0.35600000000000004,
+      "sd": 0.04774934554525328,
+      "mean_depth": 29.792,
+      "paired_pp": 0.0,
+      "paired_ci": [
+        -3.0414432275832692,
+        3.0414432275832692
+      ]
+    },
+    "pusht_fixed30": {
+      "mean": 0.852,
+      "sd": 0.03898717737923585,
+      "mean_depth": 30.0,
+      "paired_pp": 0.0,
+      "paired_ci": [
+        0.0,
+        0.0
+      ]
+    },
+    "pusht_halt1e-2": {
+      "mean": 0.852,
+      "sd": 0.0268328157299975,
+      "mean_depth": 26.436,
+      "paired_pp": -2.220446049250313e-15,
+      "paired_ci": [
+        -3.0414432275832697,
+        3.0414432275832652
+      ]
+    },
+    "pusht_halt3e-3": {
+      "mean": 0.852,
+      "sd": 0.0268328157299975,
+      "mean_depth": 28.712,
+      "paired_pp": -2.220446049250313e-15,
+      "paired_ci": [
+        -3.0414432275832697,
+        3.0414432275832652
+      ]
+    }
+  },
+  "wall_peak": {
+    "depth": 11,
+    "mean": 0.5760000000000001,
+    "sd": 0.05366563145999495,
+    "final": 0.35600000000000004,
+    "relative_decline": 0.3819444444444444,
+    "all_seeds_decline": true,
+    "selection": "post-hoc maximum of common-depth seed means"
+  },
+  "raw_sha256": {
+    "pusht_fixed30_s1/logs.json": "21d0ab8d1d171ad11c9667e3637684fd2dc91c137d9112399056d9dca61a226d",
+    "pusht_fixed30_s2/logs.json": "59f016a8de58952980889bad10577f2bdbcb84aa5146bec8af4f012f6a1046f6",
+    "pusht_fixed30_s3/logs.json": "30a4fef7b47ff237bfcf59788b1a053b89d2284071aa3e6a471b35e21f67642b",
+    "pusht_fixed30_s4/logs.json": "f97491164a17a6fa582a49157836cc7dddbe80e316b5c19e771e878d6e73fb63",
+    "pusht_fixed30_s5/logs.json": "8fec88d6ceec8de99953a821345eeb964218dbe8d5883d0ffcbb6b9a401a8827",
+    "pusht_halt1e-2_s1/logs.json": "7ff2fe360afc9fe8300026a0b8538b141766be44db3a72d64b1eb3e6709f6677",
+    "pusht_halt1e-2_s2/logs.json": "3995ad811e1e9e60f07629a2c3e466b4686668680d5ba984db3027222936f70e",
+    "pusht_halt1e-2_s3/logs.json": "ad1fded9e781de19b60b916b51e61b55a2bff482058f80cdcb22a369331e330c",
+    "pusht_halt1e-2_s4/logs.json": "d0fdf4305f68db6867a4a27815a9c1becc1ed4108a731d2e1b40c4831248ea3b",
+    "pusht_halt1e-2_s5/logs.json": "e2ccca913a59d62575899c2646caf175df142ef0fc188abb8ad381ba59732052",
+    "pusht_halt3e-3_s1/logs.json": "b60b158c518a18fe3d2c7a76eecb819ddb351d9bde2d539dd108373d070b1f78",
+    "pusht_halt3e-3_s2/logs.json": "d8549d5db849c29a0c13fb840d49083cd94173bdf5d929744e39da708c1e5f94",
+    "pusht_halt3e-3_s3/logs.json": "98431b338e58e238fbd01385ccacb9c3c0b97867318892fe3b8ad27943faf1a4",
+    "pusht_halt3e-3_s4/logs.json": "e9b4db88f216708ce860aa9fb0cc22746c1f6dee54a066d56338ff784c88ae1e",
+    "pusht_halt3e-3_s5/logs.json": "105f970ffb1116b943622278b2eea3739ccfd716a4b0ebe9bd3bac75dc382be6",
+    "wall_ensK5_s1/logs.json": "5ecf7ba914622d4e1639dc828b77510efc5efe8296be7e9834eede1e699346a5",
+    "wall_ensK5_s2/logs.json": "220352c4a6ff45865b9ee04698a0e96c55e6b4a99816b1d2b8a71151f1d8f895",
+    "wall_ensK5_s3/logs.json": "357342b1b5dbba7b59ff853103b00f982766bd2ceddc58d1130ff1cd83bc1690",
+    "wall_ensK5_s4/logs.json": "95411a7ae8fa9280665194f58b09d11fd4aafadfa71a76b60cd99ce4b3f7746e",
+    "wall_ensK5_s5/logs.json": "f2b65a2a0e122aa4b1e8428cf2f31cedab909bb7182301be6d7902a822ea06e1",
+    "wall_fixed30_s1/logs.json": "fbada0f97d13caa08c09177a8007c89f85f3ac3e2b81903d805e88fd9b0da94c",
+    "wall_fixed30_s2/logs.json": "a8b4129d9e575174a9fbe7bb8e0cf6117a21a37755d12dc5b090dee705922d49",
+    "wall_fixed30_s3/logs.json": "babddbc21bdd318a7a345d194056d8ba0764e36d9c5cad1ec56e3b22b02e3137",
+    "wall_fixed30_s4/logs.json": "13593d1aac6da6044c09aae0e633422958409d3b28f66c43cc526e3b5c48641a",
+    "wall_fixed30_s5/logs.json": "7f0546beb8f63e80ab33e8fea5c01c050e17547d7a4b0479a38bf6e667aa3c95",
+    "wall_halt1e-2_s1/logs.json": "6489eec869539c83747ce28124ea25ab0f4a6630d4d5f879c90098a1a8f4dc97",
+    "wall_halt1e-2_s2/logs.json": "7f02cea4df52a1ab1bad49c3ff631ef1d0b61339c315870e2498d7f94f5c9886",
+    "wall_halt1e-2_s3/logs.json": "0087d5292bce6184fb53646cfdebb2f43009ff2b978c9868b5a9afb05e838b9a",
+    "wall_halt1e-2_s4/logs.json": "621e72316b6a103613dde44050ccd3560a4f377c81eba3da5ff4420c953736db",
+    "wall_halt1e-2_s5/logs.json": "e8d7fe9e9331aa070ee97e5b77772c6d7634e17878da1ab655354536db80280e",
+    "wall_halt3e-3_s1/logs.json": "706708b4a73d1956ac2fce285a0d72d20d293bd3c0100ad80b8fb2cddce5651a",
+    "wall_halt3e-3_s2/logs.json": "db6d390ba0b320090f86e4b70ca0b0f9a6d5b51258e2bcb76b46351d8457fa00",
+    "wall_halt3e-3_s3/logs.json": "81e38cfba2315ae5495d1a2e0177c0ae32947a8d8db3b28a23556432c2fcdb66",
+    "wall_halt3e-3_s4/logs.json": "1cc8d8d0bf3e647b38a6a98816f9c6e5b60dbf9af76251d2f1765ee845afde62",
+    "wall_halt3e-3_s5/logs.json": "c431bfb6dc2effd9d9e1d3087f90c99ccfa299a5ce88729f6b087578e25a299b"
+  }
+}

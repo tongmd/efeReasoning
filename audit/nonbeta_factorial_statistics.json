@@ -1,0 +1,175 @@
+{
+  "scope": "Separate archived e3 TwoRoom factorial; do not substitute it for the coverage table.",
+  "seed_order": [
+    42,
+    7,
+    123,
+    5,
+    99
+  ],
+  "cell_count": 20,
+  "episode_validation": "20/20 files, exactly 50 booleans, agreement with logged success",
+  "sd": "sample, ddof=1",
+  "bootstrap": {
+    "seed": 20260915,
+    "resamples": 100000,
+    "unit": "paired evaluation seed"
+  },
+  "groups": [
+    {
+      "training": "fz",
+      "solver": "cem",
+      "n": 5,
+      "mean": 37.2,
+      "sd_sample": 6.099180272790762,
+      "ci95": [
+        32.8,
+        42.4
+      ],
+      "values": [
+        36.0,
+        30.0,
+        46.0,
+        34.0,
+        40.0
+      ]
+    },
+    {
+      "training": "fz",
+      "solver": "ada",
+      "n": 5,
+      "mean": 33.2,
+      "sd_sample": 4.147288270665545,
+      "ci95": [
+        30.0,
+        36.4
+      ],
+      "values": [
+        30.0,
+        34.0,
+        38.0,
+        28.0,
+        36.0
+      ]
+    },
+    {
+      "training": "on",
+      "solver": "cem",
+      "n": 5,
+      "mean": 55.2,
+      "sd_sample": 4.147288270665545,
+      "ci95": [
+        52.4,
+        58.8
+      ],
+      "values": [
+        56.0,
+        52.0,
+        62.0,
+        52.0,
+        54.0
+      ]
+    },
+    {
+      "training": "on",
+      "solver": "ada",
+      "n": 5,
+      "mean": 51.6,
+      "sd_sample": 6.54217089351845,
+      "ci95": [
+        46.4,
+        56.8
+      ],
+      "values": [
+        44.0,
+        52.0,
+        58.0,
+        46.0,
+        58.0
+      ]
+    }
+  ],
+  "effects": {
+    "ttt_fixed": {
+      "n": 5,
+      "mean": 18.0,
+      "sd_sample": 3.1622776601683795,
+      "ci95": [
+        15.6,
+        20.4
+      ],
+      "values": [
+        20.0,
+        22.0,
+        16.0,
+        18.0,
+        14.0
+      ]
+    },
+    "ttt_adaptive": {
+      "n": 5,
+      "mean": 18.4,
+      "sd_sample": 2.9664793948382653,
+      "ci95": [
+        16.0,
+        20.4
+      ],
+      "values": [
+        14.0,
+        18.0,
+        20.0,
+        18.0,
+        22.0
+      ]
+    },
+    "ttt_main_effect": {
+      "n": 5,
+      "mean": 18.2,
+      "sd_sample": 1.0954451150103324,
+      "ci95": [
+        17.4,
+        19.2
+      ],
+      "values": [
+        17.0,
+        20.0,
+        18.0,
+        18.0,
+        18.0
+      ]
+    },
+    "adaptive_main_effect": {
+      "n": 5,
+      "mean": -3.8,
+      "sd_sample": 4.604345773288536,
+      "ci95": [
+        -7.2,
+        0.0
+      ],
+      "values": [
+        -9.0,
+        2.0,
+        -6.0,
+        -6.0,
+        0.0
+      ]
+    },
+    "interaction": {
+      "n": 5,
+      "mean": 0.4,
+      "sd_sample": 5.727128425310541,
+      "ci95": [
+        -4.0,
+        4.8
+      ],
+      "values": [
+        -6.0,
+        -4.0,
+        4.0,
+        0.0,
+        8.0
+      ]
+    }
+  },
+  "provenance_limit": "The two run sets share the logged goal filter but are distinct files and online outcomes. Matching names does not verify exact checkpoint hashes, software, or RNG states; the observed difference is not proof of a changed protocol."
+}
