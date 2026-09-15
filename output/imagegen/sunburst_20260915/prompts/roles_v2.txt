@@ -1,0 +1,21 @@
+Edit the supplied roles_v1.png scientific figure. Preserve its excellent three-column composition, panel drawings, palette, all headings, and readable sans-serif typography. Make the following precise text corrections; the scientific claims below override the existing image. Output the corrected raster figure only.
+
+MANDATORY SCIENTIFIC CORRECTION IN PANEL (b)
+Remove the entire existing bottom text “Improves success in the tested frozen-model regime”. It is too broad and scientifically misleading.
+Replace it with exactly these two large centered lines:
+“Small gains in some cells;”
+“strong penalties can hurt”
+Keep the same bottom text area, alignment, and size as panel (a). Do NOT retain any residual “Improves success” phrase. Do not substitute Reacher-only language. The experiments include modest positive contrasts in Reacher and PushT, but large negative penalties also harm success.
+
+MANDATORY CLARIFICATION IN PANEL (c)
+Keep its bottom statement about saving planning iterations on plateau-shaped tasks. Add the legible centered line “Primary rule: β = 0” directly underneath, inside the panel. This means the main stopping controller requires no disagreement input.
+If space allows, replace the diamond's “STOP?” with “Stall or cap?” on two lines; replace upper “CONTINUE” with “No: refine” and lower “STOP” with “Yes: act”. The No branch must go to continued refinement and the Yes branch to action. The β = 0 clarification is required even if the existing branch labels are retained for space.
+
+MANDATORY SHARED FOOTER
+Add a modest white footer strip beneath all three panels, increasing the canvas height slightly if needed. Use two fully legible centered lines, navy/gray sans-serif:
+“Cost = goal distance − β × disagreement”
+“Uncalibrated proxy. Conceptual illustration; no measured values.”
+Render the minus sign and beta accurately. This footer must not overlap the panels or be clipped. Keep ample margins and the figure's white background.
+
+PRESERVE
+Panel (a) “Reward disagreement”, β > 0, and its tested-regime harm statement are correct. Panel (b) “Penalize disagreement” and β < 0 are correct. The three drawings and their relative visual weight are acceptable; do not redesign them. No new quantitative data, success guarantees, information-gain calibration claims, or learning arrows. The only required changes are the corrected conditional benefit wording and the explicit primary-rule/conceptual-surrogate labels.

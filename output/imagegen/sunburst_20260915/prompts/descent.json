@@ -1,0 +1,27 @@
+{
+  "model": "gpt-image-2.5-sunburst",
+  "edit_target": "figures/fig7_efe_descent.png",
+  "source_sha256": "083d02dd6a21fd8abb37435a48883a429bac9ee4a621aa8e98a4c08844169b5b",
+  "source_pixel_size": [
+    953,
+    605
+  ],
+  "source_aspect_ratio": 1.5752066115702479,
+  "environment_palette": {
+    "TwoRoom": "#2878B5",
+    "PushT": "#D55E00",
+    "Reacher": "#009E73",
+    "Cube": "#6654A3"
+  },
+  "mode": "data-preserving edit",
+  "data_policy": "Preserve every measured source datum, plotted interval and axis mapping; no drawing or statistical refitting performed while preparing this payload.",
+  "legacy_evidence_policy": "If no complete audited numeric payload is provided, the current raster is the evidence authority; no new metric is inferred from visual approximation.",
+  "text_and_mapping": {
+    "environment": "Reacher",
+    "displayed_seed": 2,
+    "curves": "individual measured gray trajectories",
+    "halting_points": "red dots",
+    "normalization": "cost at step 1",
+    "source_run_set": "legacy displayed trajectories, retained unchanged"
+  }
+}

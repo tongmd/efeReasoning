@@ -1,0 +1,273 @@
+{
+  "scope": "Six legacy statistical image edits; review requires actual view_image of candidate and source.",
+  "status": "complete_all_six_have_visual_pass_candidates",
+  "score_gate": 9,
+  "scoring_policy": "Score>=9 and approve only if all visible scientific-content checks pass. Prompt instructions are not evidence that an output preserved data. Dense overlap may remain unverified; report this rather than claiming exact pixel-level fidelity.",
+  "items": {
+    "depth": {
+      "source": "figures/fig1_depth_curves.png",
+      "source_sha256": "b7a37c4ab7c60f031235a9cf9744b538342925c322143e0a297abdcd624a9af9",
+      "source_size": [
+        1640,
+        577
+      ],
+      "candidate": "candidates/depth_v2.png",
+      "status": "pass_visual_with_limits",
+      "actual_candidate_viewed": true,
+      "score": 9.2,
+      "checks": [
+        "Four panels in source order TwoRoom/PushT/Cube/Reacher; same panel-specific axes.",
+        "Fixed-depth circle vertices and all adaptive star/X/diamond/max50 symbols retain original coordinates.",
+        "Every visible error bar retains its original endpoints; no new n100 statistics substituted.",
+        "Five legend categories, all labels and no clipped rightmost panel."
+      ],
+      "findings": [
+        "Reacher EFE-signal marker restored to the correct diagonal X.",
+        "Fixed-depth series recolored by environment while adaptive categories remain black and distinct.",
+        "Direct original-v2 comparison shows no new visible point, line or uncertainty omission; original compact four-panel structure retained."
+      ],
+      "numeric_reference": "STAT_LEGACY_REFERENCE.json",
+      "source_viewed": true,
+      "candidate_sha256": "3476de32a37dadbf0b565d8a7c4ec5d8ff0ed3aa198350ec3f1e9985ea929253",
+      "pixel_level_fidelity": "Not proven. Review is a direct visual comparison; dense overplotting and rasterization prevent a claim of exact equality.",
+      "correction_prompt": "prompts/depth_v2.txt",
+      "v2_edit_target": "candidates/depth_v1.png",
+      "revision_history": [
+        {
+          "candidate": "candidates/depth_v1.png",
+          "score": 8.3,
+          "status": "needs_revision",
+          "findings": [
+            "Reacher upper-right EFE-signal X marker changed to a filled square, altering the method identity.",
+            "PushT/Cube/Reacher fixed-depth series remain blue despite the requested environment palette.",
+            "Other visible vertices and main errorbars are broadly retained."
+          ],
+          "candidate_sha256": "658759de2557e3862d31b16d0baa5e2443b4ebd405d0572f4d9cb6aa88c967ec"
+        }
+      ]
+    },
+    "descent": {
+      "source": "figures/fig7_efe_descent.png",
+      "source_sha256": "083d02dd6a21fd8abb37435a48883a429bac9ee4a621aa8e98a4c08844169b5b",
+      "source_size": [
+        953,
+        605
+      ],
+      "candidate": "candidates/descent_v1.png",
+      "status": "pass_visual_with_limits",
+      "actual_candidate_viewed": true,
+      "score": 9.0,
+      "checks": [
+        "Same individual gray trajectories, including early upward spikes and nonmonotone bends.",
+        "Same red halting points and overlap at step30, not an illustrative subset.",
+        "Same axes/range, normalized to first step; no smoothing or new mean.",
+        "Dense overlapping paths limit manual proof of exact pointwise equality; disclose this uncertainty."
+      ],
+      "findings": [
+        "Early upward excursions, distinctive nonmonotone bends and visible red halt markers align with the original.",
+        "Step30 overlapping halt stack remains; axes and normalization are preserved.",
+        "Typography and spacing improve without an obvious visible data omission."
+      ],
+      "source_viewed": true,
+      "candidate_sha256": "41635732a7ff970df36e29d09b037536fef29e5c94f716ebf5ede45d25905d72",
+      "pixel_level_fidelity": "Not proven. Review is a direct visual comparison; dense overplotting and rasterization prevent a claim of exact equality."
+    },
+    "difficulty": {
+      "source": "figures/fig5_difficulty_corr.png",
+      "source_sha256": "fc0e9d10eeec71070cb306aa0512365374131e596efdde3bbfd0cb5911e8a346",
+      "source_size": [
+        637,
+        603
+      ],
+      "candidate": "candidates/difficulty_v1.png",
+      "status": "pass_visual_with_limits",
+      "actual_candidate_viewed": true,
+      "score": 9.0,
+      "checks": [
+        "64 cap30 circles including52 at30, and58 cap50 squares including13 at50, according to matching raw JSONL.",
+        "Both source regression slopes/intercepts unchanged; r=.37/.29 retained.",
+        "No jitter/removal of overlapped points; low outliers near(2,3)/(7,11) retained.",
+        "Neutral title/x-axis avoids asserting causal difficulty."
+      ],
+      "findings": [
+        "Both cap-coded scatter series, low outliers, cap30 horizontal accumulation and regression directions/locations are retained.",
+        "Displayed r=.37/.29 retained; neutral initial-cost wording replaces causal difficulty title.",
+        "Input matching raw files contain64 cap30 and58 cap50 observations; all overlapping points cannot be individually counted from the bitmap alone."
+      ],
+      "source_viewed": true,
+      "candidate_sha256": "e3d236dfc6269688ff6c22cb78efa1a6fbd6e94b066402c3d75c1d430896f6ae",
+      "pixel_level_fidelity": "Not proven. Review is a direct visual comparison; dense overplotting and rasterization prevent a claim of exact equality."
+    },
+    "ladder": {
+      "source": "figures/fig13_ladder.png",
+      "source_sha256": "2959d495e09e5aeb31979c3f7aa1b2d5b61b3bcab062ddcd186f98727bc166f7",
+      "source_size": [
+        1642,
+        541
+      ],
+      "candidate": "candidates/ladder_v2.png",
+      "status": "pass_visual_with_limits",
+      "actual_candidate_viewed": true,
+      "score": 9.2,
+      "checks": [
+        "TwoRoom/Reacher panels with reversed logarithmic MSE x-axis, unchanged ticks and ranges.",
+        "\u03b2=0 circles, \u03b2=-10 squares, distinct released-anchor stars all retain coordinates.",
+        "Errorbar lengths and curve connection order preserved; no interpolated checkpoints.",
+        "Near-overlapping right-side vertices and stars require careful source comparison."
+      ],
+      "findings": [
+        "Both panels consistently restore blue circles=beta0, green squares=beta-10.",
+        "The two released-anchor stars in each panel retain their distinct original identities and relative vertical order.",
+        "Reversed log axes, visible measured checkpoint connections and uncertainty bars match the original without the v1 series swap."
+      ],
+      "source_viewed": true,
+      "candidate_sha256": "d086416aeeee266908d9634e2e64fbb11a89745e97b1cb9f6313d729906e565d",
+      "pixel_level_fidelity": "Not proven. Review is a direct visual comparison; dense overplotting and rasterization prevent a claim of exact equality.",
+      "correction_prompt": "prompts/ladder_v2.txt",
+      "v2_edit_target": "figures/fig13_ladder.png",
+      "revision_history": [
+        {
+          "candidate": "candidates/ladder_v1.png",
+          "score": 5.5,
+          "status": "needs_revision",
+          "findings": [
+            "TwoRoom source \u03b2=0 blue-circle trajectory is still blue but the new legend assigns blue squares to \u03b2=-10; gray \u03b2=0 follows the source \u03b2=-10 path. This swaps scientific series identity.",
+            "Both TwoRoom released anchors are blue rather than retaining the distinct \u03b2=0/\u03b2=-10 identities.",
+            "Use original source for retry; preserve original blue/green method colors to avoid remapping ambiguity."
+          ],
+          "candidate_sha256": "272d83d5be4d9101f0b308fc90205ac5d8bfce5c902403b622f9e9f38450d811"
+        }
+      ]
+    },
+    "pareto": {
+      "source": "figures/fig10_halting_pareto.png",
+      "source_sha256": "58c618768f2669065a64b8c0fb2afa926ededfdb263c024e7a0ecb21ad707b4b",
+      "source_size": [
+        1641,
+        692
+      ],
+      "candidate": "candidates/pareto_v1.png",
+      "status": "pass_visual_with_limits",
+      "actual_candidate_viewed": true,
+      "score": 9.0,
+      "checks": [
+        "Four original panels; eight shared legend categories.",
+        "Every threshold marker, original line segment, errorbar and blackprimary star retained.",
+        "No fitted Pareto hull/smoothing/jitter; method color mapping consistent.",
+        "Same independent axes; fix clipping via layout only."
+      ],
+      "findings": [
+        "Four panels and eight method categories retained; distinctive threshold paths, fixed-depth references and black primary stars agree visibly.",
+        "Visible errorbars and major extreme operating points show no obvious omission or new envelope.",
+        "Method colors remain method-coded; title accents identify environments."
+      ],
+      "numeric_reference": "STAT_LEGACY_REFERENCE.json",
+      "source_viewed": true,
+      "candidate_sha256": "dcb31db5880d45e51e33636db2a675cc4dda44b2b373b77a91e996e3bfe947aa",
+      "pixel_level_fidelity": "Not proven. Review is a direct visual comparison; dense overplotting and rasterization prevent a claim of exact equality."
+    },
+    "normalized_beta": {
+      "source": "figures/fig11_nbeta.png",
+      "source_sha256": "1b7649e928b46470bee061b1ce874b9df80636f5fec33deba72f4af0d4e8aee3",
+      "source_size": [
+        1072,
+        579
+      ],
+      "candidate": "candidates/normalized_beta_v5.png",
+      "status": "pass_visual_with_limits",
+      "actual_candidate_viewed": true,
+      "score": 9.3,
+      "checks": [
+        "Seven equally spaced signed-grid ticks [-1,-.3,-.1,0,.1,.3,1].",
+        "All four curves retain28 marker coordinates; no new errorbars awayfrombeta0.",
+        "SourcegreenCube becomes violet and sourcepurpleReacher becomes teal without swappingdata.",
+        "PushT(+1)=0; originalbeta0 SD lengths retained."
+      ],
+      "findings": [
+        "Actually viewed v5 against v4 and the original/recorded numeric reference: all four panels retain seven mean markers and six connecting segments each.",
+        "All four colored beta-zero graphical uncertainty bars and their caps have been removed; gray beta-zero guides and mean markers remain.",
+        "The four baseline uncertainty annotations are exact: TwoRoom90.00\u00b12.83%, PushT88.40\u00b14.96%, Cube63.33\u00b14.99%, Reacher72.00\u00b15.89%.",
+        "Seven ordered categorical x ticks, shared0-100 y scales, environment identity and PushT(+1)=0 remain visible.",
+        "Uncertainty is intentionally retained numerically rather than through inaccurate cap geometry; the caption must state this presentation change."
+      ],
+      "numeric_reference": "STAT_LEGACY_REFERENCE.json",
+      "source_viewed": true,
+      "candidate_sha256": "3468708fa2dbd9875e5c57d2c771670417622c9ea8bd5038c1a31eae82930f63",
+      "pixel_level_fidelity": "Not proven. Review is a direct visual comparison; dense overplotting and rasterization prevent a claim of exact equality.",
+      "v2_edit_target": "figures/fig11_nbeta.png",
+      "revision_history": [
+        {
+          "candidate": "candidates/normalized_beta_v1.png",
+          "score": 8.0,
+          "status": "needs_revision",
+          "findings": [
+            "Environment color remapping is correctly identified and all four curves/PushT zero endpoint remain.",
+            "Beta-zero Cube/Reacher errorbars are shortened or displaced: intervals that overlap in the original are visibly separated in v1.",
+            "Source intervals are Cube[58.344457,68.322210], Reacher[66.112159,77.887841]; restore endpoints exactly.",
+            "Some marker centers show small apparent drift relative to y ticks; lock all28 means in the retry."
+          ],
+          "candidate_sha256": "30a4df7e1b5772c3c2fea25b5d69d4cc281cc674ab1951ec6ce8957f77d91188"
+        },
+        {
+          "candidate": "candidates/normalized_beta_v2.png",
+          "score": 8.3,
+          "status": "needs_revision",
+          "findings": [
+            "Color and curve identity are retained, but the beta-zero teal Reacher lower cap is still absent.",
+            "Read-only color-run inspection confirms the teal upper cap and mean but no broad teal lower cap; the violet cap remains above its own mean.",
+            "Required Cube/Reacher overlap of2.210051pp is not faithfully restored; a focused local bar repair is required."
+          ],
+          "candidate_sha256": "7e0006474328a0296704c8bf08d435750f263b4e98402391617be208d53e5c61"
+        },
+        {
+          "candidate": "candidates/normalized_beta_v3.png",
+          "score": 8.5,
+          "status": "needs_revision",
+          "findings": [
+            "The local retry still does not restore the teal lower cap at its required66.112159 coordinate; it is visually merged or displaced near the violet upper-cap level.",
+            "Thus the original2.210051pp overlap remains unfaithful, despite a broadly preserved four-curve trend.",
+            "Root authorized a2x2 separate-environment layout for v4 to remove interval occlusion while preserving all28 means and8 endpoints."
+          ],
+          "candidate_sha256": "81f48b47720c1988e748bd71f82a9e031c5359d052dc32f57c1a7491afc8df43"
+        },
+        {
+          "candidate": "candidates/normalized_beta_v4.png",
+          "score": 8.6,
+          "status": "needs_revision",
+          "findings": [
+            "Four-panel separation successfully makes all28 mean markers and all four environment identities visible.",
+            "The TwoRoom beta-zero errorbar remains visibly too long, about plus/minus4.3-4.5pp instead of the required2.8284pp; root independently confirmed the same issue.",
+            "Root authorized replacing all four graphical beta-zero bars with exact mean-plus/minus-SD text annotations while retaining all means and uncertainty information."
+          ],
+          "candidate_sha256": "fffd8faf3fea9a709822215c95262ec45a3019bf26ada7fca61db853a4a70d31"
+        }
+      ],
+      "v3_edit_target": "candidates/normalized_beta_v2.png",
+      "v4_edit_target": "figures/fig11_nbeta.png",
+      "v5_edit_target": "candidates/normalized_beta_v4.png",
+      "authorized_presentation_change": "2x2 separate environment panels, shared y0-100; v5 replaces graphical SD bars with exact per-panel baseline mean\u00b1SD annotations.",
+      "annotation_values": {
+        "TwoRoom": "90.00 \u00b1 2.83%",
+        "PushT": "88.40 \u00b1 4.96%",
+        "Cube": "63.33 \u00b1 4.99%",
+        "Reacher": "72.00 \u00b1 5.89%"
+      },
+      "required_caption_note": "Baseline uncertainty is shown as per-panel mean\u00b1original run-SD numeric annotations; nonzero-dose cells are single-seed measurements.",
+      "final_candidate_viewed": true
+    }
+  },
+  "summary": {
+    "pass_visual": [
+      "depth",
+      "descent",
+      "difficulty",
+      "ladder",
+      "pareto",
+      "normalized_beta"
+    ],
+    "needs_revision": [],
+    "unreviewed": []
+  },
+  "updated_at_utc": "2026-09-15T16:26:15.139457+00:00",
+  "scientific_fidelity_limit": "No claim of pixel-identical equality or exhaustive hidden-overplot verification. These scores reflect actual visual comparisons and exact text checks, not merely the prompts requested of the model."
+}

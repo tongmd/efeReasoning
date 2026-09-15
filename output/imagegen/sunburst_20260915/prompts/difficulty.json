@@ -1,0 +1,31 @@
+{
+  "model": "gpt-image-2.5-sunburst",
+  "edit_target": "figures/fig5_difficulty_corr.png",
+  "source_sha256": "fc0e9d10eeec71070cb306aa0512365374131e596efdde3bbfd0cb5911e8a346",
+  "source_pixel_size": [
+    637,
+    603
+  ],
+  "source_aspect_ratio": 1.056384742951907,
+  "environment_palette": {
+    "TwoRoom": "#2878B5",
+    "PushT": "#D55E00",
+    "Reacher": "#009E73",
+    "Cube": "#6654A3"
+  },
+  "mode": "data-preserving edit",
+  "data_policy": "Preserve every measured source datum, plotted interval and axis mapping; no drawing or statistical refitting performed while preparing this payload.",
+  "legacy_evidence_policy": "If no complete audited numeric payload is provided, the current raster is the evidence authority; no new metric is inferred from visual approximation.",
+  "text_and_mapping": {
+    "environment": "PushT",
+    "cap_30": {
+      "source_marker": "red circle",
+      "displayed_r": 0.37
+    },
+    "cap_50": {
+      "source_marker": "blue square",
+      "displayed_r": 0.29
+    },
+    "correlation_status": "Copied from original labels; no new fit or causality claim."
+  }
+}

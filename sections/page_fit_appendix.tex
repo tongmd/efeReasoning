@@ -5,7 +5,7 @@ These figures accompany the controller, disagreement-weight, and over-optimizati
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig1_depth_curves.png}
+\includegraphics[width=\linewidth]{output/imagegen/sunburst_20260915/final/depth.png}
 \caption{Fixed-depth success and adaptive halting, plotted at actually used mean depth. The original depth curves are retained as measured evidence; the complete planner flow is in main Figure~\ref{fig:pipeline}.}
 \label{fig:depth}
 \end{figure}
@@ -13,10 +13,10 @@ These figures accompany the controller, disagreement-weight, and over-optimizati
 \begin{figure}[!htbp]
 \centering
 \begin{subfigure}[t]{0.58\linewidth}
-\includegraphics[width=0.76\linewidth]{figures/fig7_efe_descent.png}
+\includegraphics[width=0.76\linewidth]{output/imagegen/sunburst_20260915/final/descent.png}
 \end{subfigure}\hfill
 \begin{subfigure}[t]{0.39\linewidth}
-\includegraphics[width=0.76\linewidth]{figures/fig5_difficulty_corr.png}
+\includegraphics[width=0.76\linewidth]{output/imagegen/sunburst_20260915/final/difficulty.png}
 \end{subfigure}
 \caption{\textbf{Left: example elite-cost trajectories with halting points (red).} The displayed traces show rapid early descent and a slower-descending example that uses more iterations. \textbf{Right: initial elite cost and allocated depth on PushT} ($r{\approx}0.3$ in the displayed runs). Initial model cost is a difficulty proxy, not an independently measured task-difficulty label; the correlation is descriptive.}
 \label{fig:descent}
@@ -24,14 +24,14 @@ These figures accompany the controller, disagreement-weight, and over-optimizati
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/dose_response_main.pdf}
-\caption{\textbf{Audited disagreement-weight sweep (100 seeds per cell, 50 episodes each).} \emph{(a)} Mean success $\pm$ SEM vs.\ $\beta$ (symlog). Positive weights reduce success at the larger tested doses in every environment. Negative weights have small positive mean contrasts on Reacher at $\beta=-20,-50$ and on PushT at $\beta=-3$, while strong penalties harm TwoRoom and PushT. \emph{(b)} Seed-paired differences from $\beta{=}0$ with $95\%$ Student-$t$ intervals. The three positive contrasts remain significant after an exploratory Holm adjustment across the 28 comparisons (Table~\ref{tab:beta_audited}); they do not establish an exclusive Reacher benefit or a coverage mechanism. Rerun variability is reported separately in Fig.~\ref{fig:dosefull} and does not define an inference threshold.}
+\includegraphics[width=\linewidth]{output/imagegen/sunburst_20260915/final/beta_main.png}
+\caption{\textbf{Audited disagreement-weight sweep (100 seeds per cell, 50 episodes each).} \emph{(a)} Mean success $\pm$ SEM vs.\ $\beta$ (symlog). Positive weights reduce success at the larger tested doses in every environment. Negative weights have small positive mean contrasts on Reacher at $\beta=-20,-50$ on PushT at $\beta=-3$, and on Cube at $\beta=-20,-10$, while strong penalties harm TwoRoom and PushT. \emph{(b)} Seed-paired differences from $\beta{=}0$ with $95\%$ Student-$t$ intervals. These five positive contrasts remain significant after an exploratory Holm adjustment across the 28 comparisons (Table~\ref{tab:beta_audited}); they do not establish an exclusive Reacher benefit or a coverage mechanism. Rerun variability is reported separately in Fig.~\ref{fig:dosefull} and does not define an inference threshold.}
 \label{fig:beta}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/fig12_wall_collapse.png}
+\includegraphics[width=\linewidth]{output/imagegen/sunburst_20260915/final/dino.png}
 \caption{\textbf{DINO-WM depth curves reconstructed from five recovered seeds, cap 30.} Wall's fixed-depth mean success peaks at $0.576{\pm}0.054$ at iteration 11 and falls to $0.356{\pm}0.026$ at iteration 30 (mean$\pm$sample s.d.), a $38.2\%$ relative decline. This is the maximum of the seed-mean curve, not the mean of independently selected per-seed maxima. At the same cap, cost-only halting with $\varepsilon=10^{-2}$ attains $0.364$ success using $29.04$ iterations on average. The fixed-depth $K=5$ ensemble arm attains $0.508$; it does not halt adaptively, so its advantage is not a stopping improvement. The reconstructed cap-30 sweep replaces the earlier figure's three-seed cap-50 run set, whose original logs were not recovered.}
 \label{fig:wall}
 \end{figure}
@@ -49,7 +49,7 @@ Cross-environment contrasts conflate training data with other task differences. 
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.82\linewidth]{figures/fig13_ladder.png}
+\includegraphics[width=0.82\linewidth]{output/imagegen/sunburst_20260915/final/ladder.png}
 \caption{\textbf{Checkpoint quality and uncertainty-penalty contrasts.} Fixed-depth success at $\beta{=}0$ and $\beta{=}{-}10$ vs.\ held-out one-step MSE (log scale; error bars: s.d.; Appendix~\ref{app:ladder}). TwoRoom's curves remain close across the measured error range. Reacher has positive point contrasts at several checkpoints and a negative contrast at e8. Coverage is not an independently varied factor in this figure. Stars mark released-model anchors from the original small-seed experiment, distinct from the later uniform $n{=}100$ weight sweep.}
 \label{fig:ladder}
 \end{figure}
@@ -61,14 +61,14 @@ Cross-environment contrasts conflate training data with other task differences. 
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.78\linewidth]{output/imagegen/roles_v4_gptimg2.png}
-\caption{\textbf{Three deployment-time design choices.} Rewarding disagreement degrades performance in this frozen-model evaluation; penalizing it gives small gains on the tested Reacher model. The primary halting controller watches optimized cost, and does not require the epistemic term.}
+\includegraphics[width=0.78\linewidth]{output/imagegen/sunburst_20260915/final/roles.png}
+\caption{\textbf{Three deployment-time design choices.} Rewarding disagreement degrades performance in this frozen-model evaluation; penalizing it gives small gains in some tested configurations and can hurt at strong weights. The primary halting controller watches optimized cost, and does not require the epistemic term.}
 \label{fig:roles}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.60\linewidth]{output/imagegen/blindspot_v4_gptimg2.png}
+\includegraphics[width=0.60\linewidth]{output/imagegen/sunburst_20260915/final/blindspot.png}
 \caption{\textbf{Conceptual signature of the blind spot.} Past the useful depth (dashed), the optimized cost keeps improving while true success degrades---not detected by the tested cost-internal rules---and the epistemic signal drifts upward, marking the slide into model exploitation.}
 \label{fig:blindspot}
 \end{figure}

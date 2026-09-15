@@ -1,0 +1,17 @@
+FINAL LOCAL PRESENTATION EDIT. INPUT IMAGE1 is normalized_beta_v4.png, the FOUR-PANEL figure. Preserve that exact four-panel layout, all28 circle mean markers, all24 connecting line segments, their data coordinates, every axis/tick/grid, the gray beta-zero vertical guides, panel titles, and existing environment colors. Do not redraw the plot data or return to an overlaid single panel.
+
+CHANGE ONLY HOW BASELINE UNCERTAINTY IS PRESENTED:
+1. Remove ALL FOUR COLORED beta=0 graphical error bars: remove their short colored vertical uncertainty stems and their eight horizontal caps. Keep the FOUR beta=0 colored circle mean markers and the connected mean curves. Keep the separate faint GRAY dotted beta=0 reference guide in each panel. Do not erase or move a mean marker when removing its errorbar. After editing there must be ZERO graphical uncertainty bars anywhere.
+2. Replace those graphical bars with ONE precise small text annotation in the empty lower-left interior of each corresponding panel, safely below its data and above the bottom axis. Use these EXACT strings, including decimals, plus/minus symbol and percent sign:
+TwoRoom: "β̂ = 0: 90.00 ± 2.83%"
+PushT: "β̂ = 0: 88.40 ± 4.96%"
+Cube: "β̂ = 0: 63.33 ± 4.99%"
+Reacher: "β̂ = 0: 72.00 ± 5.89%"
+The numbers are BASELINE MEAN ± ORIGINAL RUN STANDARD DEVIATION, not SEM and not a confidence interval. Place annotations consistently around the empty y≈10% area on the LEFT half of each panel, away from the descending right-side data. Use clear regular sans-serif type, dark charcoal, smaller than the panel title but fully legible at paper width. No boxes or badges, no extra statistics or explanatory paragraphs. These four annotations retain the uncertainty numerically while avoiding an inaccurate graphical scale. They must not be converted into errorbars again.
+
+DATA AND LAYOUT LOCK: Top-left TwoRoom blue#2878B5; top-right PushT vermilion#D55E00; bottom-left Cube violet#6654A3; bottom-right Reacher teal#009E73. Shared y-axis0–100 with ticks0,25,50,75,100. All panels retain seven equally spaced categorical x ticks [-1,-0.3,-0.1,0,0.1,0.3,1]. Retain existing labels "Success (%)" and "Scaled disagreement weight β̂". Keep the PushT(+1) marker at0 visible and unchanged.
+
+For checking only, the seven means in dose order remain:
+TwoRoom [62,76,84,90,92,72,48]; PushT [68,88,92,88.4,94,42,0]; Cube [66,62,70,63.333333,70,72,54]; Reacher [76,80,76,72,66,38,22]. DO NOT print these lists or add labels to every point. They only confirm that no data changes during the uncertainty-presentation edit.
+
+FINAL CHECK: exactly4 panels,28 mean markers,24 original connecting segments,zero colored errorbars or caps,4 exact baseline mean±SD annotations,all original axes/ticks/guides and colors retained. No hidden or shifted data. Output only the finished publication figure at the same compact landscape aspect ratio as v4.

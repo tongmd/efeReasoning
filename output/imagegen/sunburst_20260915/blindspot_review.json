@@ -1,0 +1,21 @@
+{
+  "asset": "output/imagegen/sunburst_20260915/candidates/blindspot_v1.png",
+  "sha256": "86d967437348529366977b5485d9fe47b1ed9f6809baf29fdc7a66806c0205d7",
+  "pixel_size": [
+    1611,
+    976
+  ],
+  "review_method": "Direct visual inspection through view_image; compared with current main.tex and conceptual prompt.",
+  "reviewer": "independent Codex paper_logic_review",
+  "threshold": 9.0,
+  "score": 9.5,
+  "accepted": true,
+  "revision_required": false,
+  "arrow_check": "Three aligned refinement axes point right; common dashed success-peak guide is explicitly schematic. No stop decision or causal learning arrow.",
+  "text_check": "All three quantities, possible exploitation, population diagnostic, and conceptual/no-measured-values footer are legible. Both scope caveats appear explicitly.",
+  "scientific_check": "Cost keeps decreasing while success can decline; disagreement is aggregate and explicitly not a reliable per-instance alarm. No universal detector impossibility or measured-effect claim.",
+  "dimensionality_check": "Separate qualitative lanes correctly avoid mixing cost, success, and disagreement units; no numerical ticks or invented data points.",
+  "minor_observations": [
+    "Slight background tint and italic conceptual footer are harmless style deviations."
+  ]
+}

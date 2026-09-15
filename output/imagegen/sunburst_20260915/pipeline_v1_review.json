@@ -1,0 +1,34 @@
+{
+  "asset": "output/imagegen/sunburst_20260915/candidates/pipeline_v1.png",
+  "sha256": "1e4d50b02b4c7434e6d8bd47c6caad8401c37de1d38b6426b4fec40042f4d35b",
+  "pixel_size": [
+    1536,
+    1024
+  ],
+  "review_method": "Direct visual inspection through view_image; compared with current main.tex and approved conceptual prompt.",
+  "reviewer": "independent Codex paper_logic_review",
+  "threshold": 9.0,
+  "revision_required": false,
+  "score": 9.2,
+  "accepted": true,
+  "arrow_check": "Score/select elites flows to refit, then stall/cap. No goes back to sampling; Yes goes to executing first action block, then next observation to input. No crossings. Separate adaptation lane has no gradient arrow into the frozen panel.",
+  "text_check": "Dataset-sampled starts, primary beta=0, predictor-only updates, online target pairs versus sham shuffle, and frozen zero-update control are all present.",
+  "scientific_check": "Correct refit-before-stall order, distinction between refinement and environment interaction, and separation of adaptation experiment from frozen planning.",
+  "dimensionality_check": "No result axes, invented measurements, or conflation of iteration savings with runtime.",
+  "minor_observations": [
+    "The encoder-fixed explanatory note is positioned near the frozen-control badge, but the badge explicitly states zero updates. Moving it beneath Predictor-only update would improve grouping if a later revision is made.",
+    "Smallest secondary labels should be checked in the final PDF at full text width."
+  ],
+  "print_scale_review": {
+    "paper_text_width_inches": 5.5,
+    "source": "iclr2027_conference.sty line 49",
+    "candidate_pixels": [
+      1536,
+      1024
+    ],
+    "full_width_height_inches": 3.6667,
+    "inspection_copy": "/tmp/sunburst_pipeline_print_review.png, resampled to 792x528 solely for review",
+    "finding": "Primary labels and arrows remain readable. Some secondary explanations are approximately 5–6 pt at the final width, and the figure is relatively tall. Current acceptance stands; compact redesign is optional.",
+    "optional_redesign_prompt": "output/imagegen/sunburst_20260915/prompts/pipeline_v2.txt"
+  }
+}

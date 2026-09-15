@@ -1,0 +1,22 @@
+{
+  "completed_at": "2026-09-15T16:28:45.555289+00:00",
+  "requested_model": "gpt-image-2.5-sunburst",
+  "provider": "OpenLux",
+  "rendering": "Image edits via bundled imagegen CLI; no local plot/diagram drawing",
+  "figure_blocks": 12,
+  "image_assets": 13,
+  "pages": 26,
+  "main_body_pages": 9,
+  "references_start": 10,
+  "errors": 0,
+  "overfull_boxes": 0,
+  "undefined_references": 0,
+  "nonembedded_fonts": [],
+  "main_sha256": "a3ce550caa753b5eef90085e5b87b854f383e83988d5ac905317191e7838d9d7",
+  "appendix_sha256": "372d560394d1595a2340dc45c0418d4e0f8d194bc5cc5bc6eb4a43667c10cf2d",
+  "pdf_sha256": "123971827fcf4292b9a30673cd5c2fa31a2bcb9a155280275d6fd870c8ecd92e",
+  "numerical_artifacts_unchanged": 24,
+  "numeric_caption_completion": "Named all5 Holm-positive beta contrasts, including Cube -20/-10 from already-audited data.",
+  "uncertainty_presentation_change": "Scale-matched beta figure shows original baseline mean\u00b1SD as exact numeric annotations in4panels; incorrect generated graphical bars rejected.",
+  "visual_qa": "All26 rendered pages inspected;13 accepted image assets inspected at source resolution by independent reviewers; no visible clipping or overlap in final PDF."
+}

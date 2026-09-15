@@ -1,0 +1,39 @@
+{
+  "model": "gpt-image-2.5-sunburst",
+  "edit_target": "figures/fig10_halting_pareto.png",
+  "source_sha256": "58c618768f2669065a64b8c0fb2afa926ededfdb263c024e7a0ecb21ad707b4b",
+  "source_pixel_size": [
+    1641,
+    692
+  ],
+  "source_aspect_ratio": 2.371387283236994,
+  "environment_palette": {
+    "TwoRoom": "#2878B5",
+    "PushT": "#D55E00",
+    "Reacher": "#009E73",
+    "Cube": "#6654A3"
+  },
+  "mode": "data-preserving edit",
+  "data_policy": "Preserve every measured source datum, plotted interval and axis mapping; no drawing or statistical refitting performed while preparing this payload.",
+  "legacy_evidence_policy": "If no complete audited numeric payload is provided, the current raster is the evidence authority; no new metric is inferred from visual approximation.",
+  "text_and_mapping": {
+    "panels": [
+      "TwoRoom",
+      "PushT",
+      "Cube",
+      "Reacher"
+    ],
+    "method_legend": [
+      "Fixed depth",
+      "Cost stall (ΔEFE)",
+      "Elite-variance stall",
+      "Mean-change",
+      "Best-cost stall",
+      "Elite-stability (fixed δ)",
+      "Elite-stability (self-cal.)",
+      "Primary ΔEFE controller"
+    ],
+    "plot_type": "measured threshold operating points; not fitted frontier",
+    "source_run_set": "legacy threshold grid retained unchanged"
+  }
+}

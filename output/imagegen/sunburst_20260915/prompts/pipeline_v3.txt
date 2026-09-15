@@ -1,0 +1,9 @@
+Make exactly one text correction to the supplied pipeline_v2.png image. Preserve every box, arrow, color, position, line of text, and canvas dimension.
+
+The top horizontal feedback arrow is currently labeled “Nert observation”. This is a spelling error. Replace that label with the exact text:
+
+“Next observation”
+
+Spell the first word N-e-x-t, with a clearly formed lowercase x. Use the same navy sans-serif font, size, and centered position as the current label. Inspect the output to ensure the text really says “Next observation”, not “Nert observation”, “Nezt observation”, or another variant.
+
+Do not redraw or revise any other part of the scientific diagram. The existing main flow, minus sign, primary β = 0 note, separate adaptation experiment, frozen-control statement, and conceptual footer are all correct. Output the corrected raster image only.

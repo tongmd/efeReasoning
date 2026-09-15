@@ -1,0 +1,19 @@
+{
+  "asset": "output/imagegen/sunburst_20260915/candidates/roles_v2.png",
+  "sha256": "4c2b65916cc966e64ea61a57680d0cf6711cfe27782bc45ded923b534d57acd9",
+  "pixel_size": [
+    1672,
+    941
+  ],
+  "review_method": "Direct visual inspection through view_image; compared with the current paper and required roles_v2 corrections.",
+  "reviewer": "independent Codex paper_logic_review",
+  "threshold": 9.0,
+  "score": 9.5,
+  "accepted": true,
+  "revision_required": false,
+  "arrow_check": "Decision correctly labels No: refine and Yes: act; candidate selection drawings and beta signs are consistent.",
+  "text_check": "Panel b now says Small gains in some cells; strong penalties can hurt. Panel c includes Primary rule: beta=0. Footer includes the correct-minus-sign score and uncalibrated proxy / conceptual / no measured values.",
+  "scientific_check": "Conditional penalty scope matches small positive Reacher and PushT contrasts plus harm at stronger penalties; no exclusive Reacher or universal penalty-benefit claim remains. Cost stopping is explicitly separate from disagreement selection.",
+  "dimensionality_check": "Conceptual candidate sketches only; no invented numerical results or incompatible quantitative axes.",
+  "supersedes": "roles_v1.png, rejected for scientific overstatement and missing labels."
+}

@@ -1,0 +1,15 @@
+LOCAL ERROR-BAR REPAIR ONLY. Edit INPUT IMAGE1 = normalized_beta_v2.png. Keep the same canvas, all four curves, all nonzero-dose points, axes, ticks, legend, labels, grid and colors. Do not redraw the entire chart. The only allowed correction is within the narrow beta=0 vertical column: restore its four mean markers and complete symmetric uncertainty bars to the exact original data.
+
+The current image has lost the LOWER CAP of the teal Reacher beta-zero interval. This is a scientific error. Restore it, do not merely lengthen a decorative stem or let another series overwrite the endpoint.
+
+Exact beta=0 [lower cap, mean center, upper cap] in success percentage units:
+TwoRoom BLUE #2878B5: [87.171573, 90.000000, 92.828427].
+PushT VERMILION #D55E00: [83.436131, 88.400000, 93.363869].
+Cube VIOLET #6654A3: [58.344457, 63.333333, 68.322210].
+Reacher TEAL #009E73: [66.112159, 72.000000, 77.887841].
+
+Keep the bars vertical at beta=0, centered on the corresponding mean, with TWO clearly visible horizontal caps each. Paint horizontal caps last so overlapping vertical stems do not erase them; do not offset or jitter their x coordinate. In particular, the teal Reacher LOWER cap at66.112159 must be BELOW the violet Cube UPPER cap at68.322210. The two intervals overlap by2.210051pp; they must NOT be separated, and they must NOT merely touch at one cap. Both colored cap levels must remain visible.
+
+Use the EXISTING linear y-axis, not a newly warped scale. In this supplied1706×922 image, the0 grid line is near y729 and the75 grid line near y182. Thus the missing teal lower cap belongs near y247, BELOW the violet upper cap near y230 (equivalently, preserve these relative positions if the output is uniformly rescaled). The teal upper cap is near y161 and its mean near y204; the violet lower cap is near y303 and its mean near y267. These pixel approximations only explain the ordering; the numerical data coordinates above are authoritative. Preserve equally spaced0/25/50/75 y-grid levels.
+
+Retain the source legacy population-SD intervals, not new sample-SD or SEM intervals. Do not add the listed numbers as text annotations. Do not change any other point or the PushT+1 zero endpoint. Final visual check before output: four complete beta-zero bars, eight cap endpoints, teal lower cap visibly below violet upper cap, and all mean/interval mappings agree with the exact values above.

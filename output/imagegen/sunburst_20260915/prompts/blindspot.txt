@@ -1,0 +1,24 @@
+Create a carefully qualified conceptual scientific illustration of a world-model planner's over-optimization blind spot. Deliver a finished raster image, not code. Use the supplied previous blindspot image for the topic and color vocabulary, but replace its shared-y-axis composition with three stacked qualitative lanes, because cost, success, and disagreement have different units. This illustration must not resemble measured quantitative results.
+
+FORMAT AND STYLE
+Landscape approximately 1.65:1. White background; clean flat navy #10294A, teal #087F86, and amber #D99A2B. Helvetica-like sans-serif labels, about 44–56 pixels at 2400-pixel width, minimum 36 pixels for the footer. No gradients, shadows, decorative icons, 3D, numeric ticks, grids, error bars, or invented data points. Curves and arrows are substantial and crisp. Navy axis arrows with filled triangular heads. Generous whitespace and aligned margins.
+
+LAYOUT
+At top, modest title “When better model cost stops helping”.
+Use three horizontal lanes sharing only the horizontal alignment. Each lane has its own small baseline and a directly labeled qualitative trend. Do NOT use one shared vertical scale or let differently scaled curves intersect.
+Lane 1, upper third: label “Optimized cost”. A smooth navy curve decreases throughout refinement, including after the common dashed guide. It can flatten somewhat but must visibly continue decreasing at the right. Small right-side label “Still improving”.
+Lane 2, middle third: label “Task success”. A teal curve rises, reaches a broad schematic peak at the dashed guide, and then declines. Small right-side label “Can decline”. It must not remain flat or rise after the guide.
+Lane 3, lower third: label “Disagreement (aggregate)”. An amber curve stays approximately level before the guide and trends upward after it, with two or three subtle smooth deviations to avoid implying a universal per-instance monotonic alarm. Small right-side label “Population diagnostic”.
+
+A single thin dashed vertical guide passes through all three lanes around 48% of the horizontal range. Above it, label “Schematic success peak”. This is a retrospective external evaluation landmark, NOT a threshold the controller observes. Use a very faint neutral tint behind the region right of that guide, across all three lanes; label that region at top “Possible model exploitation”.
+
+At the bottom, one shared horizontal arrow with the exact label “Refinement iterations”. There must be no numeric x or y values, no unit conversions, no percentage decline, no measured depth such as 11 or 30. No empirical environment names or dataset sample sizes belong in this conceptual figure.
+
+BOTTOM NOTES, EXACT TEXT
+“Falling cost does not certify rising success.”
+“Aggregate disagreement is not a reliable per-instance alarm.”
+“Conceptual illustration; no measured values.”
+Use three short lines with clear spacing; the final line may be smaller but still fully readable.
+
+SCIENTIFIC GUARDRAILS
+The diagram illustrates a pattern observed in specific experiments. It does not assert that every planner over-optimizes, that every cost-based detector must fail on all tasks, or that disagreement is calibrated model error. Do not draw a STOP decision at the schematic peak or imply the controller has access to real task success at planning time. The rising-disagreement lane is a separate aggregate diagnostic; it must not be portrayed as a guaranteed trajectory for every solve. Keep the cost descent and success decline visually unmistakable without fabricated measurements.

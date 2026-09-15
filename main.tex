@@ -42,7 +42,7 @@ Active inference provides a useful starting point. Expected free energy (EFE) co
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.92\linewidth]{output/imagegen/teaser_v4_gptimg2_final.png}
+\includegraphics[width=0.92\linewidth]{output/imagegen/sunburst_20260915/final/teaser.png}
 \caption{A latent world model imagines action-conditioned futures. The planner scores goal distance and disagreement, then uses elite-cost descent to decide whether to refine again or act. The disagreement term changes which futures are preferred; the halting rule changes how much refinement is spent.}
 \label{fig:teaser}
 \end{figure}
@@ -97,7 +97,7 @@ The raw dose grid uses $K=4$ and predictor dropout at every weight, including $\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/main_pipeline.pdf}
+\includegraphics[width=\linewidth]{output/imagegen/sunburst_20260915/final/pipeline.png}
 \caption{The complete evaluation flow. Observations and goals enter a receding-horizon planner; sampled futures are scored, elites update the action proposal, and a stall or budget decision ends refinement. Matched interventions change depth, uncertainty weight, or the stopping rule. In the separate coverage experiment, collected transitions feed the predictor-only online or sham update branch. Dataset-sampled success and used depth support the paired comparisons.}
 \label{fig:pipeline}
 \end{figure}
@@ -188,7 +188,7 @@ TD-MPC2 shared-threshold rule & $98.9\%$ of best tuned return; worst $96.1\%$; m
 
 \subsection{Penalties and their evidence boundary}
 \label{sec:reversed}
-Reversing the sign changes the question from seeking uncertainty to avoiding it. Reacher improves by $2.38$ and $3.34$ points at $\beta=-20,-50$, with paired $95\%$ intervals $[1.04,3.72]$ and $[1.83,4.85]$. PushT also has a smaller positive contrast at $\beta=-3$ ($1.42$ points). All three survive an exploratory Holm adjustment over the 28 contrasts; the benefit is therefore not exclusive to random-policy Reacher. Strong penalties harm TwoRoom and PushT. These are modest average effects, with substantial run variability, and do not establish a coverage mechanism. The earlier rule requiring an effect to exceed rerun s.d. is retained as a historical robustness heuristic in Appendix~\ref{app:scale}, separately from inference on the mean.
+Reversing the sign changes the question from seeking uncertainty to avoiding it. Reacher improves by $2.38$ and $3.34$ points at $\beta=-20,-50$, with paired $95\%$ intervals $[1.04,3.72]$ and $[1.83,4.85]$. PushT improves at $\beta=-3$ ($1.42$ points), and Cube at $\beta=-20,-10$ ($1.44,1.88$ points). All five survive an exploratory Holm adjustment over the 28 contrasts; the benefit is not exclusive to random-policy Reacher. Strong penalties harm TwoRoom and PushT. These are modest average effects, with substantial run variability, and do not establish a coverage mechanism. The earlier rule requiring an effect to exceed rerun s.d. is retained as a historical robustness heuristic in Appendix~\ref{app:scale}, separately from inference on the mean.
 
 \subsection{What the checkpoint ladder identifies}
 \label{sec:ladder}
@@ -238,8 +238,7 @@ Prediction loss improves on collected transitions even in conditions where plann
 
 \section{Other Planner Families and the Limits of Internal Progress}
 \label{sec:crossfamily}
-The same relative stall statistic is evaluated in additional planner families, using a shared threshold within each family. TD-MPC2 \citep{hansen2024tdmpc2} refines action distributions through MPPI against learned latent values; DINO-WM \citep{zhou2024dinowm} uses CEM over dynamics on frozen visual features. Table~\ref{tab:signals_main} reports TD-MPC2 return relative to its best tuned depth and its used iterations. In the recovered five-seed battery, DINO-WM PushT has equal mean success at the fixed cap and the shared-threshold controller, with $12\%$ fewer iterations (Appendix~\ref{app:dino}), whereas Wall loses success under continued refinement (Section~\ref{sec:wall}). These are evaluations of a shared statistic across families. The task/seed split used to choose each family threshold is not yet established; untouched threshold transfer is therefore not claimed.
-
+We evaluate the relative stall statistic with a shared threshold within each family. TD-MPC2 \citep{hansen2024tdmpc2} uses MPPI over learned latent values; DINO-WM \citep{zhou2024dinowm} uses CEM over dynamics on frozen visual features. TD-MPC2 results are in Table~\ref{tab:signals_main}. DINO-WM PushT matches the fixed-cap mean at $12\%$ fewer iterations (Appendix~\ref{app:dino}), whereas Wall declines with further refinement. Threshold-selection splits remain undocumented, so these are shared-threshold evaluations, not untouched transfer.
 
 \subsection{Stopping regret and coverage gap}
 \label{sec:regret}
@@ -249,7 +248,7 @@ The following success-curve formalism covers the success-rate tasks, not unnorma
  \mathcal R_{\mathrm{stop}}=\mathbb E_{x,\omega}[r_{\mathrm{stop}}(x,\omega)].
  \label{eq:stopmain}
 \end{equation}
-This oracle ranges over uniform-depth episode policies. Our actual controller instead chooses a sequence of per-step depths; the scalar analysis is explanatory and does not measure its episode-policy regret. Even for the hypothetical uniform-depth policy, identifying the curve-adaptive term with measured success requires conditional independence of selected depth and rollout outcomes given the instance. The common-fixed-depth population gap lower-bounds curve-based oracle regret whenever both use the same adaptive term, without that identification assumption. Post-hoc depth selection can bias the tabulated fixed reference upward against adaptation; its finite-sample gap is not a confidence bound.
+This uniform-depth oracle does not measure our controller's sequence of per-step decisions. Identifying curve-adaptive success with observed policy success requires conditional independence of selected depth and outcomes given the instance. The common-fixed-depth population gap lower-bounds the curve-based oracle gap only when both use the same adaptive term. Post-hoc reference selection can bias the empirical fixed-depth gap upward; it is not a confidence bound.
 
 A separate descriptive gap concerns training coverage (Section~\ref{sec:online}, including the distinct matched controls). Let $S_{\mathrm{match}}$ be success of the volume-matched frozen reference, $S_{\mathrm{hole}}$ success of the hole model, and $S_{\mathrm{online}}$ success after adaptation under the same region-goal protocol. Then
 \begin{equation}
@@ -259,7 +258,7 @@ A separate descriptive gap concerns training coverage (Section~\ref{sec:online},
 \end{equation}
 The ratio depends on the executed adaptation budget. The fraction is descriptive and unclipped: it may be negative or exceed unity. A stable inferential interpretation requires a reference gap separated from zero and a paired interval on the ratio, which are not established by point estimates alone. This is a reference-based decomposition, not a bound on all model error. The factorial and coverage tables use distinct recovered online-run sets, with means $55.2$ and $56.0$ under the same labeled condition. Their per-seed outcomes differ, so they are retained as separate runs rather than assigned an unverified protocol explanation.
 
-Appendix~\ref{app:regret} states the formal obstruction behind the blind spot. The appendix constructs success curves with exactly identical deterministic cost traces (hence identical observable trace distributions) but incompatible optimal depths, yielding a positive worst-case regret lower bound for every deterministic trace-only rule and a separate expected bound for randomized rules. Exact trace equality is a construction assumption, not an established property of Cube or Wall. Exploitation here means that optimizing model cost lowers real task success. The stall node in Figure~\ref{fig:pipeline} has no external success signal to disambiguate the constructed cases. The finite detector battery illustrates this limitation; it does not prove that every uncertainty-based or externally informed detector must fail.
+Appendix~\ref{app:regret} constructs identical observable cost traces with incompatible optimal depths, giving positive worst-case regret for deterministic trace-only rules and a separate randomized bound. Exact equality is a construction assumption, not established for Cube or Wall. The finite detector battery illustrates cost's limitations; it does not prove that every externally informed detector fails.
 
 \subsection{Late-stopping loss tracks the post-peak decline}
 The success curve supplies a precise distinction between harmless extra computation and damaging over-optimization. Under the appendix's weakly unimodal shape assumption (nondecreasing before the earliest peak and nonincreasing afterward), let $d_p(x)$ be the earliest maximizing depth. Define the pre-peak shortfall and post-peak decline by
@@ -810,7 +809,7 @@ best fixed depth & $90.0\pm3.5$ ($N=30$) & $88.4\pm5.5$ ($N=30$) & $67.3\pm9.0$ 
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=\linewidth]{figures/fig10_halting_pareto.png}
+\includegraphics[width=\linewidth]{output/imagegen/sunburst_20260915/final/pareto.png}
 \caption{\textbf{Stopping-rule Pareto per environment.} Each halting signal at its threshold grid, plotted at mean used depth; gray line: fixed-depth curve; black star: the primary $\deltaefe$ controller. Cost-internal signals track the fixed-depth plateau reliably across seeds; geometric signals are seed-fragile where late refinement still matters (PushT), and none of the rules---whatever the signal---escapes the Cube blind spot.}
 \label{fig:pareto-stop}
 \end{figure}
@@ -851,7 +850,7 @@ guard $\gamma{=}1.5$        & $66.7{\pm}6.4$ @ $22.3$ & --- & --- & --- \\
 
 \textbf{Inference and the earlier decision rule.} Appendix Table~\ref{tab:beta_audited} reports paired Student-$t$ intervals (99 degrees of freedom) and an exploratory Holm correction across all 28 contrasts. The archived analysis instead used 10,000 paired bootstrap resamples and called an effect ``resolved'' only if its interval excluded zero and its magnitude exceeded a per-environment rerun-s.d. threshold. That second criterion is a historical robustness heuristic, not an inferential resolution limit; it is not silently substituted by the present analysis. Under that heuristic, the two large Reacher penalties fail the magnitude gate even though both intervals exclude zero. The archived ``kill'' text conflated these two conditions. The reproducible analysis retains the old gate alongside the new intervals and the disjoint seed subsets 1--20 and 21--100.
 
-The Reacher $\beta=-20,-50$ means shrink from $+4.4$ points each at 20 seeds to $+2.38,+3.34$ at 100. Reacher $\beta=-10$ remains uncertain ($+0.86$, CI $[-0.45,+2.17]$), and $\beta=-3$ is slightly negative ($-0.52$, CI $[-1.83,+0.79]$); the negative range is not uniformly positive. PushT's $\beta=-3$ mean gain is $+1.42$ points. All positive $\beta=+10,+50$ contrasts remain negative after Holm adjustment. Baselines are TwoRoom $84.50\pm5.32$, PushT $86.24\pm4.51$, Reacher $78.14\pm5.59$, and Cube $67.64\pm6.60$.
+The Reacher $\beta=-20,-50$ means shrink from $+4.4$ points each at 20 seeds to $+2.38,+3.34$ at 100. Reacher $\beta=-10$ remains uncertain ($+0.86$, CI $[-0.45,+2.17]$), and $\beta=-3$ is slightly negative ($-0.52$, CI $[-1.83,+0.79]$); the negative range is not uniformly positive. PushT's $\beta=-3$ mean gain is $+1.42$ points; Cube's $\beta=-20,-10$ gains are $+1.44,+1.88$ points. These join the two Reacher gains as the five positive contrasts surviving Holm adjustment. All positive $\beta=+10,+50$ contrasts remain negative after Holm adjustment. Baselines are TwoRoom $84.50\pm5.32$, PushT $86.24\pm4.51$, Reacher $78.14\pm5.59$, and Cube $67.64\pm6.60$.
 
 \textbf{What the reruns measure.} Six fixed-cell groups contain a base run and five reruns each. Their sample s.d.s range from $1.03$ to $4.73$ points; the earlier $2.10$--$3.72$ environment summaries average over unequal numbers of groups. Reacher's estimate is sensitive to the original run: $90\%$ versus $80$--$82\%$ in its five reruns. These sparse, seed-1 groups do not establish a universal noise floor, a fraction of deterministic outcomes, or whether more seeds or episodes would be more efficient. Figure~\ref{fig:dosefull} reports the individual groups instead.
 
@@ -859,15 +858,15 @@ The Reacher $\beta=-20,-50$ means shrink from $+4.4$ points each at 20 seeds to 
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=\linewidth]{figures/dose_response_n100.pdf}
+\includegraphics[width=\linewidth]{output/imagegen/sunburst_20260915/final/beta_full.png}
 \caption{\textbf{The audited $n=100$ grid.} (a) Mean success with one SEM across seeds. (b) Same-seed differences from $\beta=0$, with unadjusted paired $t$ intervals. (c) Six fixed-cell rerun s.d.s and their binomial references; these measure individual-run spread, not uncertainty of the 100-seed mean. (d) Ratio of mean successes at $\beta=0$ and $+50$, with a paired percentile bootstrap interval (100,000 resamples, fixed RNG seed). PushT is $10.54\times$ with interval $[9.66,11.59]$. All panels are regenerated from the same episode-verified base logs.}
 \label{fig:dosefull}
 \end{figure}
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.65\linewidth]{figures/fig11_nbeta.png}
-\caption{\textbf{Scale-matched dose--response.} Success under a dimensionless epistemic weight $\hat\beta$ (epistemic term rescaled to the pragmatic term's current candidate-batch magnitude). The asymmetry of Appendix Fig.~\ref{fig:beta} survives scale-matching: the positive direction collapses by $\hat\beta{=}{+}0.3$ while the negative direction is benign, and $\hat\beta{=}{-}0.3$ reproduces the Reacher gain.}
+\includegraphics[width=\linewidth]{output/imagegen/sunburst_20260915/final/normalized_beta.png}
+\caption{\textbf{Scale-matched dose--response, separated by environment.} The same seven normalized weights and 28 mean values are displayed in four panels with a common $0$--$100\%$ scale. Baseline $\hat\beta=0$ annotations report the original mean $\pm$ population s.d.; uncertainty is shown numerically rather than with overlapping error bars. Nonzero-weight cells retain the original single-seed values. Epistemic magnitude is matched to the current candidate batch. Positive weights harm performance, while the intermediate negative weight gives a positive Reacher contrast in this exploratory sweep.}
 \label{fig:nbeta}
 \end{figure}
 
@@ -907,6 +906,8 @@ $n$ tasks complete & $2$ & $10$ & $11$ & $10$ \\
 \end{table}
 
 \section{Reproducibility}
+All figure artwork was redrawn with \texttt{gpt-image-2.5-sunburst}, using the existing figures and numerical summaries as references. Generated figures were checked for label, method, axis, curve, and interval consistency; the archived numeric results and tables remain the quantitative source of truth. Conceptual illustrations are explicitly labeled.
+
 Checkpoint key remapping for transformers-5.x, mirror configuration, exact solver/evaluator configs, and the resumable run-queue system are documented in \texttt{scripts/}. The degenerate-equivalence anchor (adaptive with $p{\ge}N$ $\equiv$ fixed CEM) was verified bit-for-bit before every sweep.
 \ifdefined\IncludeComparison\clearpage\includepdf[pages=-]{figure_comparison.pdf}\fi
 \end{document}

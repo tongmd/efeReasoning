@@ -1,0 +1,30 @@
+Create a new raster scientific workflow illustration for an ICLR paper. Deliver only the finished image, no code or vector source. Draw the method as specified here, correcting any obsolete labels in the visual reference. This is a conceptual workflow, not experimental data.
+
+FORMAT AND VISUAL SYSTEM
+Landscape, approximately 3:2, suitable for full text width. White background. Clean flat professional diagram, navy #10294A text/borders, pale teal module fills with teal #087F86 accents, amber #D99A2B for the stop decision and the separate adaptation experiment. All arrows dark navy, substantial stroke, filled heads. Large restrained sans-serif typography: primary labels 48–60 pixels and supporting labels at least 34–38 pixels at 2400-pixel width. No gradients, shadows, textures, 3D, cartoons, or microscopic equations. Keep enough space around every label and arrowhead.
+
+TOP PANEL: THE MAIN FROZEN-MODEL PLANNER
+Use the upper 62% of the canvas. Panel header exactly “A  Frozen-model planning”. Show an unambiguous clockwise refinement loop, with a top row proceeding left to right and a second row returning right to left. Main modules have two text lines maximum.
+
+At far left, outside the loop, an input module reads “Current image + goal” and “Encode to latents”. It feeds the loop's first module with an arrow labeled “Latent context”.
+Top row of loop:
+1. “Sample action plans”, secondary “CEM distribution”.
+2. “Imagine futures”, secondary “Frozen predictor + dropout”.
+3. “Score and select elites”, secondary “Goal distance − β × disagreement”.
+Exact top connections: 1 → 2 labeled “Action candidates”; 2 → 3 labeled “Predicted latents”. The encoded context is conditioning information for the predictions, not an action produced by the encoder.
+Second row, underneath module 3, a module reads “Refit action distribution”. Arrow 3 → this module points down and is labeled “Elite plans”. It points left to an amber decision diamond reading “Stall or cap?”; label that arrow “Elite-cost progress”. REFIT MUST OCCUR BEFORE THE STALL DECISION.
+The diamond's upper/left branch, labeled “No: refine”, returns to “Sample action plans” along a short unobstructed inner loop. Its lower/left branch, labeled “Yes”, points to a box “Execute first action block” with secondary “Observe next image”. That action box returns to the input module through a separate exterior lane labeled “Next observation”. Keep the environment interaction loop distinct from the inner computation loop. No crossed arrows.
+Inside the panel's lower margin, put the concise note “Primary stopping uses β = 0 and the elite-cost trace.” Do not make disagreement an input required by the primary stop gate. Near the decision use a small but readable note “Minimum depth + patience + cap”. No numerical parameters are necessary.
+
+BOTTOM PANEL: A SEPARATE COVERAGE EXPERIMENT
+Use approximately 25% of the canvas below a generous divider gap. Header exactly “B  Separate coverage-adaptation experiment”. This is a separate experimental condition, not a simultaneous update inside panel A. Do not draw any gradient arrow into panel A's frozen predictor.
+One left-to-right chain:
+“Collected transitions” → “Predictor-only update” → “Later evaluation rounds”.
+Arrow labels: “Online samples” and “Updated predictor”. Under the update box use two readable lines “Online: correct target pairs” and “Sham: shuffled online targets”. A short adjacent note reads “Replay + parameter anchor”. A clearly separated control note reads “Frozen control: zero updates”. Encoder parameters remain fixed; only the latent predictor is adapted in this panel. Model updates persist across sequential rounds, not merely within one action-plan solve.
+
+BOTTOM FOOTER / MEASUREMENT STRIP
+“Matched dataset-sampled starts → Success + used iterations → Paired seed comparisons”
+Under the strip: “Conceptual workflow; no measured values”.
+
+DO NOT ADD
+Do not label behavioral evaluation “held-out”: train-disjoint behavior evaluation is not established. Do not portray disagreement as Bayesian posterior information gain. Do not equate iteration savings with end-to-end runtime. Do not include invented experimental numbers, dataset icons, optimizer gradients in the frozen branch, or branches stating that adaptation only ever helps holes. Main-flow arrows are data/control flow, never a statistical causal proof.

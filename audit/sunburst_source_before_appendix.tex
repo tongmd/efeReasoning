@@ -1,0 +1,74 @@
+% Measured figures; captions identify the run sets used for reconstruction.
+\section{Supplementary Measured Results}
+\label{app:supplementary_measurements}
+These figures accompany the controller, disagreement-weight, and over-optimization analyses (Sections~\ref{sec:controller},~\ref{sec:beta}, and~\ref{sec:wall}). The disagreement-weight panels and DINO-WM cap-30 curves are regenerated from recovered run logs. Other figures retain their original run sets, as specified in their captions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_depth_curves.png}
+\caption{Fixed-depth success and adaptive halting, plotted at actually used mean depth. The original depth curves are retained as measured evidence; the complete planner flow is in main Figure~\ref{fig:pipeline}.}
+\label{fig:depth}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\begin{subfigure}[t]{0.58\linewidth}
+\includegraphics[width=0.76\linewidth]{figures/fig7_efe_descent.png}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.39\linewidth}
+\includegraphics[width=0.76\linewidth]{figures/fig5_difficulty_corr.png}
+\end{subfigure}
+\caption{\textbf{Left: example elite-cost trajectories with halting points (red).} The displayed traces show rapid early descent and a slower-descending example that uses more iterations. \textbf{Right: initial elite cost and allocated depth on PushT} ($r{\approx}0.3$ in the displayed runs). Initial model cost is a difficulty proxy, not an independently measured task-difficulty label; the correlation is descriptive.}
+\label{fig:descent}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/dose_response_main.pdf}
+\caption{\textbf{Audited disagreement-weight sweep (100 seeds per cell, 50 episodes each).} \emph{(a)} Mean success $\pm$ SEM vs.\ $\beta$ (symlog). Positive weights reduce success at the larger tested doses in every environment. Negative weights have small positive mean contrasts on Reacher at $\beta=-20,-50$ and on PushT at $\beta=-3$, while strong penalties harm TwoRoom and PushT. \emph{(b)} Seed-paired differences from $\beta{=}0$ with $95\%$ Student-$t$ intervals. The three positive contrasts remain significant after an exploratory Holm adjustment across the 28 comparisons (Table~\ref{tab:beta_audited}); they do not establish an exclusive Reacher benefit or a coverage mechanism. Rerun variability is reported separately in Fig.~\ref{fig:dosefull} and does not define an inference threshold.}
+\label{fig:beta}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig12_wall_collapse.png}
+\caption{\textbf{DINO-WM depth curves reconstructed from five recovered seeds, cap 30.} Wall's fixed-depth mean success peaks at $0.576{\pm}0.054$ at iteration 11 and falls to $0.356{\pm}0.026$ at iteration 30 (mean$\pm$sample s.d.), a $38.2\%$ relative decline. This is the maximum of the seed-mean curve, not the mean of independently selected per-seed maxima. At the same cap, cost-only halting with $\varepsilon=10^{-2}$ attains $0.364$ success using $29.04$ iterations on average. The fixed-depth $K=5$ ensemble arm attains $0.508$; it does not halt adaptively, so its advantage is not a stopping improvement. The reconstructed cap-30 sweep replaces the earlier figure's three-seed cap-50 run set, whose original logs were not recovered.}
+\label{fig:wall}
+\end{figure}
+
+% Material retained from the extended reviewed manuscript; figure sizes are unchanged.
+\section{Checkpoint-Ladder Diagnostic}
+\label{app:ladder_diagnostic}
+
+Cross-environment contrasts conflate training data with other task differences. We therefore evaluate checkpoints from a training trajectory within each of TwoRoom and Reacher, holding the environment and planner protocol fixed. Each checkpoint has a held-out one-step prediction error, fixed-depth results at $\beta{=}0$ and $\beta{=}{-}10$, and adaptive-controller results (Appendix~\ref{app:ladder}; Fig.~\ref{fig:ladder}). Training time and model state vary together in this diagnostic; training coverage is not independently manipulated.
+
+\textbf{Penalty contrasts vary across checkpoints.} TwoRoom's expert-data checkpoints span nearly three orders of magnitude in probe error, while the two fixed-depth success curves remain close and their differences change sign. Reacher has larger positive point differences at several checkpoints, but the pattern is not uniform: at e8 the penalty gives $75.6\%$ compared with $78.4\%$ without it. The largest positive point difference in this ladder occurs at the e3 probe-error regression. This is an association within one training trajectory, not evidence that probe error or coverage causally determines the penalty's effect. The small-seed error bars are descriptive; no equivalence or per-rung significance claim follows from overlapping standard deviations.
+
+\textbf{Halting across the ladder.} Controller differences also depend on the checkpoint. For example, at Reacher e8 the cost-only controller gives $70.7\%$, compared with $78.4\%$ for fixed depth and $76.0\%$ for the epistemic-aware controller. At e12 the corresponding adaptive means are $85.3\%$ and $78.7\%$. These reversals do not support a uniformly superior epistemic-aware variant. They motivate treating it as an ablation rather than selecting it as a default from its favorable released-checkpoint result.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/fig13_ladder.png}
+\caption{\textbf{Checkpoint quality and uncertainty-penalty contrasts.} Fixed-depth success at $\beta{=}0$ and $\beta{=}{-}10$ vs.\ held-out one-step MSE (log scale; error bars: s.d.; Appendix~\ref{app:ladder}). TwoRoom's curves remain close across the measured error range. Reacher has positive point contrasts at several checkpoints and a negative contrast at e8. Coverage is not an independently varied factor in this figure. Stars mark released-model anchors from the original small-seed experiment, distinct from the later uniform $n{=}100$ weight sweep.}
+\label{fig:ladder}
+\end{figure}
+
+
+\section{Conceptual Guides}
+\label{app:conceptual_guides}
+\reviewedit{These schematics accompany the main-text discussion of deployment choices (Section~\ref{sec:beta}) and the cost-internal blind spot (Section~\ref{sec:blindspot}). They illustrate the argument; the measured depth curves are retained here, and the dose response is retained in Appendix~\ref{app:supplementary_measurements}.}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\linewidth]{output/imagegen/roles_v4_gptimg2.png}
+\caption{\textbf{Three deployment-time design choices.} Rewarding disagreement degrades performance in this frozen-model evaluation; penalizing it gives small gains on the tested Reacher model. The primary halting controller watches optimized cost, and does not require the epistemic term.}
+\label{fig:roles}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.60\linewidth]{output/imagegen/blindspot_v4_gptimg2.png}
+\caption{\textbf{Conceptual signature of the blind spot.} Past the useful depth (dashed), the optimized cost keeps improving while true success degrades---not detected by the tested cost-internal rules---and the epistemic signal drifts upward, marking the slide into model exploitation.}
+\label{fig:blindspot}
+\end{figure}

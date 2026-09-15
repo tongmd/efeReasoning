@@ -1,0 +1,21 @@
+{
+  "asset": "output/imagegen/sunburst_20260915/candidates/pipeline_v3.png",
+  "sha256": "5d085d84056086971529f408bf11582370cacb81f69d62bd0559dad15d1dddc3",
+  "pixel_size": [
+    1536,
+    1024
+  ],
+  "review_method": "Direct actual visual inspection with view_image, comparing v3 against inspected v2 and the current paper.",
+  "reviewer": "independent Codex paper_logic_review",
+  "threshold": 9.0,
+  "score": 9.5,
+  "accepted": true,
+  "revision_required": false,
+  "selected_final_version": true,
+  "text_check": "Feedback label now correctly reads Next observation. Minus sign, primary beta=0 note, frozen predictor, adaptation controls, dataset-sampled evaluation, and conceptual footer remain intact.",
+  "arrow_check": "All main steps and both loops preserved: Select/refit before stall; No to sampling; Yes to Act; observation back to Encode.",
+  "scientific_check": "Frozen planning and separate predictor adaptation remain distinct. No model-learning arrow enters the frozen panel; no disagreement input is required for primary stopping.",
+  "dimensionality_check": "Conceptual workflow with no numerical data axes or new measured results.",
+  "layout_check": "Short labels improve legibility over v1. Canvas remains 1536x1024, so final page fit is an editorial layout step, not an intrinsic reduction in image aspect ratio.",
+  "supersedes": "pipeline_v1 is acceptable fallback; pipeline_v2 is superseded due its corrected Nert typo."
+}

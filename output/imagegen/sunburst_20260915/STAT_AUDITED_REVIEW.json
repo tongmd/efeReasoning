@@ -1,0 +1,423 @@
+{
+  "generated_at": "2026-09-15T15:38:54.980148+00:00",
+  "reviewer": "independent local Codex sub-agent; no image generation/API calls; no local plotting/redrawing",
+  "verdict": "PASS_ACCEPT_ALL",
+  "acceptance_rule": "Accept only if score >= 9 and no numeric/curve/CI/axis/legend/data errors after visual inspection.",
+  "candidate_directory": "/Users/stone/efeReasoning-overleaf-codex-20260915/output/imagegen/sunburst_20260915/candidates",
+  "candidate_results": [
+    {
+      "figure": "beta_main",
+      "candidate": {
+        "path": "/Users/stone/efeReasoning-overleaf-codex-20260915/output/imagegen/sunburst_20260915/candidates/beta_main_v1.png",
+        "exists": true,
+        "sha256": "sha256:a8f688e6c89dfe1d2b0b7f4673eb46154d0823e7fc94580f5ab36909a3e31346",
+        "bytes": 973425,
+        "pixel_size": [
+          2038,
+          772
+        ],
+        "mode": "RGB"
+      },
+      "original": {
+        "path": "/Users/stone/efeReasoning-overleaf-codex-20260915/output/imagegen/sunburst_20260915/inputs/beta_main.png",
+        "exists": true,
+        "sha256": "sha256:7b853fd922935491958158e0c9fd2de42841e4ce3641808b544a1561c0a8bfd8",
+        "bytes": 148206,
+        "pixel_size": [
+          2200,
+          833
+        ],
+        "mode": "RGB"
+      },
+      "prompt": {
+        "path": "/Users/stone/efeReasoning-overleaf-codex-20260915/output/imagegen/sunburst_20260915/prompts/beta_main.json",
+        "exists": true,
+        "sha256": "sha256:83ffbb3b6c1216267d12a6c221dea73357da4cf87c0014249910cd4992cfae9f",
+        "bytes": 9926
+      },
+      "status": "accepted",
+      "score": 9.2,
+      "accepted": true,
+      "findings": [
+        "All four environment series are present in panel A with the audited 8-dose ordering and symlog spacing.",
+        "Panel B preserves the 28 nonzero-beta paired differences, visible 95% CI whiskers, beta=0 reference line, axis label, and legend mapping.",
+        "No numeric/curve/CI/axis/legend data error found. Minor raster softness/tighter text spacing only."
+      ]
+    },
+    {
+      "figure": "dino",
+      "candidate": {
+        "path": "/Users/stone/efeReasoning-overleaf-codex-20260915/output/imagegen/sunburst_20260915/candidates/dino_v1.png",
+        "exists": true,
+        "sha256": "sha256:25d6963a3e53754abc133888461e487491c908dfdeb3f766024e79e2c1a75fce",
+        "bytes": 949993,
+        "pixel_size": [
+          1744,
+          672
+        ],
+        "mode": "RGB"
+      },
+      "original": {
+        "path": "/Users/stone/efeReasoning-overleaf-codex-20260915/output/imagegen/sunburst_20260915/inputs/dino.png",
+        "exists": true,
+        "sha256": "sha256:321227405157e391f193b890ce4d921aa509a27408dd2062db0c0f85c90435ad",
+        "bytes": 144490,
+        "pixel_size": [
+          1750,
+          675
+        ],
+        "mode": "RGBA"
+      },
+      "prompt": {
+        "path": "/Users/stone/efeReasoning-overleaf-codex-20260915/output/imagegen/sunburst_20260915/prompts/dino.json",
+        "exists": true,
+        "sha256": "sha256:368965c078e0f0f10363fd3c34b3058e7a37cd9b864279022e2d45b5b79fa8ea",
+        "bytes": 15013
+      },
+      "status": "accepted",
+      "score": 9.3,
+      "accepted": true,
+      "findings": [
+        "PushT fixed-depth trajectory, halt1e-2 marker near depth 26.436, and halt3e-3 marker near depth 28.712 are preserved at success 0.852.",
+        "Wall curve preserves the post-hoc mean peak at depth 11, decline to 0.356 at depth 30, overlapping halt markers, and fixed K=5 marker at 0.508.",
+        "Model-cost descent preserves the relative ordering: PushT drops faster early; Wall crosses below later and ends lower.",
+        "No numeric/curve/axis/legend data error found."
+      ]
+    },
+    {
+      "figure": "beta_full",
+      "candidate": {
+        "path": "/Users/stone/efeReasoning-overleaf-codex-20260915/output/imagegen/sunburst_20260915/candidates/beta_full_v1.png",
+        "exists": true,
+        "sha256": "sha256:60329dba9b391d8788e06200a0d4e59c7bf8c33ccfac00106c45778c4d5b392c",
+        "bytes": 1068256,
+        "pixel_size": [
+          1403,
+          1121
+        ],
+        "mode": "RGB"
+      },
+      "original": {
+        "path": "/Users/stone/efeReasoning-overleaf-codex-20260915/output/imagegen/sunburst_20260915/inputs/beta_full.png",
+        "exists": true,
+        "sha256": "sha256:c9fe5bd755d5c4b5b708f7a31bc6a5ad0f0900e4aa71dbc8832d994c9032fd30",
+        "bytes": 246414,
+        "pixel_size": [
+          2200,
+          1760
+        ],
+        "mode": "RGB"
+      },
+      "prompt": {
+        "path": "/Users/stone/efeReasoning-overleaf-codex-20260915/output/imagegen/sunburst_20260915/prompts/beta_full.json",
+        "exists": true,
+        "sha256": "sha256:73401b0dff99e3cd203f8748787f6660278114b3402ae4c3d0c185f62c1940a1",
+        "bytes": 12179
+      },
+      "status": "accepted",
+      "score": 9.1,
+      "accepted": true,
+      "findings": [
+        "Panels A/B preserve the 32 beta means and 28 paired differences with the same curve ordering, CIs, symlog ticks, and environment colors.",
+        "Panel C preserves all six run-level SD points and six gray binomial-reference markers with correct relative heights.",
+        "Panel D preserves the four collapse ratios and CIs: TwoRoom 1.75x, PushT 10.54x, Reacher 1.60x, Cube 1.24x; candidate fixes the original left-edge clipping of the TwoRoom label/value.",
+        "No data error found. Score is limited by lower raster resolution than the input and slightly compressed typography."
+      ]
+    }
+  ],
+  "evidence_inputs": {
+    "beta_stats": {
+      "path": "/Users/stone/efeReasoning-overleaf-codex-20260915/audit/beta_stats.json",
+      "exists": true,
+      "sha256": "sha256:12b2e3076f3e16cdcf2923b0f6d87733d53f08f4649ea318588b5ee08b25404d",
+      "bytes": 33643
+    },
+    "dinowm_stats": {
+      "path": "/Users/stone/efeReasoning-overleaf-codex-20260915/audit/dinowm_stats.json",
+      "exists": true,
+      "sha256": "sha256:d941160ad2a2561d0fab8ae011c2cfb02094a8d9652e0101dfc7b1e8acb74824",
+      "bytes": 12065
+    }
+  },
+  "audited_requirements": {
+    "beta_cell_count": 32,
+    "beta_difference_count": 28,
+    "beta_n_per_cell": [
+      100
+    ],
+    "episodes_total": 160000,
+    "ci_method": "two-sided paired Student t, df=99; percentile paired bootstrap sensitivity",
+    "multiplicity": "Holm across all 28 two-sided beta contrasts, exploratory audit",
+    "holm_positive_survivors": [
+      {
+        "env": "pusht",
+        "beta": -3,
+        "delta": 1.42,
+        "t_ci": [
+          0.6137951237526644,
+          2.226204876247335
+        ],
+        "holm_p_28": 0.006894331362849806
+      },
+      {
+        "env": "reacher",
+        "beta": -50,
+        "delta": 3.34,
+        "t_ci": [
+          1.8317050544932296,
+          4.84829494550677
+        ],
+        "holm_p_28": 0.00039178770993002687
+      },
+      {
+        "env": "reacher",
+        "beta": -20,
+        "delta": 2.38,
+        "t_ci": [
+          1.0431987876063193,
+          3.7168012123936807
+        ],
+        "holm_p_28": 0.006894331362849806
+      },
+      {
+        "env": "cube",
+        "beta": -20,
+        "delta": 1.44,
+        "t_ci": [
+          0.6302807305228482,
+          2.2497192694771515
+        ],
+        "holm_p_28": 0.006894331362849806
+      },
+      {
+        "env": "cube",
+        "beta": -10,
+        "delta": 1.8799999999999997,
+        "t_ci": [
+          1.0175034235775307,
+          2.742496576422469
+        ],
+        "holm_p_28": 0.00047360422881959893
+      }
+    ],
+    "positive_unadjusted_tci": [
+      {
+        "env": "pusht",
+        "beta": -10,
+        "delta": 1.18,
+        "t_ci": [
+          0.3041884794580404,
+          2.0558115205419596
+        ],
+        "holm_p_28": 0.05335617890386285
+      },
+      {
+        "env": "pusht",
+        "beta": -3,
+        "delta": 1.42,
+        "t_ci": [
+          0.6137951237526644,
+          2.226204876247335
+        ],
+        "holm_p_28": 0.006894331362849806
+      },
+      {
+        "env": "reacher",
+        "beta": -50,
+        "delta": 3.34,
+        "t_ci": [
+          1.8317050544932296,
+          4.84829494550677
+        ],
+        "holm_p_28": 0.00039178770993002687
+      },
+      {
+        "env": "reacher",
+        "beta": -20,
+        "delta": 2.38,
+        "t_ci": [
+          1.0431987876063193,
+          3.7168012123936807
+        ],
+        "holm_p_28": 0.006894331362849806
+      },
+      {
+        "env": "cube",
+        "beta": -50,
+        "delta": 1.3199999999999996,
+        "t_ci": [
+          0.3791709364380229,
+          2.2608290635619763
+        ],
+        "holm_p_28": 0.05147886672339688
+      },
+      {
+        "env": "cube",
+        "beta": -20,
+        "delta": 1.44,
+        "t_ci": [
+          0.6302807305228482,
+          2.2497192694771515
+        ],
+        "holm_p_28": 0.006894331362849806
+      },
+      {
+        "env": "cube",
+        "beta": -10,
+        "delta": 1.8799999999999997,
+        "t_ci": [
+          1.0175034235775307,
+          2.742496576422469
+        ],
+        "holm_p_28": 0.00047360422881959893
+      },
+      {
+        "env": "cube",
+        "beta": -3,
+        "delta": 1.0199999999999998,
+        "t_ci": [
+          0.2770492363921677,
+          1.7629507636078319
+        ],
+        "holm_p_28": 0.05335617890386285
+      }
+    ],
+    "collapse": {
+      "tworoom": {
+        "ratio": 1.7458677685950414,
+        "ci": [
+          1.69410815173527,
+          1.8009278785322649
+        ],
+        "finite_range": [
+          1.1935483870967742,
+          2.6875
+        ],
+        "zero_denominators": 0
+      },
+      "pusht": {
+        "ratio": 10.54278728606357,
+        "ci": [
+          9.658426966292133,
+          11.594594594594593
+        ],
+        "finite_range": [
+          5.0,
+          45.0
+        ],
+        "zero_denominators": 0
+      },
+      "reacher": {
+        "ratio": 1.59860883797054,
+        "ci": [
+          1.5510043245055845,
+          1.648931935360296
+        ],
+        "finite_range": [
+          1.0714285714285714,
+          2.625
+        ],
+        "zero_denominators": 0
+      },
+      "cube": {
+        "ratio": 1.2374679839004759,
+        "ci": [
+          1.2151536812008576,
+          1.2604091502130395
+        ],
+        "finite_range": [
+          1.0277777777777777,
+          1.565217391304348
+        ],
+        "zero_denominators": 0
+      }
+    },
+    "dino_wall_peak": {
+      "depth": 11,
+      "mean": 0.5760000000000001,
+      "sd": 0.05366563145999495,
+      "final": 0.35600000000000004,
+      "relative_decline": 0.3819444444444444,
+      "all_seeds_decline": true,
+      "selection": "post-hoc maximum of common-depth seed means"
+    },
+    "dino_summary": {
+      "wall_ensK5": {
+        "mean": 0.508,
+        "sd": 0.06572670690061995,
+        "mean_depth": 30.0,
+        "paired_pp": 15.2,
+        "paired_ci": [
+          6.669488194407739,
+          23.730511805592258
+        ]
+      },
+      "wall_fixed30": {
+        "mean": 0.35600000000000004,
+        "sd": 0.026076809620810593,
+        "mean_depth": 30.0,
+        "paired_pp": 0.0,
+        "paired_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "wall_halt1e-2": {
+        "mean": 0.364,
+        "sd": 0.043358966777357594,
+        "mean_depth": 29.040000000000003,
+        "paired_pp": 0.7999999999999996,
+        "paired_ci": [
+          -6.354398568940217,
+          7.954398568940217
+        ]
+      },
+      "wall_halt3e-3": {
+        "mean": 0.35600000000000004,
+        "sd": 0.04774934554525328,
+        "mean_depth": 29.792,
+        "paired_pp": 0.0,
+        "paired_ci": [
+          -3.0414432275832692,
+          3.0414432275832692
+        ]
+      },
+      "pusht_fixed30": {
+        "mean": 0.852,
+        "sd": 0.03898717737923585,
+        "mean_depth": 30.0,
+        "paired_pp": 0.0,
+        "paired_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "pusht_halt1e-2": {
+        "mean": 0.852,
+        "sd": 0.0268328157299975,
+        "mean_depth": 26.436,
+        "paired_pp": -2.220446049250313e-15,
+        "paired_ci": [
+          -3.0414432275832697,
+          3.0414432275832652
+        ]
+      },
+      "pusht_halt3e-3": {
+        "mean": 0.852,
+        "sd": 0.0268328157299975,
+        "mean_depth": 28.712,
+        "paired_pp": -2.220446049250313e-15,
+        "paired_ci": [
+          -3.0414432275832697,
+          3.0414432275832652
+        ]
+      }
+    }
+  },
+  "correction_prompts_written": [],
+  "notes": [
+    "All three requested statistical candidates were visually reviewed against their input rasters and audited numeric JSON/prompt payloads.",
+    "Review covered all 32 beta mean cells and all 28 beta differences, not only narrative-highlighted contrasts.",
+    "Actual Holm-positive positive survivors are PushT -3, Reacher -50/-20, and Cube -20/-10."
+  ]
+}

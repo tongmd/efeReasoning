@@ -1,0 +1,38 @@
+{
+  "model": "gpt-image-2.5-sunburst",
+  "edit_target": "figures/fig11_nbeta.png",
+  "source_sha256": "1b7649e928b46470bee061b1ce874b9df80636f5fec33deba72f4af0d4e8aee3",
+  "source_pixel_size": [
+    1072,
+    579
+  ],
+  "source_aspect_ratio": 1.85146804835924,
+  "environment_palette": {
+    "TwoRoom": "#2878B5",
+    "PushT": "#D55E00",
+    "Reacher": "#009E73",
+    "Cube": "#6654A3"
+  },
+  "mode": "data-preserving edit",
+  "data_policy": "Preserve every measured source datum, plotted interval and axis mapping; no drawing or statistical refitting performed while preparing this payload.",
+  "legacy_evidence_policy": "If no complete audited numeric payload is provided, the current raster is the evidence authority; no new metric is inferred from visual approximation.",
+  "text_and_mapping": {
+    "doses": [
+      -1,
+      -0.3,
+      -0.1,
+      0,
+      0.1,
+      0.3,
+      1
+    ],
+    "source_color_identity": {
+      "blue": "TwoRoom",
+      "red": "PushT",
+      "green": "Cube",
+      "purple": "Reacher"
+    },
+    "important_zero": "PushT +1 endpoint = 0 observed success in displayed source",
+    "source_run_set": "legacy normalized-dose cells; do not replace with raw-beta n100 grid"
+  }
+}

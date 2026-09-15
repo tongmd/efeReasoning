@@ -1,0 +1,20 @@
+Precise corrective edit/retry of the ORIGINAL figures/fig11_nbeta.png. Use that original as INPUT IMAGE 1, not normalized_beta_v1. The v1 redraw altered beta-zero uncertainty bars enough to turn two originally overlapping intervals into disjoint intervals. Restore exact original geometry, then improve only text and the environment colors.
+
+There are exactly seven equally spaced categorical dose positions: [-1,-0.3,-0.1,0,0.1,0.3,1]. Keep these positions, every mean-marker coordinate, every straight connection, and the zero vertical reference. Do not use a new linear numeric x scale. At nonzero doses there are no nonzero error bars; do not invent any. At beta=0 keep the source's legacy population-SD error bars exactly. This request does not update the statistical analysis.
+
+Required mean coordinates, ordered by the seven doses:
+TwoRoom: [62.0, 76.0, 84.0, 90.0, 92.0, 72.0, 48.0].
+PushT: [68.0, 88.0, 92.0, 88.4, 94.0, 42.0, 0.0].
+Cube: [66.0, 62.0, 70.0, 63.333333, 70.0, 72.0, 54.0].
+Reacher: [76.0, 80.0, 76.0, 72.0, 66.0, 38.0, 22.0].
+
+Required beta=0 vertical errorbar [lower cap, center, upper cap]:
+TwoRoom: [87.171573, 90.0, 92.828427].
+PushT: [83.436131, 88.4, 93.363869].
+Cube: [58.344457, 63.333333, 68.32221].
+Reacher: [66.112159, 72.0, 77.887841].
+The Cube and Reacher beta-zero uncertainty intervals MUST overlap: Cube upper endpoint68.322210 is above Reacher lower endpoint66.112159. Do not shorten their bars to create a gap. All four bars must be symmetric around their corresponding means on the same linear y-scale. Preserve the original y-axis ticks0,25,50,75 and below-zero margin; do not warp grid spacing or move points relative to these ticks.
+
+Recolor complete series and their own error bars by LABEL IDENTITY: original blue TwoRoom stays #2878B5; original red PushT becomes #D55E00; original GREEN Cube becomes VIOLET #6654A3; original PURPLE Reacher becomes TEAL #009E73. This is only color replacement: Cube/Reacher coordinates must not swap. Keep PushT(+1)=0 visible.
+
+Text only: "Success (%)", "Scaled disagreement weight β̂"; legend "TwoRoom", "PushT", "Cube", "Reacher" in the correct colors. Use clean sans-serif, medium line widths and legible text, on white. Keep compact landscape1.85:1 proportions. No extra caption, insets, data annotations or modelled curves. Final check all28 mean coordinates and all8 interval endpoints against the lists above and the original image.

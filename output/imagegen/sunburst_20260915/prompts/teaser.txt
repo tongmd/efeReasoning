@@ -1,0 +1,21 @@
+Render a completely redrawn, publication-quality conceptual teaser for an ICLR research paper. This is an image-generation request; deliver the finished raster illustration, not code. Use the supplied previous teaser only to understand the subject, then improve its typography, flow, and scientific precision. The authoritative specification is below.
+
+FORMAT AND STYLE
+Wide landscape, approximately 2.3:1. Pure white background; flat, precise academic illustration with restrained rounded rectangles. Navy #10294A for text and structural borders, teal #087F86 for model/candidate details, amber #D99A2B only for the decision. All connecting arrows are dark navy with substantial strokes and clear filled arrowheads. No gradients, shadows, 3D, decorative icons, or serif/italic text. Large Helvetica-like sans-serif labels, about 48–60 pixels at a 2400-pixel width; supporting labels never smaller than 36 pixels. Generous margins and balanced whitespace. Design for readability at a paper column's width, not for a presentation poster.
+
+LAYOUT
+One dominant left-to-right chain of three large modules plus a compact action output. Put the three module headings at the same baseline.
+1. Left: “Frozen latent model”. Inside, a small observed-state dot fans into four restrained, action-conditioned imagined trajectories. Label the miniature drawing “Candidate futures”. Add a clearly visible lower line “Weights fixed”. Do not draw gradient arrows.
+2. Center: “Score and refine plans”. Two clear lines inside: “Goal distance − β × disagreement” and “Select elites; refit action plans”. Render the minus sign correctly and keep the whole expression legible. A small lower note: “EFE-inspired surrogate”. This is a practical disagreement cost, not calibrated information gain.
+3. Right: “Cost-based stopping”. Inside, a small unnumbered schematic cost-descent trace and an amber decision diamond reading “Stall or cap?”. The cost trace must be labeled “Elite cost”, not “information gain”. The trace is only a schematic icon.
+4. Far right: a compact output reading “Act”. The diamond's right branch points to Act and is labeled “Yes”. Its lower branch, labeled “No: refine”, runs through a clear lower return lane and ends with an arrowhead at the candidate-input side of “Frozen latent model”. Label the return lane “New action candidates”. These are the refitted action candidates from the score-and-refine module; the next pass evaluates their imagined futures with the SAME model. The arrow is an action-input arrow, not a parameter-update arrow. Keep its endpoint away from the “Weights fixed” label.
+
+CONNECTIONS
+Frozen latent model → Score and refine plans, label “Imagined futures”. Score and refine plans → Cost-based stopping, label “Elite-cost trace”. Decision → Act, label “Yes”. Decision → model's candidate-input port via lower return lane, label “No: refine”. No arrow crossings. Do not duplicate the same return label in multiple places.
+
+EXACT FOOTER TEXT
+“Primary controller: β = 0; disagreement is not required.”
+Below it, in restrained gray but still readable: “Conceptual overview; no measured values”.
+
+SCIENTIFIC RESTRICTIONS
+No result numbers, success rates, experimental curves, claims of optimality, or automatic success certification. The stall decision uses progress in the elite cost, with a budget cap. It does not test absolute cost against a horizontal goal threshold; therefore do not draw a horizontal dashed threshold below the cost curve. Do not imply that the frozen model learns during candidate refinement. Preserve exactly the distinction between changing action candidates and changing model parameters.

@@ -1,0 +1,20 @@
+Redesign the supplied ORIGINAL fig11_nbeta.png into a clean scientific figure with FOUR SEPARATE ENVIRONMENT PANELS in a compact2×2 grid. This layout change is intentional: separating environments must prevent uncertainty bars from hiding or merging. The original image identifies the experimental content; the exact numeric values below are authoritative. Generate the complete figure through the requested image model; no conceptual illustration.
+
+LAYOUT: Top-left TwoRoom, top-right PushT, bottom-left Cube, bottom-right Reacher. All four panels have identical linear y-axis limits0–100 and ticks0,25,50,75,100. Every panel has seven EQUALLY SPACED CATEGORICAL x positions, ordered exactly [-1,-0.3,-0.1,0,0.1,0.3,1]. These are signed normalized beta grid positions, not a new linear-number spacing. Use the same data-to-axis mapping in every panel. Overall canvas compact landscape, approximately1.6:1, suitable for full paper text width. No huge top title or excessive outer whitespace.
+
+EXACT DATA: Each panel contains exactly7 filled circle mean markers, connected in the given order by6 straight segments. There are exactly28 means across the whole figure.
+TwoRoom BLUE #2878B5: [62.000000,76.000000,84.000000,90.000000,92.000000,72.000000,48.000000].
+PushT VERMILION #D55E00: [68.000000,88.000000,92.000000,88.400000,94.000000,42.000000,0.000000].
+Cube VIOLET #6654A3: [66.000000,62.000000,70.000000,63.333333,70.000000,72.000000,54.000000].
+Reacher TEAL #009E73: [76.000000,80.000000,76.000000,72.000000,66.000000,38.000000,22.000000].
+
+ERROR BARS: Exactly ONE nonzero vertical uncertainty bar in EACH panel, at the fourth x position beta-hat=0. It represents the original historical run SD, not SEM and not a new statistical convention. Each must have its complete vertical stem plus TWO clearly visible horizontal caps, symmetric around its mean. Exact [lower cap,mean,upper cap]:
+TwoRoom: [87.171573,90.000000,92.828427].
+PushT: [83.436131,88.400000,93.363869].
+Cube: [58.344457,63.333333,68.322210].
+Reacher: [66.112159,72.000000,77.887841].
+Do not add error bars at the6 nonzero doses in any panel. Draw the circle markers small enough that the shortest bar (TwoRoom) still has both caps clearly visible. Do not merge an endpoint into a circle. With separate panels there is no justification for hiding any cap. In particular Reacher lower cap must be66.112159 and upper77.887841; never shorten it to69–78. The Cube upper endpoint68.322210 and Reacher lower66.112159 are on the same shared y-scale; their interval relationship is preserved even though they occupy different panels.
+
+PRESENTATION: Solid white background, thin charcoal axes, very light gray horizontal grids, crisp linework, restrained small filled circles. Use regular Arial/Helvetica-like sans-serif labels and medium-weight environment headings in their own line colors. Every panel is labeled with its environment, so no redundant legend is needed. Show the seven numeric x tick labels in EVERY panel. Left panels y-label "Success (%)"; bottom panels x-label "Scaled disagreement weight β̂"; top panels can omit the repeated x title but not ticks. A faint vertical reference at beta-hat=0 is allowed and must not conceal the colored error bar. Keep all labels inside the canvas. No decorative panels, shadows, textures, pictograms, confidence shading, causal callouts or added metrics.
+
+INTEGRITY CHECK BEFORE OUTPUT: Four named panels;7 measured means per panel; all28 values match the lists; exactly4 complete beta-zero bars and8 cap endpoints; shared y0–100; seven equally spaced ordered x ticks; PushT(+1)=0 visible on the bottom axis; no smooth interpolation, no new observations, no swapped Cube/Reacher identity. Output only the finished four-panel figure, without printing the numeric checksum lists or an external paper caption.

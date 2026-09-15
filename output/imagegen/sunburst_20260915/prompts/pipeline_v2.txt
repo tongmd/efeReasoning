@@ -1,0 +1,23 @@
+Optional compact redesign of the supplied pipeline_v1.png for a 5.5-inch-wide ICLR paper. The current figure is scientifically acceptable; improve page economy and small-label readability without adding content. Produce a finished raster diagram, no code. Aim for a genuinely wide 2.5:1 composition. White background; navy text/arrows, pale teal boxes, one amber stop diamond. No shadows, gradients, 3D, decoration, or tiny explanatory paragraphs. All visible text must remain readable at 5.5-inch width.
+
+Use only the following concise content. Do not copy the old image's long explanatory sentences. Main box labels should be approximately 32–38 pixels if the image width is 1536 pixels; keep all supporting text at least 27 pixels. Allow enough horizontal width for every label.
+
+UPPER TWO-THIRDS: “A  Frozen-model planning”
+A single left-to-right sequence of six compact modules:
+“Encode” → “Sample plans” → “Imagine + score” → “Select + refit” → amber diamond “Stall or cap?” → “Act + observe”.
+Use rounded boxes except the decision. The input to Encode is labeled “Image + goal”.
+Below Imagine + score put the brief line “Frozen predictor”. Beneath the full sequence put “Score: goal distance − β × disagreement”.
+Every module must be visited in the stated order: refit the action distribution BEFORE checking the stall condition. Connect the decision to Act with a right-pointing arrow labeled “Yes”. Its No branch returns to Sample plans along a clearly separated lower lane labeled “No: refine”. A second outside return lane above the row goes from Act + observe back to Encode and reads “Next observation”. Keep the inner candidate-refinement loop and the outer environment-interaction loop distinct. Avoid all arrow crossings.
+One compact line under panel A: “Primary stopping: β = 0; elite-cost progress”.
+
+LOWER THIRD: “B  Separate adaptation experiment”
+One three-box left-to-right chain:
+“Transitions” → “Predictor update” → “Later rounds”.
+Below Predictor update place exactly “Online or sham; replay + anchor”. Under the lane, a short note says “Frozen control: zero updates”. These are separate conditions; no update arrow may enter the frozen predictor in panel A. Online means correct target pairs; sham means shuffled online targets. Encoder weights stay fixed in this separate experiment, but omit extra explanatory prose if it would shrink the labels.
+
+FOOTER
+“Dataset-sampled starts • Success + used iterations • Paired seeds”
+“Conceptual workflow; no measured values”
+
+SCIENTIFIC CONSTRAINTS
+Keep the minus sign. Do not call the behavioral evaluation held-out. Do not claim disagreement is calibrated information gain or is required for the β=0 stopping rule. Do not show any model-weight update in the frozen planning loop. Do not equate fewer iterations with measured runtime. A shorter diagram is successful only if the labels remain large and the two feedback loops and separate adaptation condition remain unambiguous.

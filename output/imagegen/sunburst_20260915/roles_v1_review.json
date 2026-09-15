@@ -1,0 +1,24 @@
+{
+  "asset": "output/imagegen/sunburst_20260915/candidates/roles_v1.png",
+  "sha256": "a4ce6505e5dbbbda8078e7098a7f36dfe0b1a975c34ad3b7ce3898b23daaa027",
+  "pixel_size": [
+    2048,
+    1152
+  ],
+  "review_method": "Direct visual inspection through view_image; compared with current main.tex and conceptual prompt.",
+  "reviewer": "independent Codex paper_logic_review",
+  "threshold": 9.0,
+  "score": 7.8,
+  "accepted": false,
+  "revision_required": true,
+  "arrow_check": "Candidate preference drawings are clear; third panel uses generic STOP/CONTINUE branching rather than explicit stall/cap condition. No reversed arrows.",
+  "text_check": "Major issue: panel b says Improves success in the tested frozen-model regime, replacing the required qualified claim. Required beta=0 note and surrogate/conceptual footer are absent.",
+  "scientific_check": "The unconditional penalty-benefit statement contradicts strong-penalty harm in the audited grid. Its omission of primary beta=0 also weakens the central distinction between uncertainty selection and cost stopping.",
+  "dimensionality_check": "No quantitative axes or fabricated numerical results.",
+  "required_changes": [
+    "Replace panel b bottom statement with Small gains in some cells; strong penalties can hurt.",
+    "Add Primary rule: beta=0 in panel c.",
+    "Add shared correct-minus-sign cost formula and uncalibrated-proxy/conceptual-no-measured-values footer."
+  ],
+  "revision_prompt": "output/imagegen/sunburst_20260915/prompts/roles_v2.txt"
+}

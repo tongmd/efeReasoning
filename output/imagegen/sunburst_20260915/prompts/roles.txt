@@ -1,0 +1,38 @@
+Redraw the supplied three-role scientific illustration as a polished conceptual comparison for an ICLR paper. Output a finished raster image, no drawing code. The old image is a layout reference; the exact content below overrides its claims, particularly any wording that small gains occur only on Reacher.
+
+FORMAT AND STYLE
+Landscape approximately 1.9:1. Three equal-width panels with aligned headings and lower text bands. Pure white background, restrained thin navy #10294A borders, teal #087F86 conceptual paths, one amber #D99A2B decision accent. Dark substantial arrows with filled heads; rounded corners with restrained geometry. Helvetica-like sans-serif only, no italics or serif type. Headings about 54 pixels and other labels 38–44 pixels at 2400-pixel width. Large clear text and generous gutters. No decorative gradients, shadows, clipart, glows, or 3D.
+
+TOP COMMON HEADER
+“Three deployment choices”
+Place this as a small balanced header, not an oversized poster title.
+
+PANEL (a): CHANGE WHICH PLANS ARE PREFERRED
+Heading exactly “Reward disagreement”. Below it “β > 0”.
+Central visual: a current-state dot and three candidate trajectories. A light dashed teal uncertainty region contains divergent possible outcomes. Emphasize a candidate with greater spread, using a darker path and a small selection marker. This depicts an uncertainty reward in candidate ranking, not real exploratory learning. Keep action arrows dark navy and avoid implying the region itself is an obstacle.
+Bottom annotation exactly, on two or three lines:
+“Degrades success in the”
+“tested frozen-model regime”
+
+PANEL (b): CHANGE WHICH PLANS ARE PREFERRED
+Heading exactly “Penalize disagreement”. Below it “β < 0”.
+Central visual: the same starting state, goal marker, and uncertain-region geometry as panel (a), but emphasize a candidate with lower predicted spread. The two panels should visibly compare the sign of a scoring term under otherwise similar planning. Do not assert that the candidate avoids a physically forbidden region or that uncertainty is perfectly calibrated.
+Bottom annotation exactly:
+“Small gains in some cells;”
+“strong penalties can hurt”
+Do not use “Reacher only”, “coverage switches it on”, or “guaranteed robustness”. The audited grid includes small positive PushT as well as Reacher contrasts.
+
+PANEL (c): CHANGE HOW MANY ITERATIONS ARE USED
+Heading exactly “Stop refinement”. Below it “Elite-cost progress”.
+Central visual: an input line enters an amber decision diamond reading “Stall or cap?”. Two clear outgoing branches: one upward/right labeled “No: refine” ending in a short return arrow; one downward/right labeled “Yes: act” ending in an action marker. No uncertainty cloud should feed this decision. The primary rule needs only its cost trace.
+Bottom annotation exactly:
+“Saves iterations on”
+“plateau-shaped tasks”
+Below that in a still-legible smaller line: “Primary rule: β = 0”.
+
+SHARED BOTTOM FOOTER
+“Cost = goal distance − β × disagreement”
+Below it: “Disagreement is an uncalibrated proxy. Conceptual illustration; no measured values.”
+
+SCIENTIFIC AND TEXT REQUIREMENTS
+The minus sign in the minimized cost is mandatory. Panel (a) positive beta rewards disagreement; panel (b) negative beta penalizes it. Panel (c) is not another use that requires disagreement. No numerical results, performance bars, causal-coverage claims, calibrated-information-gain labels, or model learning arrows. The three role panels must have parallel visual weight and no duplicated paragraphs.

@@ -1,0 +1,35 @@
+{
+  "model": "gpt-image-2.5-sunburst",
+  "edit_target": "figures/fig1_depth_curves.png",
+  "source_sha256": "b7a37c4ab7c60f031235a9cf9744b538342925c322143e0a297abdcd624a9af9",
+  "source_pixel_size": [
+    1640,
+    577
+  ],
+  "source_aspect_ratio": 2.8422876949740035,
+  "environment_palette": {
+    "TwoRoom": "#2878B5",
+    "PushT": "#D55E00",
+    "Reacher": "#009E73",
+    "Cube": "#6654A3"
+  },
+  "mode": "data-preserving edit",
+  "data_policy": "Preserve every measured source datum, plotted interval and axis mapping; no drawing or statistical refitting performed while preparing this payload.",
+  "legacy_evidence_policy": "If no complete audited numeric payload is provided, the current raster is the evidence authority; no new metric is inferred from visual approximation.",
+  "text_and_mapping": {
+    "panels": [
+      "TwoRoom",
+      "PushT",
+      "Cube",
+      "Reacher"
+    ],
+    "fixed_marker": "circle",
+    "adaptive_markers": {
+      "ΔEFE": "star",
+      "EFE signal": "X",
+      "no EMA": "diamond",
+      "max 50": "square"
+    },
+    "source_run_set": "legacy plotted fixed/adaptive runs, retained unchanged"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "asset": "output/imagegen/sunburst_20260915/candidates/pipeline_v2.png",
+  "sha256": "1a4308615bdd9ff513f094e59cc4d6b9de4a80ef68efc7af5aeb541d0f6ec3b0",
+  "pixel_size": [
+    1536,
+    1024
+  ],
+  "review_method": "Direct full-size view, 792x528 inspection-only print resampling, and enlarged crop of the feedback label.",
+  "reviewer": "independent Codex paper_logic_review",
+  "threshold": 9.0,
+  "score": 8.8,
+  "accepted": false,
+  "revision_required": true,
+  "arrow_check": "Correct Encode to Sample to Imagine/score to Select/refit to Stall to Act ordering. No returns to Sample; environment feedback returns to Encode.",
+  "text_check": "Visible top feedback label reads Nert observation. Enlarged crop confirms an r-shaped glyph where x is required. Other visible labels are correct.",
+  "scientific_check": "Minus sign, primary beta=0, frozen predictor, separate adaptation condition, frozen zero-update control, and dataset-sampled evaluation remain correct.",
+  "print_scale_review": {
+    "width_inches": 5.5,
+    "height_inches": 3.6667,
+    "finding": "Larger primary and secondary labels are more legible than v1, but the output remains 1536x1024, so it does not reduce height at unchanged width."
+  },
+  "required_changes": [
+    "Correct Nert observation to Next observation without changing the rest of the image."
+  ],
+  "revision_prompt": "output/imagegen/sunburst_20260915/prompts/pipeline_v3.txt",
+  "selected_fallback": "pipeline_v1.png remains accepted until the typo correction is inspected."
+}

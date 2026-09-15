@@ -1,0 +1,30 @@
+{
+  "model": "gpt-image-2.5-sunburst",
+  "edit_target": "figures/fig13_ladder.png",
+  "source_sha256": "2959d495e09e5aeb31979c3f7aa1b2d5b61b3bcab062ddcd186f98727bc166f7",
+  "source_pixel_size": [
+    1642,
+    541
+  ],
+  "source_aspect_ratio": 3.0351201478743066,
+  "environment_palette": {
+    "TwoRoom": "#2878B5",
+    "PushT": "#D55E00",
+    "Reacher": "#009E73",
+    "Cube": "#6654A3"
+  },
+  "mode": "data-preserving edit",
+  "data_policy": "Preserve every measured source datum, plotted interval and axis mapping; no drawing or statistical refitting performed while preparing this payload.",
+  "legacy_evidence_policy": "If no complete audited numeric payload is provided, the current raster is the evidence authority; no new metric is inferred from visual approximation.",
+  "text_and_mapping": {
+    "panels": [
+      "TwoRoom",
+      "Reacher"
+    ],
+    "x_axis": "reversed logarithmic held-out one-step MSE",
+    "beta_0_marker": "circle",
+    "beta_minus10_marker": "square",
+    "released_checkpoint_markers": "large black-outlined stars",
+    "source_run_set": "legacy checkpoint and released-anchor comparison, not the n100 beta grid"
+  }
+}

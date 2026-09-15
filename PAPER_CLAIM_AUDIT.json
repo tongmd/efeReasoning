@@ -877,5 +877,15 @@
   "reviewer_reasoning": "xhigh",
   "fork_turns": "none",
   "thread_id": "/root/experiment_integrity",
-  "trace_path": ".aris/traces/experiment-audit/20260915_run01/"
+  "trace_path": ".aris/traces/experiment-audit/20260915_run01/",
+  "post_audit_visual_revision": {
+    "report": "output/imagegen/sunburst_20260915/FIGURE_REDRAW_REPORT.md",
+    "numeric_artifacts_unchanged": 24,
+    "before_source_snapshots": [
+      "audit/sunburst_source_before_main.tex",
+      "audit/sunburst_source_before_appendix.tex"
+    ],
+    "current_source_sha256": "a3ce550caa753b5eef90085e5b87b854f383e83988d5ac905317191e7838d9d7",
+    "note": "Original audited_input_hashes remain those of the pre-redraw source. This records the visual revision and is not a new exhaustive paper-claim audit."
+  }
 }

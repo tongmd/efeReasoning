@@ -1,0 +1,22 @@
+{
+  "asset": "output/imagegen/sunburst_20260915/candidates/teaser_v1.png",
+  "sha256": "d920b4e4603f2d69d10c28731e086b02fe97d2cd4b894863fb17f61b24afd9aa",
+  "pixel_size": [
+    1900,
+    828
+  ],
+  "review_method": "Direct visual inspection through view_image; compared with current main.tex and approved conceptual prompt.",
+  "reviewer": "independent Codex paper_logic_review",
+  "threshold": 9.0,
+  "revision_required": false,
+  "score": 9.2,
+  "accepted": true,
+  "arrow_check": "Forward arrows model to scoring to cost monitor; Yes exits to Act; No returns to candidate rescoring. Return terminates at scorer rather than model input; this is acceptable in a conceptual overview because the model-backed scorer is reused and weights are explicitly fixed.",
+  "text_check": "Goal distance minus beta times disagreement, EFE-inspired surrogate, weights fixed, primary beta=0, and no-measured-values footer all correct and legible.",
+  "scientific_check": "Correct uncertainty sign and surrogate scope; primary stopping does not need disagreement; no model-learning arrow, numeric performance, or horizontal absolute-cost threshold.",
+  "dimensionality_check": "Single unnumbered elite-cost icon; no incompatible quantities on a common numeric scale.",
+  "minor_observations": [
+    "The score-loop endpoint abstracts away re-evaluation through the frozen predictor; detailed pipeline makes the loop explicit.",
+    "Amber action arrow is legible and not a scientific issue."
+  ]
+}
