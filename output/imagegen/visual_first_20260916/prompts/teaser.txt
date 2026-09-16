@@ -1,0 +1,26 @@
+Generate a NEW visual-first scientific illustration from scratch, not a text diagram or an edit of an existing image. Deliver the finished raster image only. Do not reproduce a text-heavy reference composition. This redesign must communicate through actual schematic drawings, trajectories, candidate clouds, a lock, and whitespace.
+
+HARD VISIBLE TEXT LIMIT: at most 12 English words in the entire image. Use only these exact labels, each at most once:
+“Observe”
+“Imagine”
+“Refine”
+“Stall?”
+“Act”
+No title, headings, footnotes, captions, legend sentences, explanations, YES/NO labels, or additional words. The optional compact formula “Cβ = P − βU” is permitted. No other mathematical text is needed.
+
+COMPOSITION
+A shallow landscape strip around 2.5:1, with four pictorial moments integrated into one open composition. Do not put them inside rounded cards. Use only the very thin outline of a physical task floor plan where a map is shown.
+
+LEFT / OBSERVE: a clean miniature top-down two-room control scene. Navy walls, a narrow doorway, a small teal agent dot in the left room, and a hollow amber goal ring in the right room. One short solid trail shows the current agent state. The task is a small precise research schematic, not a cartoon or screenshot.
+
+CENTER-LEFT / IMAGINE: connect with a dark arrow to a larger faint copy of the same map. From the same start, show several translucent dashed candidate action trajectories through the doorway. Three or four terminal endpoints per candidate create small prediction-spread clusters. Above this imagined scene place a simple dark padlock on a small neutral latent-model symbol, indicating fixed model parameters. The lock must remain closed. No gradient or weight-update arrow reaches it. The candidate paths, not the model, will be refined.
+
+CENTER-RIGHT / REFINE: draw a compact candidate-distribution sketch: a broad cloud of pale dots, a few teal selected elite dots, and a narrow smooth contour fitted around those elites. A short arrow makes the broad-to-concentrated transition explicit. This is CEM action-plan refinement, not model training. Place the small optional cost formula above it. Connect imagination to this drawing using one clean dark arrow.
+
+RIGHT / STALL AND ACT: show a tiny clean descending-then-flattening cost sparkline directly above a SMALL amber diamond labeled “Stall?”. A dark incoming arrow arrives after the distribution has been refitted. One branch exits to a tiny copy of the task map with the agent making one solid step along a selected path, labeled “Act”. The other branch is a curved dark return arrow below the composition, pointing back to the candidate-imagination area. This is another refinement pass with the same locked model. Make the return route visually distinct from the one physical action step.
+
+VISUAL QUALITY
+White background, generous white gaps, navy #10294A outlines and substantial dark arrowheads, teal #087F86 candidate paths and elite dots, amber #D99A2B goal and small decision accent. Thin gray unselected paths. Flat, precise, elegant academic illustration with no shadows, 3D, textures, gradients, decorative brains, giant boxes, or UI cards. Labels are small in quantity but large and clear in sans-serif. Drawings occupy at least 80% of the content area. All elements must be visible without reading an explanation.
+
+SCIENTIFIC CONTENT FOR THE ARTIST, NOT TEXT TO PRINT
+This is a schematic of a frozen world-model CEM planner. A lower score is better and the uncertainty reward has a minus sign. Candidate selection/refitting precedes the stop decision. Main cost-based stopping can operate at β=0 without using disagreement. No measured numbers or numeric axis ticks should appear. The manuscript caption will explain these limits; do not insert them into the image.

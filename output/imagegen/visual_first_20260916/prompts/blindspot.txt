@@ -1,0 +1,22 @@
+Generate from scratch an extremely spare conceptual scientific illustration of over-optimization. Output the finished raster image, not code or an edit of a prior image. Do not add a title, long annotations, explanatory footers, or large text. The reader should understand the conflict from the curves alone.
+
+HARD VISIBLE TEXT LIMIT: at most 8 English words. Use only these exact labels, each once:
+“Cost”
+“Success”
+“Spread”
+“Refinement”
+No additional words, title, annotation, footnote, footer, legend sentence, percentages, or numerical tick labels. A tiny mathematical symbol “n” on the shared horizontal axis is optional, but unnecessary.
+
+GEOMETRY
+A shallow wide composition around 2.5:1. Three thin horizontal lanes vertically aligned, each with its OWN independent vertical scale and its OWN simple dark axis. Do not plot all quantities on one common y-axis or let the three curves cross each other. The lanes are close enough to read as one pattern but have clear whitespace between them.
+TOP / COST: a smooth navy curve descends throughout, still falling after the center. The motion is unmistakably downward. No numeric scale.
+MIDDLE / SUCCESS: a smooth teal curve rises to a broad peak near 45% of the horizontal range, then declines clearly. No numeric scale.
+BOTTOM / SPREAD: an amber line stays roughly level early, then rises after the middle, with two restrained smooth deviations to show it is an aggregate qualitative tendency rather than a universal strictly monotonic path. No numeric scale.
+
+One fine dashed vertical guide crosses the three lanes at the approximate success peak. Put no words on this guide. A very faint neutral tint may mark the region to the right. In that region, let the contrast between downward cost and downward success carry the explanation; do not add warning icons, stop markers, or text. Place the single shared label “Refinement” under the bottom axis. The remaining three labels sit outside the left of their corresponding lanes in consistent small-but-clear sans-serif.
+
+STYLE
+Pure white background, navy #10294A axes and cost, teal #087F86 success, amber #D99A2B aggregate spread. Crisp flat curves with substantial strokes, minimalist dark arrowheads, generous whitespace, no gradients, texture, shadow, cards, illustration titles, or cartoon metaphors. The curves occupy at least 90% of the content area. Labels must remain readable at a small appendix-figure width.
+
+SCIENTIFIC FACTS FOR THE ARTIST ONLY
+This is a schematic, not measured data. Cost, success, and disagreement have different units, hence separate lanes. The success peak is retrospective, not observable by the cost-only planning controller. Aggregate disagreement is not a reliable per-instance alarm. Do not imply the controller stops at the dashed line or print any measured depths or decline percentages. All these qualifications belong in the manuscript caption, not in the image.

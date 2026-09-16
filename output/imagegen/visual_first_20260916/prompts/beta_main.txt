@@ -1,0 +1,18 @@
+Use case: precise text-only edit of an already checked scientific results figure.
+Image1 is the exact EDIT TARGET. Make the labels more concise so the measured picture is easier to read. This is NOT a request to redraw, replot, stylize, recolor, rescale or reinterpret the results.
+
+LOCK ALL MEASURED PIXELS AND GEOMETRY: Preserve the existing canvas dimensions/aspect, plot rectangles, axis locations, grid lines, ALL numeric ticks/signs, every line vertex, data point, marker shape/color, uncertainty endpoint/band, reference line, numeric annotation, and legend sample symbol. Preserve overplotting and the exact series-to-symbol mapping. Do not regenerate curves from memory. Do not smooth, shift, jitter, interpolate, drop points, add statistics, or move plots to fill the white space. Treat each plot interior as an immutable image region. If a short text edit would require touching measured marks, keep those marks unchanged and use the existing external text space instead.
+
+Only the explicitly listed text replacements are allowed. Erase the OLD LETTERS with clean white inside their text region, then place the shorter replacement there. Keep the existing clear sans-serif family and regular/medium weights. Do not add a banner title, subtitle, callout, paragraph, arrows, icons, boxes or decorations. No change to the environment/method palette. Preserve every existing numeric value and unit unless it is included verbatim in a replacement. Do not edit the tick text. The scientific caption remains outside this image and provides the full methodological explanation.
+
+TARGET: final/beta_main.png, existing two-panel wide layout,2038×772.
+
+EXACT TEXT REPLACEMENTS:
+- Left panel title "(a) Success, mean ± SEM" → "(a) Mean ± SEM". The y-axis already says Success(%), so the repeated outcome name is unnecessary. Keep the ±SEM uncertainty meaning.
+- Right panel title "(b) Seed-paired difference, 95% CI" → "(b) Paired Δ, 95% CI". Keep the complete95%CI text.
+- Right y-axis title "Difference from β=0 (pp)" → "Δ vs β = 0 (pp)". Retain β=0 and pp; do not change the zero reference or tick labels.
+- Remove the TWO repeated lower x-axis TITLES "Disagreement weight β" and replace them with ONE shared "Weight β" centered below both panels in the existing bottom margin. Keep both sets of x-axis numeric ticks in exactly the same positions. Do not move either plot or enlarge/crop the canvas.
+
+KEEP EXACTLY: left y-title "Success (%)"; all8 dose ticks on EACH x-axis (-50,-20,-10,-3,0,3,10,50); every y tick; legend names TwoRoom/PushT/Reacher/Cube and their sample symbols. Keep all sourceSEM bands, all pairedCI errorbars and all plotted curves, including small contrasts near zero. Do not add a beta=0 contrast datum, significance markers or extra legend text. Only letters in the listed title/label regions may change.
+
+FINAL CHECK: Compare with Image1. Only the enumerated text regions changed; every measured mark, numeric value, unit, symbol identity and plotting coordinate is preserved. Shorter words must never come at the cost of changed evidence. Output only the edited figure.

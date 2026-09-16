@@ -42,8 +42,8 @@ Active inference provides a useful starting point. Expected free energy (EFE) co
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.92\linewidth]{output/imagegen/sunburst_20260915/final/teaser.png}
-\caption{A latent world model imagines action-conditioned futures. The planner scores goal distance and disagreement, then uses elite-cost descent to decide whether to refine again or act. The disagreement term changes which futures are preferred; the halting rule changes how much refinement is spent.}
+\includegraphics[width=0.92\linewidth]{output/imagegen/visual_first_20260916/final/teaser.png}
+\caption{\textbf{Frozen-model planning.} Imagined futures are scored, elites refit the action distribution, and a cost-stall or budget decision determines whether to refine again or act. The lock marks fixed model weights; the loop changes candidates. Primary stopping uses $\beta=0$. Schematic, without measured values.}
 \label{fig:teaser}
 \end{figure}
 
@@ -97,8 +97,8 @@ The raw dose grid uses $K=4$ and predictor dropout at every weight, including $\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{output/imagegen/sunburst_20260915/final/pipeline.png}
-\caption{The complete evaluation flow. Observations and goals enter a receding-horizon planner; sampled futures are scored, elites update the action proposal, and a stall or budget decision ends refinement. Matched interventions change depth, uncertainty weight, or the stopping rule. In the separate coverage experiment, collected transitions feed the predictor-only online or sham update branch. Dataset-sampled success and used depth support the paired comparisons.}
+\includegraphics[width=\linewidth]{output/imagegen/visual_first_20260916/final/pipeline.png}
+\caption{\textbf{Planning and the separate adaptation experiment.} The main loop encodes observations, samples and scores plans, selects elites, refits the proposal, then refines again or executes an action block. Locks mark fixed weights. Below, online or shuffled-target updates change only the predictor, using replay and anchoring; the frozen control makes zero updates. Schematic.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -809,7 +809,7 @@ best fixed depth & $90.0\pm3.5$ ($N=30$) & $88.4\pm5.5$ ($N=30$) & $67.3\pm9.0$ 
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=\linewidth]{output/imagegen/sunburst_20260915/final/pareto.png}
+\includegraphics[width=\linewidth]{output/imagegen/visual_first_20260916/final/pareto.png}
 \caption{\textbf{Stopping-rule Pareto per environment.} Each halting signal at its threshold grid, plotted at mean used depth; gray line: fixed-depth curve; black star: the primary $\deltaefe$ controller. Cost-internal signals track the fixed-depth plateau reliably across seeds; geometric signals are seed-fragile where late refinement still matters (PushT), and none of the rules---whatever the signal---escapes the Cube blind spot.}
 \label{fig:pareto-stop}
 \end{figure}
@@ -858,7 +858,7 @@ The Reacher $\beta=-20,-50$ means shrink from $+4.4$ points each at 20 seeds to 
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=\linewidth]{output/imagegen/sunburst_20260915/final/beta_full.png}
+\includegraphics[width=\linewidth]{output/imagegen/visual_first_20260916/final/beta_full.png}
 \caption{\textbf{The audited $n=100$ grid.} (a) Mean success with one SEM across seeds. (b) Same-seed differences from $\beta=0$, with unadjusted paired $t$ intervals. (c) Six fixed-cell rerun s.d.s and their binomial references; these measure individual-run spread, not uncertainty of the 100-seed mean. (d) Ratio of mean successes at $\beta=0$ and $+50$, with a paired percentile bootstrap interval (100,000 resamples, fixed RNG seed). PushT is $10.54\times$ with interval $[9.66,11.59]$. All panels are regenerated from the same episode-verified base logs.}
 \label{fig:dosefull}
 \end{figure}

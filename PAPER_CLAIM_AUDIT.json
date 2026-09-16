@@ -887,5 +887,11 @@
     ],
     "current_source_sha256": "a3ce550caa753b5eef90085e5b87b854f383e83988d5ac905317191e7838d9d7",
     "note": "Original audited_input_hashes remain those of the pre-redraw source. This records the visual revision and is not a new exhaustive paper-claim audit."
+  },
+  "post_audit_visual_first_revision": {
+    "report": "output/imagegen/visual_first_20260916/REVISION_REPORT.md",
+    "current_source_sha256": "194a7503e7f6b36a99bf498d2ef8092e2ca318e91743904f60bdee06d71b847b",
+    "numerical_artifacts_unchanged": 24,
+    "scope": "Presentation-only follow-up. Prior audited_input_hashes remain the original numerical-audit source hashes; no new claim of exhaustive numerical audit."
   }
 }

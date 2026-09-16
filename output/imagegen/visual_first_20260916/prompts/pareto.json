@@ -1,0 +1,14 @@
+{
+  "key": "pareto",
+  "model": "gpt-image-2.5-sunburst",
+  "mode": "text-only edit",
+  "edit_target": "output/imagegen/sunburst_20260915/final/pareto.png",
+  "sha256": "dcb31db5880d45e51e33636db2a675cc4dda44b2b373b77a91e996e3bfe947aa",
+  "source_size": [
+    1931,
+    814
+  ],
+  "prompt": "prompts/pareto.txt",
+  "measured_regions": "immutable; no scripted art or generation performed when preparing this request",
+  "review_required": "Actual output/source viewing, numeric/symbol/curve preservation check; prompt alone is not evidence of success."
+}

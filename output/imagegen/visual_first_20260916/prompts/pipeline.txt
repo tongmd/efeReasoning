@@ -1,0 +1,43 @@
+Generate a new visual-first academic method illustration from scratch, not an edit and not a workflow made of textboxes. Deliver a raster image only. Do not reproduce a previous text-heavy pipeline's boxes, dense labels, titles, or footer. The paper needs an intuitive picture that a reader can follow without reading sentences.
+
+HARD VISIBLE TEXT LIMIT: at most 24 English words total. The only allowed text is the following list, each item once:
+“Observe”
+“Encode”
+“Sample”
+“Imagine”
+“Select”
+“Refit”
+“Stop?”
+“Act”
+“Online”
+“Sham”
+“Replay”
+“Update”
+“Frozen”
+No title, panel headings, legends, descriptive sentences, footer, or additional words. The short mathematical marks “Cβ = P − βU”, “β = 0”, and “θ” are allowed where useful, but do not add other equations.
+
+COMPOSITION
+Wide landscape around 2.5:1. Use 70% of the height for a clockwise main planning loop, and 25% for a separate, much smaller adaptation experiment below a whitespace gap. There are no rounded text cards. Show distinct scientific drawings joined by a small number of dark arrows. Nothing overlaps an arrow.
+
+MAIN LOOP, TOP ROW LEFT TO RIGHT
+1. OBSERVE: two little image-like task tiles: a top-down two-room scene with an agent dot, and a corresponding goal tile with an amber target ring. Minimal physical walls, no photo details.
+2. ENCODE: a tiny stack of latent grids, with a closed padlock on its edge. The scene becomes a few teal latent cells. Connect observation to encoding.
+3. SAMPLE: a broad two-dimensional action-distribution contour containing pale candidate dots. Connect to the next stage.
+4. IMAGINE: a fan of several faint dashed predicted paths from a common latent start toward a target, with small terminal rollout clusters. A second closed padlock sits on a small predictor symbol, indicating fixed parameters. The optional compact cost formula can sit immediately below these paths, outside any box.
+5. SELECT: the same candidate dots, with three or four low-cost elites emphasized in teal and the others faint. Show a dark arrow from imagined paths to elite selection.
+
+MAIN LOOP, LOWER ROW RIGHT TO LEFT
+6. REFIT: directly below Select, draw a new narrower contour around the chosen elite dots. Downward arrow Select → Refit. This depicts updating the candidate action distribution. It must not look like updating predictor weights.
+7. STOP?: immediately left of Refit, a small amber diamond beside a tiny declining cost sparkline. Connect Refit → Stop with a left-pointing arrow. Stop therefore occurs AFTER selection and refitting. Put “β = 0” discretely next to this cost-only gate.
+8. ACT: the stop branch continuing left goes to a small physical action arrow in the original two-room task, labeled Act. The physical agent has moved one step. Connect this scene back to Observe along an exterior return lane.
+9. The OTHER branch from the small Stop diamond loops back to Sample through an open inner lane. This is further computation. Use a curved return arrow instead of text. The physical observation loop and the computation loop must not cross or merge.
+
+SEPARATE LOWER EXPERIMENT
+Place this below a large clean whitespace gap and a very short neutral divider. Do NOT connect any lower-panel update arrow into the locked main planner above.
+On the left, show three tiny collected transition pairs: source scene and resulting scene linked by a short arrow. Divide into two parallel miniature rows. The upper row, labeled Online, preserves colored source/target correspondence. The lower row, labeled Sham, uses crossed/permuted target correspondences, with a tiny shuffle symbol. Both rows lead to a small predictor-grid symbol labeled Update. Beside it, a compact stack of paired replay tiles labeled Replay feeds the update. The updated predictor grid is shown once with a small δθ arrow. A separate closed-lock predictor symbol, labeled Frozen, represents the zero-update control. Encoder remains locked; do not put the update arrow on its symbol. This lower comparison must stay visually subordinate to the main loop.
+
+STYLE
+Pure white background. Navy #10294A diagram structure and filled arrowheads, teal #087F86 informative paths and selected dots, amber #D99A2B goal and stop accents, pale gray discarded paths. Flat precision, ample whitespace, no gradients/shadows/3D/cartoon brain or decorative icons. Main labels 1 word each in large restrained sans-serif. Drawings, not words, occupy at least 80% of the diagram. The main loop should be obvious within five seconds.
+
+SCIENCE FOR THE ARTIST ONLY
+The world model is frozen in the main experiment, although its action candidates change. Scoring minimizes goal distance minus beta times disagreement. The main halt signal requires only elite-cost progress. Online adaptation is a separate coverage experiment with predictor-only updates; sham shuffles online target pairing but retains valid replay. Training-disjoint behavior evaluation is not established, so never draw “held-out” text. Do not print any caveats; they belong in the manuscript caption. No measured performance values or numbered chart axes.

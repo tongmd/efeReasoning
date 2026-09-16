@@ -1,0 +1,34 @@
+{
+  "asset": "output/imagegen/visual_first_20260916/candidates/teaser_v2.png",
+  "sha256": "f75f9ae7ee184c1e614fafc26ccf5b5e59485cbfa989142c4aa9c02f79c5c1e8",
+  "pixel_size": [
+    1983,
+    793
+  ],
+  "mode": "RGB",
+  "alpha_extrema": null,
+  "reviewer": "independent Codex paper_logic_review",
+  "review_method": "Actual view_image inspection plus temporary white-composited/resampled print-scale copies; no candidate changed.",
+  "threshold": 9,
+  "score": 9.3,
+  "accepted": true,
+  "revision_required": false,
+  "word_count": 5,
+  "word_budget": 12,
+  "visible_words": [
+    "Observe",
+    "Imagine",
+    "Refine",
+    "Stall?",
+    "Act"
+  ],
+  "user_goal_check": "On a white inspection copy, actual maps, imagined paths, lock, candidate concentration and one action communicate the method with almost no prose. Major improvement over text cards.",
+  "mechanics_check": "Scoring/refinement precedes gate; fixed-model lock remains closed; return arrow enters imagined candidates rather than a model-weight update.",
+  "revision_prompt": "output/imagegen/visual_first_20260916/prompts/teaser_v2.txt",
+  "selected_final_version": true,
+  "final_inspection": "Direct view_image inspection confirms opaque near-white RGB background, preserved pictorial method and exact short labels. No transparency remains.",
+  "resolved_changes": [
+    "Opaque RGB background; original transparent rendering superseded.",
+    "Duplicate Stall? removed from above cost curve; single diamond label retained."
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "reviewed_at_utc": "2026-09-16T02:36:32.632989+00:00",
+  "scope": "Three text simplification edits of previously reviewed final statistical figures.",
+  "status": "complete_all_three_visual_pass",
+  "model_requested": "gpt-image-2.5-sunburst",
+  "reviewer_actions": "Read-only view_image comparisons and supplementary pixel analysis; no image generation,drawing,TeX edit or data mutation.",
+  "acceptance_threshold": 9,
+  "limitations": "Scores reflect visible labels,numeric identities and measured geometry.No claim of byte/pixel identity or exhaustive recovery of hidden overplotted points is made.Prompt instructions are not treated as evidence of compliance.",
+  "items": {
+    "beta_main": {
+      "score": 9.4,
+      "findings": [
+        "Actually opened the source and candidate: two plot interiors retain their relative geometry, visible curve vertices, small contrasts and uncertainty bars.",
+        "Panel headings now read(a)Mean\u00b1SEM and(b)Paired\u0394,95%CI; a singleWeight\u03b2 label replaces the repeated x titles.",
+        "Success(%),\u03b2=0 reference,pp,all eight signed doses on each axis,and all four legend identities are retained.",
+        "Output height differs by one pixel; no visible data reshaping was found, but pixel identity is not claimed."
+      ],
+      "status": "pass_visual_with_limits",
+      "source": "/Users/stone/efeReasoning-overleaf-codex-20260915/output/imagegen/sunburst_20260915/final/beta_main.png",
+      "candidate": "/Users/stone/efeReasoning-overleaf-codex-20260915/output/imagegen/visual_first_20260916/candidates/beta_main_v1.png",
+      "source_sha256": "a8f688e6c89dfe1d2b0b7f4673eb46154d0823e7fc94580f5ab36909a3e31346",
+      "candidate_sha256": "45b9e9aec9f5a2d0a16e4434be8dadb7ee167818184529cd30d298540990ba8d",
+      "source_size": [
+        2038,
+        772
+      ],
+      "candidate_size": [
+        2038,
+        771
+      ],
+      "source_and_candidate_actually_viewed": true,
+      "correction_prompt": null
+    },
+    "beta_full": {
+      "score": 9.3,
+      "findings": [
+        "Actually opened the source and candidate: all four panels and their visible data/geometric relationships are retained.",
+        "The six observed rerunSD circles and six gray binomial-reference crosses retain their category identities; the ratio panel retains1.75\u00d7,10.54\u00d7,1.60\u00d7,1.24\u00d7.",
+        "95%CI,SEM,SD(pp),\u03b2=0/\u03b2=+50,and the ratio-of-mean-success y-label remain; sharedWeight\u03b2 and shorter panel headings reduce repetition.",
+        "Output width is one pixel smaller and height one pixel larger; this is not pixel-identical preservation, although no visible measurement shift or omission was found."
+      ],
+      "status": "pass_visual_with_limits",
+      "source": "/Users/stone/efeReasoning-overleaf-codex-20260915/output/imagegen/sunburst_20260915/final/beta_full.png",
+      "candidate": "/Users/stone/efeReasoning-overleaf-codex-20260915/output/imagegen/visual_first_20260916/candidates/beta_full_v1.png",
+      "source_sha256": "60329dba9b391d8788e06200a0d4e59c7bf8c33ccfac00106c45778c4d5b392c",
+      "candidate_sha256": "74b5cad0eda2ba672338146016b8b129c4c2857452e2ecaff9e3ca078d2e1f61",
+      "source_size": [
+        1403,
+        1121
+      ],
+      "candidate_size": [
+        1402,
+        1122
+      ],
+      "source_and_candidate_actually_viewed": true,
+      "correction_prompt": null
+    },
+    "pareto": {
+      "score": 9.4,
+      "findings": [
+        "Actually opened the source and candidate: all four panels and the distinctive fixed/threshold operating-point paths retain their visible geometry.",
+        "All eight method legend categories survive, with the same colors and sample symbols; fixed-radius versus self-calibrated stability remain distinct and the primary black star is not merged with coststall.",
+        "Four repeated bottom labels become one sharedMeanCEMiterations/solve; every tick andSuccess(%) remain.",
+        "Canvas dimensions match. Read-only region comparisons show small raster differences,so this is visual data preservation rather than an assertion of pixel-identical plot interiors."
+      ],
+      "status": "pass_visual_with_limits",
+      "source": "/Users/stone/efeReasoning-overleaf-codex-20260915/output/imagegen/sunburst_20260915/final/pareto.png",
+      "candidate": "/Users/stone/efeReasoning-overleaf-codex-20260915/output/imagegen/visual_first_20260916/candidates/pareto_v1.png",
+      "source_sha256": "dcb31db5880d45e51e33636db2a675cc4dda44b2b373b77a91e996e3bfe947aa",
+      "candidate_sha256": "6dd450d3b5a45c29f79b8a096dbaed4acbe6d4925f4cddcf10d9cc93e4d90a03",
+      "source_size": [
+        1931,
+        814
+      ],
+      "candidate_size": [
+        1931,
+        814
+      ],
+      "source_and_candidate_actually_viewed": true,
+      "correction_prompt": null
+    }
+  }
+}

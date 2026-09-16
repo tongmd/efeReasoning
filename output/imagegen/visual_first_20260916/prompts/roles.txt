@@ -1,0 +1,25 @@
+Generate the three deployment choices from scratch as a compact, largely wordless scientific comparison. Output a raster illustration only, not an edit of a prior image. Do not reproduce large framed cards, headings, prose, or a footer. The new image should teach through three precise pictograms, not through text.
+
+HARD VISIBLE TEXT LIMIT: at most 10 English words in the whole image. Use only these labels:
+“Reward”
+“Penalize”
+“Halt”
+Each appears once. Mathematical labels “β > 0”, “β < 0”, and “β = 0” appear below the corresponding three labels. No other words, title, footer, legends, result statements, or performance numbers.
+
+LAYOUT
+Three equal open visual groups in a wide strip around 2.5:1, separated only by generous whitespace or two short pale-gray hairlines. No enclosing cards. Consistent geometry and drawing scale across all three. A small closed-padlock model pictogram can sit subtly near the first two groups, without a label.
+
+LEFT GROUP / REWARD, β > 0
+Draw two candidate action paths from a shared teal starting dot toward one amber goal ring. One candidate has five predicted terminal endpoints spread widely inside a faint elongated dashed ellipse; the other has five terminal endpoints tightly grouped inside a smaller ellipse. These ellipses are prediction spread, not physical obstacles. Use pale-gray styling for both underlying choices. Emphasize the WIDE-SPREAD candidate with a bold teal outline and its endpoints; mark its selection with a small dark ring. Do not use a checkmark, trophy, or success sign: this illustrates a scoring preference, not good performance.
+
+CENTER GROUP / PENALIZE, β < 0
+Repeat exactly the same goal, initial state, two candidate routes, and wide/tight prediction ellipses. This time emphasize the TIGHT-SPREAD candidate and de-emphasize the broad one. Again use a selection ring rather than a success checkmark. The comparison is which uncertainty level is preferred under a sign change, not a claim that either candidate certainly succeeds. Do not depict one route hitting a wall, a red failure X, or a guaranteed goal achievement.
+
+RIGHT GROUP / HALT, β = 0
+Use a small sequence of three progressively tighter CEM action-distribution sketches: broad gray dot cloud, teal selected elite cloud, then almost-unchanged tight cloud. Above or beneath these shapes, a compact navy cost sparkline descends and flattens. At the final cloud, a small amber stop bar/diamond interrupts the refinement arrow; a dark action arrow exits toward a tiny task-agent dot. A small curved continuation arrow below the clouds indicates that another iteration is possible before stalling. Do not connect either uncertainty ellipse from the other groups to this gate. It is a cost-progress decision that can operate without disagreement.
+
+VISUAL STYLE
+Clean white background, navy #10294A structure and dark arrowheads, teal #087F86 selected routes/endpoints, amber #D99A2B target/stop, pale gray unselected candidates. Flat scientific precision, no 3D, drop shadows, gradients, clipart, decorative headers, large text blocks, or numeric axes. At least 90% of the figure's semantic content should be conveyed by geometry and selection emphasis. Each 1-word label is large and placed consistently below its drawing.
+
+SCIENTIFIC FACTS NOT TO PRINT
+Disagreement is a surrogate, not calibrated posterior information gain. Positive beta rewards disagreement through a minus in minimized cost; negative beta penalizes it. The experiments find broad harm from rewards and modest conditional benefits or harm from penalties; this illustration must not add universal performance claims. Primary halting uses beta=0. Those limitations and observations will be stated in the caption instead of adding text to this image.

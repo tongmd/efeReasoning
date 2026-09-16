@@ -1,0 +1,33 @@
+{
+  "asset": "output/imagegen/visual_first_20260916/candidates/roles_v1.png",
+  "sha256": "c6be5fef739a3c190f20acc6939b630f834f77fea6453655def9c42bea9ab91d",
+  "pixel_size": [
+    1983,
+    793
+  ],
+  "mode": "RGBA",
+  "alpha_extrema": [
+    0,
+    255
+  ],
+  "reviewer": "independent Codex paper_logic_review",
+  "review_method": "Actual view_image inspection plus temporary white-composited/resampled print-scale copies; no candidate changed.",
+  "threshold": 9,
+  "score": 8.7,
+  "white_background_content_score": 9.5,
+  "accepted": false,
+  "revision_required": true,
+  "word_count": 3,
+  "word_budget": 10,
+  "visible_words": [
+    "Reward",
+    "Penalize",
+    "Halt"
+  ],
+  "user_goal_check": "Strong intuitive contrast: wide spread selected for reward, narrow spread for penalty, candidate concentration and cost plateau for halt. Three words only, no success claims or long caveats.",
+  "mechanics_check": "Correct beta signs, closed model locks, selection ring rather than success checkmark, and beta=0 cost halt. No update to model weights implied.",
+  "required_changes": [
+    "Opaque white background; current alpha background displays black and obscures dark artwork."
+  ],
+  "revision_prompt": "output/imagegen/visual_first_20260916/prompts/roles_v2.txt"
+}

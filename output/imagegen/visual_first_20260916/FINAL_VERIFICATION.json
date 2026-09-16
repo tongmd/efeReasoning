@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-09-16T02:41:57.264351+00:00",
+  "pages": 26,
+  "body_pages": 9,
+  "references_start": 10,
+  "latex_errors": 0,
+  "overfull_boxes": 0,
+  "undefined_references": 0,
+  "nonembedded_fonts": [],
+  "pdf_sha256": "05ec0f72643c1c7eafb3617e71078eed9c5324ec66b1f86d6e3b5d6e4b852269",
+  "main_sha256": "194a7503e7f6b36a99bf498d2ef8092e2ca318e91743904f60bdee06d71b847b",
+  "appendix_sha256": "4ae029850c5dab9bb3026a05b55fe0cbde3bb03a2b391bec4682c5ee6d2a7c29",
+  "new_assets": 7,
+  "retained_assets": 6,
+  "concept_label_counts": {
+    "teaser": 5,
+    "pipeline": 13,
+    "roles": 3,
+    "blindspot": 4
+  },
+  "numeric_artifacts_unchanged": 24,
+  "visual_qa": "All rendered pages inspected; conceptual assets checked at source resolution and paper width; enlarged appendix concept illustrations for legibility."
+}

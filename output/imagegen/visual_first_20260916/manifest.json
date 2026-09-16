@@ -1,0 +1,108 @@
+{
+  "created_at": "2026-09-16T02:38:58.332995+00:00",
+  "model": "gpt-image-2.5-sunburst",
+  "provider": "https://api.openlux.ai/v1",
+  "user_feedback": "Too much text; not intuitive. Redesign.",
+  "new_asset_count": 7,
+  "retained_statistical_asset_count": 6,
+  "concept_visible_labels": {
+    "teaser": 5,
+    "pipeline": 13,
+    "roles": 3,
+    "blindspot": 4
+  },
+  "assets": [
+    {
+      "id": "teaser",
+      "selected_version": 2,
+      "score": 9.3,
+      "final": "output/imagegen/visual_first_20260916/final/teaser.png",
+      "sha256": "f75f9ae7ee184c1e614fafc26ccf5b5e59485cbfa989142c4aa9c02f79c5c1e8",
+      "size": [
+        1983,
+        793
+      ],
+      "previous": "output/imagegen/sunburst_20260915/final/teaser.png",
+      "rendering": "generate from scratch"
+    },
+    {
+      "id": "pipeline",
+      "selected_version": 1,
+      "score": 9.2,
+      "final": "output/imagegen/visual_first_20260916/final/pipeline.png",
+      "sha256": "6b1bddee796616707f635f6a9c4b4b46b9c3321b1fcdf47bfff8e8f224206e2e",
+      "size": [
+        1981,
+        793
+      ],
+      "previous": "output/imagegen/sunburst_20260915/final/pipeline.png",
+      "rendering": "generate from scratch"
+    },
+    {
+      "id": "roles",
+      "selected_version": 2,
+      "score": 9.5,
+      "final": "output/imagegen/visual_first_20260916/final/roles.png",
+      "sha256": "435c8cf85d554a6fc07b583298610c64b27998cf5a4ae7de4e59405a8b573ba2",
+      "size": [
+        1983,
+        793
+      ],
+      "previous": "output/imagegen/sunburst_20260915/final/roles.png",
+      "rendering": "generate from scratch"
+    },
+    {
+      "id": "blindspot",
+      "selected_version": 1,
+      "score": 9.6,
+      "final": "output/imagegen/visual_first_20260916/final/blindspot.png",
+      "sha256": "b823bd7efd67482515c5683de85b53695a1798991478daa486420edbca1c7a93",
+      "size": [
+        1983,
+        793
+      ],
+      "previous": "output/imagegen/sunburst_20260915/final/blindspot.png",
+      "rendering": "generate from scratch"
+    },
+    {
+      "id": "beta_main",
+      "selected_version": 1,
+      "score": 9.4,
+      "final": "output/imagegen/visual_first_20260916/final/beta_main.png",
+      "sha256": "45b9e9aec9f5a2d0a16e4434be8dadb7ee167818184529cd30d298540990ba8d",
+      "size": [
+        2038,
+        771
+      ],
+      "previous": "output/imagegen/sunburst_20260915/final/beta_main.png",
+      "rendering": "text-only image edit"
+    },
+    {
+      "id": "beta_full",
+      "selected_version": 1,
+      "score": 9.3,
+      "final": "output/imagegen/visual_first_20260916/final/beta_full.png",
+      "sha256": "74b5cad0eda2ba672338146016b8b129c4c2857452e2ecaff9e3ca078d2e1f61",
+      "size": [
+        1402,
+        1122
+      ],
+      "previous": "output/imagegen/sunburst_20260915/final/beta_full.png",
+      "rendering": "text-only image edit"
+    },
+    {
+      "id": "pareto",
+      "selected_version": 1,
+      "score": 9.4,
+      "final": "output/imagegen/visual_first_20260916/final/pareto.png",
+      "sha256": "6dd450d3b5a45c29f79b8a096dbaed4acbe6d4925f4cddcf10d9cc93e4d90a03",
+      "size": [
+        1931,
+        814
+      ],
+      "previous": "output/imagegen/sunburst_20260915/final/pareto.png",
+      "rendering": "text-only image edit"
+    }
+  ],
+  "review_scope": "Actual visual/scientific review at source and paper sizes; statistical plots visually checked for geometry and mapping consistency, not pixel-exact proof."
+}

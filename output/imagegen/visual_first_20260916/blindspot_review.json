@@ -1,0 +1,30 @@
+{
+  "asset": "output/imagegen/visual_first_20260916/candidates/blindspot_v1.png",
+  "sha256": "b823bd7efd67482515c5683de85b53695a1798991478daa486420edbca1c7a93",
+  "pixel_size": [
+    1983,
+    793
+  ],
+  "mode": "RGB",
+  "alpha_extrema": null,
+  "reviewer": "independent Codex paper_logic_review",
+  "review_method": "Actual view_image inspection plus temporary white-composited/resampled print-scale copies; no candidate changed.",
+  "threshold": 9,
+  "score": 9.6,
+  "accepted": true,
+  "revision_required": false,
+  "word_count": 4,
+  "word_budget": 8,
+  "visible_words": [
+    "Cost",
+    "Success",
+    "Spread",
+    "Refinement"
+  ],
+  "user_goal_check": "Immediately readable conflict between falling cost and falling success, with only four labels. No cards, paragraphs or explanatory footer.",
+  "mechanics_check": "Three separate qualitative units; common retrospective guide; aggregate spread is not strictly monotone; no claimed stop at guide or measured values.",
+  "print_check": "All four labels and line directions remain clear at 792x317 inspection size.",
+  "caption_dependencies": [
+    "Must identify curves as schematic, guide as retrospectively selected success peak, and Spread as aggregate disagreement rather than a per-instance alarm."
+  ]
+}

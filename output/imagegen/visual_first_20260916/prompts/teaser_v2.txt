@@ -1,0 +1,7 @@
+Make only two precise corrections to the supplied visual-first teaser_v1.png. Preserve the existing pictorial composition, task maps, ghost trajectories, closed lock, candidate clouds, arrows, formula, labels, and 2.5:1 aspect ratio.
+
+1. Render a fully OPAQUE WHITE background over the entire canvas. The output must contain no transparent or semi-transparent background pixels. The present transparent background displays black in viewers and makes navy labels and arrows difficult to see. Keep all non-background artwork and its colors intact. Do not add any border, tint, shadows, or decorative background.
+
+2. Remove the duplicate word “Stall?” located ABOVE the small cost curve. Keep the single “Stall?” INSIDE the amber decision diamond. Leave the curve and its axes intact.
+
+Do not change any other text. The only visible English labels after editing should be Observe, Imagine, Refine, Stall?, Act. The formula Cβ = P − βU stays unchanged. No title, footer, explanatory prose, or new labels. Preserve the return arrow into candidate imagination and the fixed-model lock. Output the corrected raster image with opaque white background only.

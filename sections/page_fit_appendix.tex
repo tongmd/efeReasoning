@@ -24,8 +24,8 @@ These figures accompany the controller, disagreement-weight, and over-optimizati
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{output/imagegen/sunburst_20260915/final/beta_main.png}
-\caption{\textbf{Audited disagreement-weight sweep (100 seeds per cell, 50 episodes each).} \emph{(a)} Mean success $\pm$ SEM vs.\ $\beta$ (symlog). Positive weights reduce success at the larger tested doses in every environment. Negative weights have small positive mean contrasts on Reacher at $\beta=-20,-50$ on PushT at $\beta=-3$, and on Cube at $\beta=-20,-10$, while strong penalties harm TwoRoom and PushT. \emph{(b)} Seed-paired differences from $\beta{=}0$ with $95\%$ Student-$t$ intervals. These five positive contrasts remain significant after an exploratory Holm adjustment across the 28 comparisons (Table~\ref{tab:beta_audited}); they do not establish an exclusive Reacher benefit or a coverage mechanism. Rerun variability is reported separately in Fig.~\ref{fig:dosefull} and does not define an inference threshold.}
+\includegraphics[width=\linewidth]{output/imagegen/visual_first_20260916/final/beta_main.png}
+\caption{\textbf{Audited disagreement-weight sweep (100 seeds per cell, 50 episodes each).} \emph{(a)} Mean success $\pm$ SEM vs.\ $\beta$ (symlog). Positive weights reduce success at the larger tested doses in every environment. Negative weights have small positive mean contrasts on Reacher at $\beta=-20,-50$, on PushT at $\beta=-3$, and on Cube at $\beta=-20,-10$, while strong penalties harm TwoRoom and PushT. \emph{(b)} Seed-paired differences from $\beta{=}0$ with $95\%$ Student-$t$ intervals. These five positive contrasts remain significant after an exploratory Holm adjustment across the 28 comparisons (Table~\ref{tab:beta_audited}); they do not establish an exclusive Reacher benefit or a coverage mechanism. Rerun variability is reported separately in Fig.~\ref{fig:dosefull} and does not define an inference threshold.}
 \label{fig:beta}
 \end{figure}
 
@@ -61,14 +61,14 @@ Cross-environment contrasts conflate training data with other task differences. 
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.78\linewidth]{output/imagegen/sunburst_20260915/final/roles.png}
-\caption{\textbf{Three deployment-time design choices.} Rewarding disagreement degrades performance in this frozen-model evaluation; penalizing it gives small gains in some tested configurations and can hurt at strong weights. The primary halting controller watches optimized cost, and does not require the epistemic term.}
+\includegraphics[width=0.92\linewidth]{output/imagegen/visual_first_20260916/final/roles.png}
+\caption{\textbf{Candidate preference and compute allocation.} Positive $\beta$ favors terminal rollout spread; negative $\beta$ penalizes it. Highlighted bundles show selection, not success: penalties can help or hurt. Cost-only halting ($\beta=0$) instead controls refinement depth. Disagreement is an uncalibrated surrogate. Schematic.}
 \label{fig:roles}
 \end{figure}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.60\linewidth]{output/imagegen/sunburst_20260915/final/blindspot.png}
-\caption{\textbf{Conceptual signature of the blind spot.} Past the useful depth (dashed), the optimized cost keeps improving while true success degrades---not detected by the tested cost-internal rules---and the epistemic signal drifts upward, marking the slide into model exploitation.}
+\includegraphics[width=0.92\linewidth]{output/imagegen/visual_first_20260916/final/blindspot.png}
+\caption{\textbf{Conceptual over-optimization.} Model cost can keep falling after task success peaks (dashed). The lanes have different, unspecified scales; ``Spread denotes aggregate disagreement, not a reliable per-instance alarm. The guide is not an observable stopping threshold. Schematic.}
 \label{fig:blindspot}
 \end{figure}

@@ -1,0 +1,26 @@
+Use case: precise text-only edit of an already checked scientific results figure.
+Image1 is the exact EDIT TARGET. Make the labels more concise so the measured picture is easier to read. This is NOT a request to redraw, replot, stylize, recolor, rescale or reinterpret the results.
+
+LOCK ALL MEASURED PIXELS AND GEOMETRY: Preserve the existing canvas dimensions/aspect, plot rectangles, axis locations, grid lines, ALL numeric ticks/signs, every line vertex, data point, marker shape/color, uncertainty endpoint/band, reference line, numeric annotation, and legend sample symbol. Preserve overplotting and the exact series-to-symbol mapping. Do not regenerate curves from memory. Do not smooth, shift, jitter, interpolate, drop points, add statistics, or move plots to fill the white space. Treat each plot interior as an immutable image region. If a short text edit would require touching measured marks, keep those marks unchanged and use the existing external text space instead.
+
+Only the explicitly listed text replacements are allowed. Erase the OLD LETTERS with clean white inside their text region, then place the shorter replacement there. Keep the existing clear sans-serif family and regular/medium weights. Do not add a banner title, subtitle, callout, paragraph, arrows, icons, boxes or decorations. No change to the environment/method palette. Preserve every existing numeric value and unit unless it is included verbatim in a replacement. Do not edit the tick text. The scientific caption remains outside this image and provides the full methodological explanation.
+
+TARGET: final/pareto.png, existing four-panel single-row layout,1931×814. This image needs a shorter method legend and one shared x-title, not a new plot.
+
+EXACT LEGEND TEXT REPLACEMENTS, retaining the current sample-symbol placement and one-to-one identity:
+Gray-circle "Fixed depth" → "Fixed".
+Red-square "Cost stall (ΔEFE)" → "Cost (ΔEFE)".
+Blue-square "Elite-variance stall" → "Elite variance".
+Green-square "Mean-change" → "Mean change".
+Orange-square "Best-cost stall" → "Best cost".
+Purple-square "Elite-stability (fixed δ)" → "Stability (fixed δ)".
+Brown-square "Elite-stability (self-cal.)" → "Stability (self-cal.)".
+Black-star "Primary ΔEFE controller" → "Primary ΔEFE".
+Keep all EIGHT categories and their exact symbol colors/shapes; do not merge the two stability methods or the primary controller with the red cost-stall series. Maintain the current tidy two-row legend positions, simply with shorter text.
+
+SHARED X-TITLE:
+Remove only the FOUR repeated long bottom TITLES "Mean CEM iterations per solve". Replace them with ONE shared "Mean CEM iterations / solve" centered below the four panels in the existing bottom margin. All four x-axes and their numeric ticks stay untouched. The panel rectangles, y-axes, marker positions and connecting paths stay at their original pixel positions. Do not expand the plot areas into the erased text space.
+
+KEEP EXACTLY: panel headings TwoRoom/PushT/Cube/Reacher and their colors; y-titleSuccess(%); all numeric ticks including different per-panel y-ranges; ALL threshold operating points, fixed-depth vertices, measured error bars, primary black stars and their overlaps. No fitted Pareto frontier, hull, smoothing, jitter or dominance shading. Keep white background and current linework. Only the legend letters and bottom-axis title letters may change.
+
+FINAL CHECK: Compare with Image1. Only the enumerated text regions changed; every measured mark, numeric value, unit, symbol identity and plotting coordinate is preserved. Shorter words must never come at the cost of changed evidence. Output only the edited figure.

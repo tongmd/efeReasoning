@@ -1,0 +1,86 @@
+{
+  "method": "Read-only pixel comparison of fixed plot-interior rectangles; not a drawing or image mutation. Pixel differences include antialiasing/compression and do not alone establish datum equality.",
+  "results": [
+    {
+      "key": "beta_main",
+      "source_size": [
+        2038,
+        772
+      ],
+      "candidate_size": [
+        2038,
+        771
+      ],
+      "roi_metrics": []
+    },
+    {
+      "key": "beta_full",
+      "source_size": [
+        1403,
+        1121
+      ],
+      "candidate_size": [
+        1402,
+        1122
+      ],
+      "roi_metrics": []
+    },
+    {
+      "key": "pareto",
+      "source_size": [
+        1931,
+        814
+      ],
+      "candidate_size": [
+        1931,
+        814
+      ],
+      "roi_metrics": [
+        {
+          "source_pixel_bounds": [
+            115,
+            181,
+            490,
+            690
+          ],
+          "mean_abs_rgb_delta": 2.4756970093865966,
+          "fraction_all_channels_within_12": 0.9448120497707924,
+          "identical_pixels": 0.40921545514079893
+        },
+        {
+          "source_pixel_bounds": [
+            592,
+            181,
+            965,
+            690
+          ],
+          "mean_abs_rgb_delta": 2.186166430524026,
+          "fraction_all_channels_within_12": 0.9625138920345313,
+          "identical_pixels": 0.3791169143091906
+        },
+        {
+          "source_pixel_bounds": [
+            1058,
+            181,
+            1430,
+            690
+          ],
+          "mean_abs_rgb_delta": 2.215280858525044,
+          "fraction_all_channels_within_12": 0.9431681348627923,
+          "identical_pixels": 0.36043686756659693
+        },
+        {
+          "source_pixel_bounds": [
+            1536,
+            181,
+            1930,
+            690
+          ],
+          "mean_abs_rgb_delta": 1.8419049328666075,
+          "fraction_all_channels_within_12": 0.9602684670848584,
+          "identical_pixels": 0.39815802858197125
+        }
+      ]
+    }
+  ]
+}

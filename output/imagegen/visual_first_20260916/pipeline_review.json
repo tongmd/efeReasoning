@@ -1,0 +1,40 @@
+{
+  "asset": "output/imagegen/visual_first_20260916/candidates/pipeline_v1.png",
+  "sha256": "6b1bddee796616707f635f6a9c4b4b46b9c3321b1fcdf47bfff8e8f224206e2e",
+  "pixel_size": [
+    1981,
+    793
+  ],
+  "mode": "RGB",
+  "alpha_extrema": null,
+  "reviewer": "independent Codex paper_logic_review",
+  "review_method": "Actual view_image inspection plus temporary white-composited/resampled print-scale copies; no candidate changed.",
+  "threshold": 9,
+  "score": 9.2,
+  "accepted": true,
+  "revision_required": false,
+  "word_count": 13,
+  "word_budget": 24,
+  "visible_words": [
+    "Observe",
+    "Encode",
+    "Sample",
+    "Imagine",
+    "Select",
+    "Refit",
+    "Stop?",
+    "Act",
+    "Online",
+    "Sham",
+    "Replay",
+    "Update",
+    "Frozen"
+  ],
+  "user_goal_check": "Unboxed task maps, latent grids, candidate clouds, selected elites and locked model show the flow with short labels. Visually denser than other concepts, but this is the full method and no explanatory paragraphs remain.",
+  "mechanics_check": "Locked encoder/predictor; main flow goes selection to refit to gate, then physical action/observation or sampling again. Lower online/sham predictor-update experiment is isolated from locked main model; valid replay and frozen control visible.",
+  "print_check": "At 792x317 review size for 5.5-inch paper width, labels and loop directions remain readable; tiny transition tiles are recognizable as pairs and shuffle.",
+  "minor_observations": [
+    "The gate and small cost icon are adjacent rather than tightly connected; their control role is evident from the surrounding branches.",
+    "Caption should explain Online and Sham are alternative arms and that the lower predictor update is a separate experiment."
+  ]
+}

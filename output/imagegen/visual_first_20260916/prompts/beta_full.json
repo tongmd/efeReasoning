@@ -1,0 +1,14 @@
+{
+  "key": "beta_full",
+  "model": "gpt-image-2.5-sunburst",
+  "mode": "text-only edit",
+  "edit_target": "output/imagegen/sunburst_20260915/final/beta_full.png",
+  "sha256": "60329dba9b391d8788e06200a0d4e59c7bf8c33ccfac00106c45778c4d5b392c",
+  "source_size": [
+    1403,
+    1121
+  ],
+  "prompt": "prompts/beta_full.txt",
+  "measured_regions": "immutable; no scripted art or generation performed when preparing this request",
+  "review_required": "Actual output/source viewing, numeric/symbol/curve preservation check; prompt alone is not evidence of success."
+}
