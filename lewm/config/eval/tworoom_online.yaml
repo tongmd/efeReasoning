@@ -1,0 +1,77 @@
+defaults:
+  - launcher: local
+  - solver: cem
+  - evaluator: efe
+  - _self_
+
+world:
+  env_name: swm/TwoRoom-v1
+  num_envs: ${online.round_size}
+  max_episode_steps: ??? # set in eval_online.py from eval_budget
+
+seed: 42
+policy: random # ckpt name (required; random not supported for online eval)
+
+dataset:
+  stats: ${eval.dataset_name}
+  keys_to_cache:
+    - action
+    - proprio
+
+plan_config:
+  horizon: 5
+  receding_horizon: 5
+  action_block: 5 # frameskip
+
+# evaluation from dataset (replay expert trajectories)
+eval:
+  num_eval: 50
+  goal_offset_steps: 25
+  eval_budget: 50
+  img_size: 224
+  dataset_name: tworoom
+  # optional region filter: only sample eval episodes whose GOAL state lands
+  # inside the region (col value > min per dim). null = no filter (default).
+  goal_region:
+    col: null        # e.g. pos_agent
+    min: null        # e.g. [150.0, 140.0]
+    max: null        # optional per-dim upper bound (col value <= max)
+  callables:
+    # -- set state
+    - method: _set_state
+      args:
+        state:
+          value: proprio
+    # -- set goal state
+    - method: _set_goal_state
+      args:
+        goal_state:
+          value: goal_proprio
+
+# online test-time training of the predictor (pre-registered defaults)
+online:
+  round_size: 10          # parallel envs per round; num_eval/round_size rounds
+  updates_per_block: 2    # gradient steps per action block; 0 = frozen control
+  batch_online: 16
+  batch_anchor: 16
+  lr: 1.0e-5
+  weight_decay: 0.0
+  anchor_lambda: 1.0e-4   # * ||theta - theta0||^2
+  grad_clip: 1.0
+  warmup_clips: 8         # min online clips before updates start
+  buffer_size: 2000
+  anchor_size: 2000
+  history_size: 3         # = training cfg
+  num_preds: 1
+  frameskip: 5
+  train_seed: 3072        # reproduce train.py's clip split for the anchor buffer
+  train_split: 0.9
+  # dataset the anchor buffer + action normalizer come from: the MODEL'S
+  # TRAINING dataset (e.g. tworoom_partial for lewm_twpart), which may differ
+  # from eval.dataset_name (eval episodes/goals come from the full dataset).
+  # null = use eval.dataset_name.
+  anchor_dataset: null
+  log_file: null
+
+output:
+  filename: tworoom_online_results.txt

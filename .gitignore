@@ -1,0 +1,51 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+venvs/
+
+# experiment outputs / logs
+outputs/
+multirun/
+logs/
+*.log
+*.jsonl
+
+# data / checkpoints
+*.h5
+*.zst
+*.ckpt
+*.pt
+*.pth
+
+# latex build artifacts
+*.aux
+*.bbl
+*.blg
+*.nav
+*.out
+*.snm
+*.toc
+*.fls
+*.fdb_latexmk
+*.log
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.log
+
+# compiled PDFs of the main docs (figure PDFs are assets, keep those)
+paper/main.pdf
+paper-aaai/main.pdf
+paper-aaai/supplement.pdf
+paper-aaai/slides.pdf
+paper-aaai/ReproducibilityChecklist.pdf
+paper-arxiv/main.pdf
+
+# os
+.DS_Store
+
+# wrangler local state
+.wrangler/

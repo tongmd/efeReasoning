@@ -1,0 +1,4 @@
+pusht_beta-10_s4|pusht|pusht/lewm|evaluator=efe evaluator.beta=-10 seed=4
+pusht_beta-10_s5|pusht|pusht/lewm|evaluator=efe evaluator.beta=-10 seed=5
+pusht_beta-20_s1|pusht|pusht/lewm|evaluator=efe evaluator.beta=-20 seed=1
+pusht_beta-3_s2|pusht|pusht/lewm|evaluator=efe evaluator.beta=-3 seed=2

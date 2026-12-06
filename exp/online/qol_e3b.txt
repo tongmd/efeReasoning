@@ -1,0 +1,8 @@
+ol_rc100_e3_fz_b0_s5|reacher_online|lewm_rc100/weights_epoch_3.pt|online.updates_per_block=0 evaluator.beta=0 seed=5
+ol_rc100_e3_on_b0_s5|reacher_online|lewm_rc100/weights_epoch_3.pt|online.updates_per_block=2 evaluator.beta=0 seed=5
+ol_rc100_e3_fz_bpos10_s5|reacher_online|lewm_rc100/weights_epoch_3.pt|online.updates_per_block=0 evaluator.beta=10 seed=5
+ol_rc100_e3_on_bpos10_s5|reacher_online|lewm_rc100/weights_epoch_3.pt|online.updates_per_block=2 evaluator.beta=10 seed=5
+ol_rc100_e3_fz_b0_s99|reacher_online|lewm_rc100/weights_epoch_3.pt|online.updates_per_block=0 evaluator.beta=0 seed=99
+ol_rc100_e3_on_b0_s99|reacher_online|lewm_rc100/weights_epoch_3.pt|online.updates_per_block=2 evaluator.beta=0 seed=99
+ol_rc100_e3_fz_bpos10_s99|reacher_online|lewm_rc100/weights_epoch_3.pt|online.updates_per_block=0 evaluator.beta=10 seed=99
+ol_rc100_e3_on_bpos10_s99|reacher_online|lewm_rc100/weights_epoch_3.pt|online.updates_per_block=2 evaluator.beta=10 seed=99

@@ -1,0 +1,12 @@
+reacher_fixed30_s1|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem solver.n_steps=30 seed=1
+reacher_fixed30_s2|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem solver.n_steps=30 seed=2
+reacher_adaCost_s1|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive seed=1
+reacher_adaCost_s2|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive seed=2
+reacher_beta-3|reacher|reacher/lewm|evaluator=efe evaluator.beta=-3
+reacher_beta3|reacher|reacher/lewm|evaluator=efe evaluator.beta=3
+reacher_adaEFE_s1|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=efe seed=1
+reacher_adaEFE_s2|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=efe seed=2
+reacher_adaEFE_s3|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=efe seed=3
+reacher_beta-10_s1|reacher|reacher/lewm|evaluator=efe evaluator.beta=-10 seed=1
+reacher_beta-10_s2|reacher|reacher/lewm|evaluator=efe evaluator.beta=-10 seed=2
+reacher_beta-10_s3|reacher|reacher/lewm|evaluator=efe evaluator.beta=-10 seed=3

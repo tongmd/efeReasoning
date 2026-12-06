@@ -1,0 +1,22 @@
+{
+ "mode": "rollout",
+ "models": "lewm_v4ctrl_s4",
+ "train_dataset": "tworoom.h5",
+ "results": {
+  "in_hole": {
+   "roll_disag_mean": 0.02338574212626554,
+   "roll_mse_mean": 0.39881886444830644,
+   "n": 96
+  },
+  "beyond": {
+   "roll_disag_mean": 0.01737640575932649,
+   "roll_mse_mean": 0.2401402396693205,
+   "n": 96
+  },
+  "far_null": {
+   "roll_disag_mean": 0.0194762186074513,
+   "roll_mse_mean": 0.2666721823819292,
+   "n": 96
+  }
+ }
+}

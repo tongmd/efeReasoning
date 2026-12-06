@@ -1,0 +1,15 @@
+_target_: adaptive_solver.AdaptiveCEMSolver
+batch_size: 1
+num_samples: 300
+var_scale: 1.0
+n_steps: 30
+topk: 30
+rel_eps: 1e-2
+patience: 2
+min_steps: 3
+ema_alpha: 0.5
+halt_signal: cost
+epi_eps: 5e-2
+device: "cuda"
+seed: ${seed}
+elite_thresh: 0.8

@@ -1,0 +1,27 @@
+pusht_hb_eli_t06|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.6
+pusht_hb_eli_t08|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.8
+pusht_hb_eli_t09|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.9
+cube_hb_eli_t06|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.6
+cube_hb_eli_t08|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.8
+cube_hb_eli_t09|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.9
+reacher_hb_eli_t06|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.6
+reacher_hb_eli_t08|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.8
+reacher_hb_eli_t09|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.9
+tworoom_hb_eli_t06|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.6
+tworoom_hb_eli_t08|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.8
+tworoom_hb_eli_t09|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.9
+tworoom_fixed3|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem solver.n_steps=3
+tworoom_fixed5|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem solver.n_steps=5
+tworoom_fixed10|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem solver.n_steps=10
+tworoom_hb_esc_t08|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=eli_sc solver.elite_thresh=0.8
+tworoom_hb_esc_t10|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=eli_sc solver.elite_thresh=1.0
+tworoom_hb_esc_t12|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=eli_sc solver.elite_thresh=1.2
+pusht_hb_esc_t08|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=eli_sc solver.elite_thresh=0.8
+pusht_hb_esc_t10|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=eli_sc solver.elite_thresh=1.0
+pusht_hb_esc_t12|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=eli_sc solver.elite_thresh=1.2
+cube_hb_esc_t08|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=eli_sc solver.elite_thresh=0.8
+cube_hb_esc_t10|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=eli_sc solver.elite_thresh=1.0
+cube_hb_esc_t12|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=eli_sc solver.elite_thresh=1.2
+reacher_hb_esc_t08|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=eli_sc solver.elite_thresh=0.8
+reacher_hb_esc_t10|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=eli_sc solver.elite_thresh=1.0
+reacher_hb_esc_t12|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=eli_sc solver.elite_thresh=1.2

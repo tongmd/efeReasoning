@@ -1,0 +1,10 @@
+cube_fixed30_s1|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem solver.n_steps=30 seed=1
+cube_fixed30_s2|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem solver.n_steps=30 seed=2
+cube_adaCost_s1|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive seed=1
+cube_adaCost_s2|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive seed=2
+cube_beta-3|cube|cube/lewm|evaluator=efe evaluator.beta=-3
+cube_beta3|cube|cube/lewm|evaluator=efe evaluator.beta=3
+cube_traj30|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.patience=999
+cube_fixed10_s1|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem solver.n_steps=10 seed=1
+cube_fixed10_s2|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem solver.n_steps=10 seed=2
+cube_fixed5_s1|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem solver.n_steps=5 seed=1

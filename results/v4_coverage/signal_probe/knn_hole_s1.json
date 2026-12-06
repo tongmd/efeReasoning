@@ -1,0 +1,22 @@
+{
+ "mode": "knn",
+ "models": "lewm_v4hole_s1",
+ "train_dataset": "tworoom_v4hole.h5",
+ "results": {
+  "in_hole": {
+   "knn_mean": 5.68443203655382,
+   "knn_med": 5.176851034164429,
+   "n": 96
+  },
+  "beyond": {
+   "knn_mean": 8.429306142032146,
+   "knn_med": 8.883448600769043,
+   "n": 96
+  },
+  "far_null": {
+   "knn_mean": 4.246347812314828,
+   "knn_med": 4.064378261566162,
+   "n": 96
+  }
+ }
+}

@@ -1,0 +1,20 @@
+tworoom_hb_cost_e3e-3|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.rel_eps=3e-3
+tworoom_hb_cost_e1e-2|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.rel_eps=1e-2
+tworoom_hb_cost_e3e-2|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.rel_eps=3e-2
+tworoom_hb_var_e3e-3|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=var solver.rel_eps=3e-3
+tworoom_hb_var_e1e-2|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=var solver.rel_eps=1e-2
+tworoom_hb_var_e3e-2|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=var solver.rel_eps=3e-2
+tworoom_hb_mch_e3e-2|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=mean_change solver.rel_eps=3e-2
+tworoom_hb_mch_e1e-1|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=mean_change solver.rel_eps=1e-1
+tworoom_hb_mch_e3e-1|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=mean_change solver.rel_eps=3e-1
+tworoom_hb_eli_t06|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.6
+tworoom_hb_eli_t08|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.8
+tworoom_hb_eli_t09|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.9
+tworoom_hb_best_e1e-2|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=best solver.rel_eps=1e-2
+tworoom_nb_-1|tworoom|tworooms/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=-1
+tworoom_nb_-0.3|tworoom|tworooms/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=-0.3
+tworoom_nb_-0.1|tworoom|tworooms/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=-0.1
+tworoom_nb_0.1|tworoom|tworooms/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=0.1
+tworoom_nb_0.3|tworoom|tworooms/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=0.3
+tworoom_nb_1|tworoom|tworooms/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=1
+tworoom_adaCost_s4|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive seed=4

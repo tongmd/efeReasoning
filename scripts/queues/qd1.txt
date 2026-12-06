@@ -1,0 +1,20 @@
+cube_hb_cost_e3e-3|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.rel_eps=3e-3
+cube_hb_cost_e1e-2|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.rel_eps=1e-2
+cube_hb_cost_e3e-2|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.rel_eps=3e-2
+cube_hb_var_e3e-3|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=var solver.rel_eps=3e-3
+cube_hb_var_e1e-2|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=var solver.rel_eps=1e-2
+cube_hb_var_e3e-2|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=var solver.rel_eps=3e-2
+cube_hb_mch_e3e-2|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=mean_change solver.rel_eps=3e-2
+cube_hb_mch_e1e-1|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=mean_change solver.rel_eps=1e-1
+cube_hb_mch_e3e-1|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=mean_change solver.rel_eps=3e-1
+cube_hb_eli_t06|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.6
+cube_hb_eli_t08|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.8
+cube_hb_eli_t09|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.9
+cube_hb_best_e1e-2|cube|cube/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=best solver.rel_eps=1e-2
+cube_nb_-1|cube|cube/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=-1
+cube_nb_-0.3|cube|cube/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=-0.3
+cube_nb_-0.1|cube|cube/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=-0.1
+cube_nb_0.1|cube|cube/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=0.1
+cube_nb_0.3|cube|cube/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=0.3
+cube_nb_1|cube|cube/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=1
+tworoom_adaCost_s2|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive seed=2

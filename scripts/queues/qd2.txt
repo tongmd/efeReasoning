@@ -1,0 +1,26 @@
+reacher_hb_cost_e3e-3|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.rel_eps=3e-3
+reacher_hb_cost_e1e-2|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.rel_eps=1e-2
+reacher_hb_cost_e3e-2|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.rel_eps=3e-2
+reacher_hb_var_e3e-3|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=var solver.rel_eps=3e-3
+reacher_hb_var_e1e-2|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=var solver.rel_eps=1e-2
+reacher_hb_var_e3e-2|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=var solver.rel_eps=3e-2
+reacher_hb_mch_e3e-2|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=mean_change solver.rel_eps=3e-2
+reacher_hb_mch_e1e-1|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=mean_change solver.rel_eps=1e-1
+reacher_hb_mch_e3e-1|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=mean_change solver.rel_eps=3e-1
+reacher_hb_eli_t06|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.6
+reacher_hb_eli_t08|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.8
+reacher_hb_eli_t09|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=elite solver.elite_thresh=0.9
+reacher_hb_best_e1e-2|reacher|reacher/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.halt_signal=best solver.rel_eps=1e-2
+reacher_nb_-1|reacher|reacher/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=-1
+reacher_nb_-0.3|reacher|reacher/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=-0.3
+reacher_nb_-0.1|reacher|reacher/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=-0.1
+reacher_nb_0.1|reacher|reacher/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=0.1
+reacher_nb_0.3|reacher|reacher/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=0.3
+reacher_nb_1|reacher|reacher/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=1
+reacher_sens_p005_nb-0.3|reacher|reacher/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=-0.3 evaluator.dropout_p=0.05
+reacher_sens_p02_nb-0.3|reacher|reacher/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=-0.3 evaluator.dropout_p=0.2
+reacher_sens_K2_nb-0.3|reacher|reacher/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=-0.3 evaluator.K=2
+reacher_sens_K8_nb-0.3|reacher|reacher/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=-0.3 evaluator.K=8
+reacher_sens_p005_nb0.3|reacher|reacher/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=0.3 evaluator.dropout_p=0.05
+reacher_sens_p02_nb0.3|reacher|reacher/lewm|evaluator=efe evaluator.norm_beta=true evaluator.beta=0.3 evaluator.dropout_p=0.2
+tworoom_adaCost_s3|tworoom|tworooms/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive seed=3

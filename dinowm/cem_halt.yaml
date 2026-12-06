@@ -1,0 +1,30 @@
+# Adaptive-depth CEM: adaCost/dEFE halting + optional MC-dropout EFE cost.
+# Drop-in: cp to <repo>/conf/planner/cem_halt.yaml and select with
+# `planner=cem_halt` on the BASE conf/plan.yaml (its defaults list has a
+# `planner:` group). Do NOT use with plan_{pusht,wall,point_maze}.yaml — those
+# define an inline MPC planner node, not a defaults-group entry.
+_target_: planning.cem_halt.CEMHaltPlanner
+
+# ---- parent CEMPlanner fields (copied from cem.yaml) ----
+horizon: 5        # overwritten with goal_H at runtime (plan.py:196)
+topk: 30
+num_samples: 300
+var_scale: 1
+opt_steps: 30     # fixed depth (halt=false) / max depth (halt=true)
+eval_every: 1     # env-eval cadence -> success-vs-depth curve in one run
+
+# ---- adaCost/dEFE halting ----
+halt: false       # false = fixed-depth mode (all-success early break REMOVED)
+eps: 0.01         # stall threshold on relative improvement of the cost EMA
+n_min: 3          # never halt before this iteration (1-indexed)
+patience: 2       # consecutive stalled iterations required to halt
+ema_alpha: 0.5    # EMA weight of the NEW observation; ema_0 = c_0
+
+# ---- EFE cost ----
+K: 1              # MC-dropout rollouts; K=1 => dropout off, plain objective
+beta: 0.0         # score = pragmatic - beta * epistemic
+log_every: 1      # dump per-iteration cost logs every N iterations
+
+success_break: false  # true restores parent's all-success break (parity tests)
+
+name: cem_halt

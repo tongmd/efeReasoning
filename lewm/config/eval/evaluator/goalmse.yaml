@@ -1,0 +1,3 @@
+_target_: stable_worldmodel.planning.ShootingCostEvaluator
+objective:
+  _target_: stable_worldmodel.planning.GoalMSE

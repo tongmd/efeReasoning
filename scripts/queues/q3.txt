@@ -1,0 +1,17 @@
+pusht_fixed20|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem solver.n_steps=20
+pusht_fixed40|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem solver.n_steps=40
+pusht_adaCost_eps3e-3|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.rel_eps=3e-3
+pusht_adaCost_eps3e-2|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.rel_eps=3e-2
+pusht_adaCost_pat1|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.patience=1
+pusht_adaCost_pat3|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.patience=3
+pusht_fixed30_K1|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 evaluator.K=1 evaluator.mc_dropout=false solver=cem solver.n_steps=30
+pusht_fixed30_K2|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 evaluator.K=2 solver=cem solver.n_steps=30
+pusht_fixed30_K8|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 evaluator.K=8 solver=cem solver.n_steps=30
+pusht_fixed30_s3|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem solver.n_steps=30 seed=3
+pusht_fixed30_s4|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem solver.n_steps=30 seed=4
+pusht_adaCost_s3|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive seed=3
+pusht_adaCost_s4|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive seed=4
+pusht_ada50_s1|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.n_steps=50 seed=1
+pusht_ada50_s2|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem_adaptive solver.n_steps=50 seed=2
+pusht_fixed50_s1|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem solver.n_steps=50 seed=1
+pusht_fixed50_s2|pusht|pusht/lewm|evaluator=efe evaluator.beta=0 solver=cem solver.n_steps=50 seed=2

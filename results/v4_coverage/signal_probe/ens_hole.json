@@ -1,0 +1,22 @@
+{
+ "mode": "ensemble",
+ "models": "lewm_v4hole_s1,lewm_v4hole_s2,lewm_v4hole_s3,lewm_v4hole_s4,lewm_v4hole_s5",
+ "train_dataset": "tworoom.h5",
+ "results": {
+  "in_hole": {
+   "xmodel_var_mean": 1.0855871808404725,
+   "xmodel_var_med": 1.0381677150726318,
+   "n": 96
+  },
+  "beyond": {
+   "xmodel_var_mean": 1.3460733896742265,
+   "xmodel_var_med": 1.3845979571342468,
+   "n": 96
+  },
+  "far_null": {
+   "xmodel_var_mean": 1.2271217685192823,
+   "xmodel_var_med": 1.2716655135154724,
+   "n": 96
+  }
+ }
+}
